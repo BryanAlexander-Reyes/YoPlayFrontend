@@ -1,287 +1,199 @@
-/* =========================================
-   NAVIGATOR — Navegación principal de YoPLAY
-   Integrado con el sistema de diseño (77 tokens).
-   Desktop: sidebar flotante glass.
-   Mobile (≤960px): dock flotante tipo cápsula.
-   ========================================= */
-
-/* Host: contenedor del componente dentro de la columna Grid de Layout */
 :host {
+  --nav-icon-size: var(--yp-space-5);
+  --nav-item-gap: var(--yp-space-2);
   display: block;
-  width: calc(var(--yp-nav-width) - var(--yp-space-8) - var(--yp-space-8));
+  width: calc(var(--yp-nav-width) - var(--yp-space-4) - var(--yp-space-4));
   max-width: 100%;
   min-width: 0;
   color: var(--yp-text);
   font-family: var(--yp-font-family);
-  font-size: var(--yp-font-size-sm);
-  line-height: var(--yp-line-height-normal);
+  font-size: 0.875rem;
+  line-height: 1.2;
 }
 
-/* Superficie principal: glassmorphism oscuro con fallback opaco */
 .navigator-surface {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(var(--yp-space-2), 2vh, var(--yp-space-5));
-  width: 100%;
-  max-height: calc(100vh - var(--yp-space-4) - var(--yp-space-4));
-  max-height: calc(100dvh - var(--yp-space-4) - var(--yp-space-4));
+  display: grid;
+  gap: var(--yp-space-2);
+  max-height: calc(100vh - var(--yp-space-8));
+  max-height: calc(100dvh - var(--yp-space-8));
   box-sizing: border-box;
-  padding: var(--yp-space-3);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scroll-padding-block: var(--yp-space-3);
+  padding: var(--yp-space-2);
+  overflow: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--yp-glass-border) transparent;
-  background-color: var(--yp-glass-fallback-bg);
-  border: var(--yp-border-width) solid var(--yp-glass-border);
+  background: var(--yp-glass-fallback-bg);
+  border: var(--yp-border-width) solid var(--yp-border);
   border-radius: var(--yp-radius-floating);
-  box-shadow: var(--yp-glass-shadow);
-  transition: background-color var(--yp-duration-normal) var(--yp-ease-standard);
+  box-shadow: var(--yp-shadow-card);
 }
 
-/* Mejora progresiva: glassmorphism cuando el navegador lo soporta */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .navigator-surface {
-    background-color: var(--yp-glass-bg);
-    -webkit-backdrop-filter: blur(var(--yp-glass-blur-panel));
-    backdrop-filter: blur(var(--yp-glass-blur-panel));
+    background: var(--yp-glass);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    backdrop-filter: blur(var(--yp-glass-blur-subtle));
   }
-}
-
-/* Logo de YoPLAY */
-.logo-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding-block: clamp(var(--yp-space-1), 1vh, var(--yp-space-3));
 }
 
 .logo-section img {
   display: block;
-  width: 100%;
-  max-width: calc(var(--yp-space-8) + var(--yp-space-8) + var(--yp-space-8));
+  width: min(100%, 96px);
   height: auto;
-  object-fit: contain;
+  margin-inline: auto;
 }
 
-/* Contenedor de opciones de navegación */
 .side-menu {
-  display: flex;
-  flex-direction: column;
-  gap: var(--yp-space-1);
-  flex-shrink: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nav-item-gap);
+  min-width: 0;
 }
 
-/* Cada opción de navegación */
-.menu-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.side-menu > .menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--nav-icon-size) auto;
+  align-content: center;
+  justify-items: center;
   gap: var(--yp-space-1);
-  flex: 0 0 auto;
   box-sizing: border-box;
   width: 100%;
   min-width: 44px;
   min-height: 44px;
-  padding: clamp(var(--yp-space-2), 1.5vh, var(--yp-space-4)) var(--yp-space-2);
-  border: var(--yp-border-width) solid transparent;
-  border-radius: var(--yp-radius-md);
-  background-color: transparent;
-  color: var(--yp-muted);
+  padding: var(--yp-space-2) var(--yp-space-1);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-color: var(--nav-item-emphasis, var(--yp-border));
+  border-radius: var(--yp-radius-pill);
+  background: var(--yp-surface-elevated);
+  background-color: color-mix(in srgb, var(--yp-action) var(--nav-item-tint, 0%), var(--yp-surface-elevated));
+  color: var(--nav-item-ink, var(--yp-muted));
   font: inherit;
-  font-weight: var(--yp-font-weight-medium);
+  font-weight: var(--yp-font-weight-semibold);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color var(--yp-duration-normal) var(--yp-ease-standard),
-    border-color var(--yp-duration-normal) var(--yp-ease-standard),
-    color var(--yp-duration-normal) var(--yp-ease-standard),
-    transform var(--yp-duration-fast) var(--yp-ease-standard);
+  transition: background-color var(--yp-duration-fast) var(--yp-ease-standard),
+    border-color var(--yp-duration-fast) var(--yp-ease-standard),
+    color var(--yp-duration-fast) var(--yp-ease-standard);
 }
 
 .menu-label {
+  display: block;
+  visibility: visible;
+  grid-area: 2 / 1;
+  align-self: start;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
+.menu-icon,
+.menu-item:where([aria-label="Torneos"], [aria-label="Usuario"])::before {
+  grid-area: 1 / 1;
+  align-self: center;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
+}
+
 .menu-icon {
-  width: var(--yp-space-6);
-  height: var(--yp-space-6);
-  flex-shrink: 0;
+  display: block;
   fill: currentColor;
-  color: inherit;
 }
 
-/* Estados visuales */
-.menu-item:hover {
-  background-color: var(--yp-surface-elevated);
-  border-color: var(--yp-glass-border);
-  color: var(--yp-text);
+.menu-item:where([aria-label="Torneos"]) {
+  --nav-item-tint: var(--yp-tournament-control-tint, 0%);
+  --nav-item-emphasis: var(--yp-tournament-control-border);
+  --nav-item-ink: var(--yp-tournament-control-ink);
 }
 
-/* Ruta activa: no representa apertura de paneles */
-.menu-item.is-active {
-  background-color: var(--yp-surface);
-  border-color: var(--yp-action);
-  color: var(--yp-accent);
+.menu-item:where([aria-label="Usuario"]) {
+  --nav-item-tint: var(--yp-user-control-tint, 0%);
+  --nav-item-emphasis: var(--yp-user-control-border);
+  --nav-item-ink: var(--yp-user-control-ink);
+  --nav-user-cross: var(--yp-user-cross, hidden);
 }
 
-.menu-item:focus-visible {
+.side-menu > .menu-item:where(:hover) {
+  border-color: var(--nav-item-emphasis, var(--yp-accent));
+  color: var(--nav-item-ink, var(--yp-text));
+}
+
+.menu-item:where(.is-active, :active) {
+  --nav-item-tint: 18%;
+  --nav-item-emphasis: var(--yp-action);
+  --nav-item-ink: var(--yp-accent);
+}
+
+.side-menu > .menu-item:focus-visible {
+  border-color: transparent;
   outline: 2px solid var(--yp-focus);
-  outline-offset: 2px;
+  outline-offset: 0;
 }
 
-.menu-item:active {
-  border-color: var(--yp-action);
-  color: var(--yp-text);
-  transform: translateY(1px);
-}
-
-/* Oculta solo la opción sin funcionalidad */
-.menu-item[hidden] {
+.side-menu > .menu-item[hidden] {
   display: none;
 }
 
-/* Icono de "Crear torneo": dos capas con opacidad diferenciada */
 .menu-item-create .menu-icon path:first-child {
   opacity: 0.5;
 }
 
-.menu-item-create .menu-icon path:last-child {
-  opacity: 1;
+/* La X y el trofeo comparten una celda y la misma caja. */
+.menu-item:where([aria-label="Torneos"]) .menu-icon {
+  visibility: var(--yp-tournament-trophy, visible);
 }
 
-/* =========================================
-   MODO MÓVIL (≤960px) — Dock flotante
-   ========================================= */
+.menu-item:where([aria-label="Usuario"]) .menu-icon {
+  visibility: var(--yp-user-icon, visible);
+}
+
+.menu-item:where([aria-label="Torneos"], [aria-label="Usuario"])::before {
+  content: "";
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+  visibility: var(--nav-user-cross, var(--yp-tournament-cross, hidden));
+  pointer-events: none;
+}
 
 @media (max-width: 960px) {
   :host {
-    width: 100%;
+    --nav-item-gap: var(--yp-space-1);
+    width: min(100%, 34rem);
     height: 100%;
+    font-size: 0.75rem;
   }
 
-  /* Dock: cápsula horizontal flotante — superficie azul translúcida */
   .navigator-surface {
     height: 100%;
     max-height: none;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: var(--yp-space-1);
-    padding: var(--yp-space-1) var(--yp-space-2);
     border-radius: var(--yp-radius-pill);
-    overflow: visible;
-    background-color: var(--yp-glass-fallback-bg);
-    border: var(--yp-border-width) solid rgba(22, 131, 255, 0.25);
+    align-items: safe center;
   }
 
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .navigator-surface {
-      background-color: rgba(15, 23, 42, 0.65);
-      -webkit-backdrop-filter: blur(var(--yp-glass-blur-panel));
-      backdrop-filter: blur(var(--yp-glass-blur-panel));
-    }
-  }
-
-  .logo-section {
-    display: none;
-  }
+  .logo-section { display: none; }
 
   .side-menu {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    min-height: 100%;
-    min-width: 0;
-    width: 100%;
-    gap: var(--yp-space-1);
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    /* Redondear la unidad común evita repartir fracciones entre botones. */
+    grid-template-columns: repeat(4, max(44px, round(down, calc((100% - 3 * var(--nav-item-gap)) / 4), 1px)));
+    justify-content: center;
   }
 
-  /* Opciones del dock: verticales, compactas */
-  .menu-item {
-    flex: 1 1 0;
-    flex-direction: column;
-    width: auto;
-    min-height: 44px;
-    padding: var(--yp-space-1);
-    border-radius: var(--yp-radius-md);
-    gap: 2px;
-  }
+  @supports (grid-template-rows: subgrid) {
+    .side-menu {
+      grid-template-rows: auto auto;
+    }
 
-  .menu-label {
-    font-size: max(var(--yp-font-size-xs), 0.7rem);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
+    /* Una etiqueta que se parte al ampliar texto crece en la fila común,
+       sin bajar los iconos de los demás controles. */
+    .side-menu > .menu-item:not([hidden]) {
+      grid-row: 1 / span 2;
+      grid-template-rows: subgrid;
+    }
   }
-
-  .menu-icon {
-    width: var(--yp-space-5);
-    height: var(--yp-space-5);
-  }
-
-  /* Botón Torneos: circular y destacado */
-  .menu-item[aria-label="Torneos"] {
-    flex: 0 0 auto;
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    min-height: 56px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--yp-action), var(--yp-accent));
-    color: var(--yp-text);
-    box-shadow: 0 var(--yp-space-2) var(--yp-space-4) rgba(22, 131, 255, 0.35);
-    border: var(--yp-border-width) solid rgba(124, 201, 255, 0.4);
-    padding: 0;
-    gap: 0;
-    position: relative;
-    overflow: visible;
-    transition:
-      background var(--yp-duration-normal) var(--yp-ease-standard),
-      transform var(--yp-duration-fast) var(--yp-ease-standard),
-      box-shadow var(--yp-duration-normal) var(--yp-ease-standard);
-  }
-
-  .menu-item[aria-label="Torneos"] .menu-icon {
-    width: var(--yp-space-6);
-    height: var(--yp-space-6);
-  }
-
-  .menu-item[aria-label="Torneos"] .menu-label {
-    display: none;
-  }
-
-  .menu-item[aria-label="Torneos"]:hover {
-    transform: scale(1.05);
-    box-shadow: 0 var(--yp-space-3) var(--yp-space-5) rgba(22, 131, 255, 0.45);
-  }
-
-  .menu-item[aria-label="Torneos"]:active {
-    transform: scale(0.95);
-  }
-
-  /* Transformación a X cuando TournamentBar está abierto.
-     El estado se detecta mediante :has() en el contenedor de Layout.
-     Los estilos se aplican en layout.css (fuera del scope del componente). */
 }
 
-/* =========================================
-   REDUCED MOTION
-   ========================================= */
-
 @media (prefers-reduced-motion: reduce) {
-  .navigator-surface {
-    transition: none;
-  }
-
-  .menu-item {
-    transition: none;
-  }
-
-  .menu-item:active {
-    transform: none;
-  }
+  .side-menu > .menu-item { transition: none; }
 }

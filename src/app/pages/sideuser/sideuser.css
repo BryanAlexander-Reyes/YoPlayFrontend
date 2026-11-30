@@ -1,469 +1,235 @@
-/* =========================================
-   SIDEUSER — Menú de usuario con Glassmorphism oscuro
-   Integrado visualmente con Navigator.
-   Reutiliza los 77 tokens CSS de src/styles.css.
-   ========================================= */
-
-/* Contenedor principal: superficie glass oscura */
-.user-menu {
-  width: 308px;
-  min-height: 0;
-  background-color: var(--yp-glass-fallback-bg);
-  border: var(--yp-border-width) solid var(--yp-glass-border);
-  border-radius: var(--yp-radius-floating);
-  box-sizing: border-box;
+:host {
+  --user-panel-bg: #192c43;
+  --user-row-bg: #243d59;
+  --user-danger: #dc2626;
+  --user-danger-pressed: #b91c1c;
+  --user-danger-border: color-mix(in srgb, var(--yp-danger) 70%, white);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: var(--sideuser-align, center);
+  min-width: 0;
+  height: 100%;
   color: var(--yp-text);
-  font-family: var(--yp-font-family);
-  font-size: var(--yp-font-size-sm);
-  line-height: var(--yp-line-height-normal);
-  overflow: hidden;
-  box-shadow: var(--yp-glass-shadow);
-  animation: userMenuIn var(--yp-duration-slow) var(--yp-ease-enter) both;
+  font: 0.9375rem / 1.4 var(--yp-font-family);
 }
 
-/* Mejora progresiva: glassmorphism cuando el navegador lo soporta */
+.user-menu,
+.logout-modal {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--user-panel-bg);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-floating);
+  box-shadow: var(--yp-shadow-card);
+  scrollbar-color: var(--yp-accent) transparent;
+}
+
+.user-menu {
+  pointer-events: var(--sideuser-pointer, auto);
+  animation: user-surface-in var(--yp-duration-normal) var(--yp-ease-enter) backwards;
+}
+
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .user-menu {
-    background-color: var(--yp-glass-bg);
-    -webkit-backdrop-filter: blur(var(--yp-glass-blur-panel));
-    backdrop-filter: blur(var(--yp-glass-blur-panel));
+    /* Layout ya difumina el fondo: aquí solo se aporta la transparencia. */
+    background: color-mix(in srgb, var(--user-panel-bg) 92%, transparent);
   }
 }
 
-/* Contenido del menú: flex column con espaciado consistente */
 .menu-content {
-  width: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: var(--yp-space-5) var(--yp-space-4);
-  box-sizing: border-box;
-  animation: sectionIn var(--yp-duration-slow) var(--yp-ease-enter) 0.08s both;
+  display: grid;
+  gap: var(--yp-space-2);
+  padding: var(--yp-space-4);
+  min-width: 0;
 }
 
-/* Título del menú */
 .menu-title {
-  font-size: var(--yp-font-size-md);
-  font-weight: var(--yp-font-weight-semibold);
+  display: grid;
+  justify-items: center;
+  gap: var(--yp-space-2);
+  margin-block-end: var(--yp-space-1);
+  color: var(--yp-text);
+  font-size: 1.125rem;
+  font-weight: var(--yp-font-weight-bold);
   text-align: center;
-  color: var(--yp-text);
-  margin: 0 0 var(--yp-space-5);
-  padding-bottom: var(--yp-space-3);
-  border-bottom: var(--yp-border-width) solid var(--yp-glass-border);
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.08s both;
-}
-
-/* Items del menú: botones uniformes con estados claros */
-.menu-item {
-  width: 100%;
-  background: transparent;
-  border: var(--yp-border-width) solid transparent;
-  border-radius: var(--yp-radius-md);
-  color: var(--yp-muted);
-  font-family: inherit;
-  font-size: var(--yp-font-size-sm);
-  font-weight: var(--yp-font-weight-medium);
-  text-align: left;
-  padding: var(--yp-space-3) var(--yp-space-4);
-  margin-bottom: var(--yp-space-1);
-  cursor: pointer;
-  box-sizing: border-box;
-  transition:
-    background-color var(--yp-duration-normal) var(--yp-ease-standard),
-    border-color var(--yp-duration-normal) var(--yp-ease-standard),
-    color var(--yp-duration-normal) var(--yp-ease-standard),
-    transform var(--yp-duration-fast) var(--yp-ease-standard);
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.12s both;
-}
-
-.menu-item:hover {
-  background-color: var(--yp-surface-elevated);
-  border-color: var(--yp-glass-border);
-  color: var(--yp-text);
-  transform: translateX(var(--yp-space-1));
-}
-
-.menu-item:focus-visible {
-  outline: 2px solid var(--yp-focus);
-  outline-offset: 2px;
-}
-
-.menu-item:active {
-  border-color: var(--yp-action);
-  color: var(--yp-text);
-  transform: translateX(var(--yp-space-1)) translateY(1px);
-}
-
-/* Item de peligro (Cerrar Sesión) */
-.menu-item-danger {
-  color: var(--yp-danger);
-  border-color: rgba(239, 68, 68, 0.25);
-}
-
-.menu-item-danger:hover {
-  background-color: rgba(239, 68, 68, 0.12);
-  border-color: var(--yp-danger);
-  color: var(--yp-danger);
-}
-
-.menu-item-danger:focus-visible {
-  outline-color: var(--yp-danger);
-}
-
-.menu-item-label {
-  display: block;
-  width: 100%;
   overflow-wrap: anywhere;
 }
 
-/* Botón de regreso */
-.back-button {
-  width: fit-content;
-  background: transparent;
-  border: none;
-  color: var(--yp-muted);
-  font-family: inherit;
-  font-size: var(--yp-font-size-sm);
-  font-weight: var(--yp-font-weight-medium);
-  cursor: pointer;
-  padding: var(--yp-space-1) var(--yp-space-2);
-  margin: 0 0 var(--yp-space-4);
-  border-radius: var(--yp-radius-sm);
-  transition:
-    color var(--yp-duration-normal) var(--yp-ease-standard),
-    background-color var(--yp-duration-normal) var(--yp-ease-standard),
-    transform var(--yp-duration-fast) var(--yp-ease-standard);
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) both;
+/* El encabezado principal conserva «Usuario»; el símbolo no representa datos. */
+.menu-content:not(:has(.back-button, .not-auth-icon)) .menu-title::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-pill);
+  background: var(--user-row-bg);
 }
 
-.back-button:hover {
+.menu-content:not(:has(.back-button, .not-auth-icon)) .menu-title::after {
+  content: '';
+  grid-area: 1 / 1;
+  align-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--yp-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.1'/%3E%3Cpath d='M5 20v-1a7 7 0 0 1 14 0v1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.menu-item,
+.back-button,
+.login-redirect-button,
+.logout-buttons button {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--yp-space-2);
+  padding: var(--yp-space-2) var(--yp-space-4);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-pill);
+  background: var(--user-row-bg);
   color: var(--yp-text);
-  background-color: var(--yp-surface-elevated);
-  transform: translateX(calc(var(--yp-space-1) * -1));
+  font: inherit;
+  font-weight: var(--yp-font-weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--yp-duration-fast) var(--yp-ease-standard),
+    border-color var(--yp-duration-fast) var(--yp-ease-standard),
+    box-shadow var(--yp-duration-fast) var(--yp-ease-standard);
 }
 
-.back-button:focus-visible {
+:is(.menu-item, .back-button, .login-redirect-button, .logout-buttons button):hover {
+  border-color: var(--yp-accent);
+  background-color: color-mix(in srgb, var(--user-row-bg) 80%, var(--yp-action));
+}
+
+:is(.menu-item, .back-button, .login-redirect-button, .logout-buttons button):active {
+  background-color: var(--user-panel-bg);
+}
+
+:is(.menu-item, .back-button, .login-redirect-button, .logout-buttons button):focus-visible {
   outline: 2px solid var(--yp-focus);
   outline-offset: 2px;
 }
 
-/* =========================================
-   ESTADO NO AUTENTICADO
-   ========================================= */
+.menu-item-label { min-width: 0; }
+.back-button { justify-self: start; color: var(--yp-muted); }
 
-.menu-content.not-authenticated {
-  align-items: center;
-  justify-content: center;
-  gap: var(--yp-space-4);
+.not-authenticated {
+  gap: var(--yp-space-3);
+  justify-items: center;
   text-align: center;
 }
 
 .not-auth-icon {
-  font-size: var(--yp-font-size-3xl);
-  color: var(--yp-danger);
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.05s both;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--yp-radius-pill);
+  background: var(--user-row-bg);
+  color: var(--yp-accent);
 }
 
-.menu-content.not-authenticated .menu-title {
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.1s both;
-  color: var(--yp-danger);
-  font-weight: var(--yp-font-weight-semibold);
-  margin: 0;
-  border-bottom: none;
-  padding-bottom: 0;
+.not-auth-message { margin: 0; color: var(--yp-muted); }
+.login-redirect-button { border-color: var(--yp-action); }
+
+:is(.menu-item.menu-item-danger, .logout-buttons .logout-yes) {
+  --user-danger-start: var(--user-danger);
+  --user-danger-end: var(--user-danger-pressed);
+  color: white;
+  border-color: var(--user-danger-border);
+  background: linear-gradient(135deg, var(--user-danger-start), var(--user-danger-end));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--yp-danger) 23%, transparent);
 }
 
-.not-auth-message {
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.15s both;
-  text-align: center;
-  font-size: var(--yp-font-size-sm);
-  color: var(--yp-muted);
-  margin: 0;
-  line-height: var(--yp-line-height-relaxed);
-  max-width: 240px;
+:is(.menu-item.menu-item-danger, .logout-buttons .logout-yes):hover {
+  /* --yp-danger puro (#ef4444) no alcanza AA con texto blanco. */
+  --user-danger-start: color-mix(in srgb, var(--user-danger) 80%, var(--yp-danger));
+  --user-danger-end: var(--user-danger);
+  border-color: var(--user-danger-border);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--yp-danger) 35%, transparent);
 }
 
-.login-redirect-button {
-  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.2s both;
-  display: inline-block;
-  padding: var(--yp-space-3) var(--yp-space-5);
-  background: var(--yp-action);
-  color: var(--yp-text);
-  text-decoration: none;
-  border: var(--yp-border-width) solid var(--yp-action);
-  border-radius: var(--yp-radius-md);
-  font-size: var(--yp-font-size-sm);
-  font-weight: var(--yp-font-weight-semibold);
-  cursor: pointer;
-  transition:
-    background-color var(--yp-duration-normal) var(--yp-ease-standard),
-    transform var(--yp-duration-fast) var(--yp-ease-standard),
-    box-shadow var(--yp-duration-normal) var(--yp-ease-standard);
-  box-shadow: 0 var(--yp-space-2) var(--yp-space-4) rgba(22, 131, 255, 0.2);
+:is(.menu-item.menu-item-danger, .logout-buttons .logout-yes):active {
+  --user-danger-start: var(--user-danger-pressed);
+  --user-danger-end: var(--user-danger-pressed);
+  box-shadow: none;
 }
 
-.login-redirect-button:hover {
-  background-color: var(--yp-accent);
-  border-color: var(--yp-accent);
-  color: var(--yp-bg);
-  transform: translateY(calc(var(--yp-space-1) * -1));
-  box-shadow: 0 var(--yp-space-3) var(--yp-space-5) rgba(124, 201, 255, 0.3);
+.menu-item-danger::before {
+  content: '';
+  flex: 0 0 1.125em;
+  height: 1.125em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5m5 5H3m12-8h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.login-redirect-button:focus-visible {
-  outline: 2px solid var(--yp-focus);
-  outline-offset: 2px;
-}
-
-/* =========================================
-   MODAL DE CIERRE DE SESIÓN
-   ========================================= */
-
+/* Hermano de .user-menu: su referencia fija no cambia durante la entrada. */
 .logout-overlay {
+  pointer-events: var(--sideuser-pointer, auto);
   position: fixed;
-  inset: 0;
-  background: var(--yp-backdrop-bg);
-  -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
-  backdrop-filter: blur(var(--yp-glass-blur-subtle));
-  border-radius: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: var(--yp-z-modal-overlay);
-  animation: overlayIn var(--yp-duration-fast) var(--yp-ease-enter) both;
+  inset: 0 auto auto 0;
+  width: min(100%, 100vw);
+  height: min(100%, 100vh);
+  height: min(100%, 100dvh);
   box-sizing: border-box;
-  padding: var(--yp-space-4);
+  padding: calc(var(--yp-space-3) + env(safe-area-inset-top, 0px))
+    calc(var(--yp-space-3) + env(safe-area-inset-right, 0px))
+    calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px))
+    calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--yp-backdrop-bg);
 }
 
 .logout-modal {
-  width: min(420px, 100%);
-  max-width: 100%;
+  width: min(400px, 100%);
+  max-height: 100%;
   min-width: 0;
-  min-height: 0;
-  padding: var(--yp-space-6) var(--yp-space-5);
-  background-color: var(--yp-glass-fallback-bg);
-  border: var(--yp-border-width) solid var(--yp-glass-border);
-  border-radius: var(--yp-radius-floating);
-  box-sizing: border-box;
-  color: var(--yp-text);
+  padding: var(--yp-space-5);
   text-align: center;
-  font-family: var(--yp-font-family);
-  animation: modalIn var(--yp-duration-normal) var(--yp-ease-enter) both;
-  box-shadow: var(--yp-glass-shadow);
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .logout-modal {
-    background-color: var(--yp-glass-bg);
-    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
-    backdrop-filter: blur(var(--yp-glass-blur-subtle));
-  }
+  animation: user-surface-in var(--yp-duration-normal) var(--yp-ease-enter) backwards;
 }
 
 .logout-modal p {
-  margin: 0 0 var(--yp-space-6);
-  background: transparent;
-  font-size: var(--yp-font-size-lg);
-  font-weight: var(--yp-font-weight-medium);
-  color: var(--yp-text);
-  line-height: var(--yp-line-height-relaxed);
+  margin: 0 0 var(--yp-space-4);
+  font-size: 1.125rem;
+  font-weight: var(--yp-font-weight-semibold);
+  overflow-wrap: anywhere;
 }
 
 .logout-buttons {
   display: flex;
-  background: transparent;
-  justify-content: center;
-  align-items: center;
-  gap: var(--yp-space-4);
   flex-wrap: wrap;
+  gap: var(--yp-space-3);
+  justify-content: center;
 }
 
-.logout-buttons button {
-  min-width: 80px;
-  height: 44px;
-  padding: var(--yp-space-2) var(--yp-space-4);
-  border-radius: var(--yp-radius-pill);
-  font-family: inherit;
-  font-size: var(--yp-font-size-sm);
-  font-weight: var(--yp-font-weight-semibold);
-  cursor: pointer;
-  border: var(--yp-border-width) solid transparent;
-  transition:
-    background-color var(--yp-duration-normal) var(--yp-ease-standard),
-    transform var(--yp-duration-fast) var(--yp-ease-standard),
-    box-shadow var(--yp-duration-normal) var(--yp-ease-standard);
+.logout-buttons button { min-width: min(100%, 5rem); }
+.logout-no { color: var(--yp-muted); }
+
+@keyframes user-surface-in {
+  from { opacity: 0; transform: translateY(var(--yp-space-2)) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
-
-.logout-yes {
-  background-color: var(--yp-danger);
-  border-color: var(--yp-danger);
-  color: var(--yp-text);
-  box-shadow: 0 var(--yp-space-2) var(--yp-space-3) rgba(239, 68, 68, 0.25);
-}
-
-.logout-yes:hover {
-  background-color: #ff5a5a;
-  border-color: #ff5a5a;
-  transform: translateY(calc(var(--yp-space-1) * -1));
-  box-shadow: 0 var(--yp-space-3) var(--yp-space-4) rgba(239, 68, 68, 0.35);
-}
-
-.logout-yes:focus-visible {
-  outline: 2px solid var(--yp-danger);
-  outline-offset: 2px;
-}
-
-.logout-no {
-  background-color: var(--yp-surface-elevated);
-  border-color: var(--yp-glass-border);
-  color: var(--yp-muted);
-}
-
-.logout-no:hover {
-  background-color: var(--yp-surface);
-  border-color: var(--yp-muted);
-  color: var(--yp-text);
-  transform: translateY(calc(var(--yp-space-1) * -1));
-}
-
-.logout-no:focus-visible {
-  outline: 2px solid var(--yp-focus);
-  outline-offset: 2px;
-}
-
-/* =========================================
-   ANIMACIONES
-   ========================================= */
-
-@keyframes userMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(var(--yp-space-4)) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes sectionIn {
-  from {
-    opacity: 0;
-    transform: translateX(var(--yp-space-3));
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes contentIn {
-  from {
-    opacity: 0;
-    transform: translateY(var(--yp-space-2));
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes overlayIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: translateY(var(--yp-space-3)) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* =========================================
-   MOVIMIENTO REDUCIDO
-   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .user-menu,
-  .menu-content,
+  .logout-modal { animation: none; }
+
   .menu-item,
   .back-button,
-  .not-auth-icon,
-  .menu-content.not-authenticated .menu-title,
-  .not-auth-message,
   .login-redirect-button,
-  .logout-overlay,
-  .logout-modal {
-    animation: none;
-    transition: none;
-  }
-
-  .menu-item:hover,
-  .back-button:hover,
-  .login-redirect-button:hover,
-  .logout-yes:hover,
-  .logout-no:hover {
-    transform: none;
-  }
-}
-
-/* =========================================
-   RESPONSIVE MÓVIL — CONSERVADO DE FASE 3.2
-   ========================================= */
-
-@media (max-width: 960px) {
-  :host {
-    display: block;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .user-menu {
-    width: 100%;
-    max-width: 308px;
-    min-width: 0;
-    min-height: 0;
-    max-height: calc(100vh - var(--yp-mobile-panel-offset) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
-    max-height: calc(100dvh - var(--yp-mobile-panel-offset) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
-    overflow-y: auto;
-  }
-
-  .menu-content {
-    min-height: 0;
-  }
-
-  .logout-overlay {
-    box-sizing: border-box;
-    right: auto;
-    bottom: auto;
-    width: min(100%, 100vw);
-    height: min(100%, 100vh);
-    height: min(100%, 100dvh);
-    padding: calc(var(--yp-space-3) + env(safe-area-inset-top, 0px))
-             calc(var(--yp-space-3) + env(safe-area-inset-right, 0px))
-             calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px))
-             calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    place-items: center;
-  }
-
-  .logout-modal {
-    width: min(420px, 100%);
-    min-width: 0;
-    min-height: 0;
-    max-height: 100%;
-    overflow-y: auto;
-    padding: min(30px, 5vh) min(35px, var(--yp-space-5));
-  }
-
-  .logout-buttons {
-    flex-wrap: wrap;
-  }
+  .logout-buttons button { transition: none; }
 }

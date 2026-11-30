@@ -58,116 +58,76 @@
     font-size: 18px;
 }
 
-.user-menu-backdrop {
+.user-menu-backdrop,
+.tournament-menu-backdrop {
     position: fixed;
     inset: 0 0 0 var(--yp-nav-width);
-    background: rgba(0, 0, 0, 0.38);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    z-index: 1000;
-    animation: backdropIn 0.28s ease forwards;
+    background: var(--yp-backdrop-bg);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    z-index: var(--yp-z-tournament-backdrop);
 }
 
-.user-menu-backdrop.is-closing {
-    animation: backdropOut 0.24s ease forwards;
+.user-menu-backdrop.is-closing,
+.tournament-menu-backdrop.is-closing,
+.tournament-panel.is-closing {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Solo una capa visible si coinciden ambos estados. Torneos tiene prioridad
+   visual; CSS no cambia el estado de SideUser ni sus eventos. */
+.layout-container:has(> .tournament-panel:not(.is-closing)) > .user-menu-backdrop,
+.layout-container:has(> .tournament-panel:not(.is-closing)) > .sideuser-panel {
+    visibility: hidden;
+}
+
+.layout-container:has(> .tournament-panel:not(.is-closing)) > .layout-header {
+    --yp-tournament-trophy: hidden;
+    --yp-tournament-cross: visible;
+    --yp-tournament-control-tint: 18%;
+    --yp-tournament-control-border: var(--yp-action);
+    --yp-tournament-control-ink: var(--yp-accent);
+}
+
+.layout-container:has(> .sideuser-panel:not(.is-closing)):not(:has(> .tournament-panel:not(.is-closing))) > .layout-header {
+    --yp-user-icon: hidden;
+    --yp-user-cross: visible;
+    --yp-user-control-tint: 18%;
+    --yp-user-control-border: var(--yp-action);
+    --yp-user-control-ink: var(--yp-accent);
 }
 
 .sideuser-panel {
     position: fixed;
+    inset-block: var(--yp-space-4);
     left: var(--yp-nav-width);
-    bottom: 0;
-    z-index: 1001;
-    display: flex;
-    align-items: center;
-    transform: translateY(30px);
-    opacity: 0;
-    animation: sideuserIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    width: min(340px, calc(100% - var(--yp-nav-width) - var(--yp-space-4)));
+    z-index: var(--yp-z-user-panel);
+    pointer-events: none;
 }
 
 .sideuser-panel.is-closing {
-    animation: sideuserOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+    --sideuser-pointer: none;
+    animation: sideuser-out var(--yp-duration-fast) var(--yp-ease-exit) forwards;
+    pointer-events: none;
 }
 
-@keyframes sideuserIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes sideuserOut {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-}
-
-@keyframes backdropIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes backdropOut {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
-}
-
-.sideuser-panel app-sideuser {
-    display: block;
-    max-width: 100%;
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
-}
-
-.tournament-menu-backdrop {
-    position: fixed;
-    inset: 0 0 0 var(--yp-nav-width);
-    background: rgba(0, 0, 0, 0.38);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    z-index: 990;
-    animation: backdropIn 0.28s ease forwards;
-}
-
-.tournament-menu-backdrop.is-closing {
-    animation: backdropOut 0.24s ease forwards;
+@keyframes sideuser-out {
+    to { opacity: 0; visibility: hidden; }
 }
 
 .tournament-panel {
     position: fixed;
+    inset-block: var(--yp-space-4);
     left: var(--yp-nav-width);
-    top: 34.5%;
-    transform: translateY(-50%);
-    z-index: 991;
-    display: flex;
-    align-items: center;
-    opacity: 0;
-    animation: sideuserIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.tournament-panel.is-closing {
-    animation: sideuserOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
-}
-
-.tournament-panel app-tournament-bar {
-    display: block;
-    max-width: 100%;
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
+    right: var(--yp-space-4);
+    margin-block: auto;
+    width: min(20rem, calc(100% - var(--yp-nav-width) - var(--yp-space-4)));
+    height: max-content;
+    max-height: calc(100vh - 2 * var(--yp-space-4));
+    max-height: calc(100dvh - 2 * var(--yp-space-4));
+    z-index: var(--yp-z-tournament-panel);
 }
 
 .login-required-page {
@@ -223,168 +183,9 @@
     box-shadow: 0 18px 32px rgba(251, 191, 36, 0.38);
 }
 
-/* =========================================
-   FASE 5 — NAVEGACIÓN EXPANSIVA MÓVIL
-   ========================================= */
-
-/* Backdrop blur cuando TournamentBar está abierto (solo móvil) */
-@media (max-width: 960px) {
-  /* El backdrop de torneos termina encima de la barra */
-  .tournament-menu-backdrop {
-    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
-    backdrop-filter: blur(var(--yp-glass-blur-subtle));
-    background: rgba(8, 11, 18, 0.35);
-  }
-
-  /* El panel de torneos se posiciona como tarjetas flotantes */
-  .tournament-panel {
-    position: fixed;
-    top: auto;
-    bottom: var(--yp-mobile-nav-bottom-space);
-    left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
-    right: calc(var(--yp-space-3) + env(safe-area-inset-right, 0px));
-    width: auto;
-    max-width: none;
-    transform: none;
-    align-items: flex-end;
-    justify-content: center;
-    gap: var(--yp-space-3);
-    z-index: var(--yp-z-tournament-panel);
-    opacity: 1;
-    animation: none;
-    pointer-events: none;
-  }
-
-  .tournament-panel app-tournament-bar,
-  .tournament-panel .menu-item {
-    pointer-events: auto;
-  }
-
-  .tournament-panel.is-closing {
-    animation: none;
-    opacity: 0;
-    transition: opacity var(--yp-duration-fast) var(--yp-ease-standard);
-  }
-
-  .tournament-panel app-tournament-bar {
-    box-shadow: none;
-    max-width: none;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: var(--yp-space-3);
-  }
-
-  /* Transformación a X del botón Torneos cuando el menú está abierto.
-     ::ng-deep necesario para atravesar la encapsulación de Angular. */
-  :host ::ng-deep .layout-container:has(.tournament-panel:not(.is-closing)) app-navigator .menu-item[aria-label="Torneos"] {
-    background: var(--yp-surface-elevated);
-    border-color: var(--yp-glass-border);
-    box-shadow: var(--yp-glass-shadow);
-  }
-
-  :host ::ng-deep .layout-container:has(.tournament-panel:not(.is-closing)) app-navigator .menu-item[aria-label="Torneos"] .menu-icon {
-    display: none;
-  }
-
-  :host ::ng-deep .layout-container:has(.tournament-panel:not(.is-closing)) app-navigator .menu-item[aria-label="Torneos"]::before,
-  :host ::ng-deep .layout-container:has(.tournament-panel:not(.is-closing)) app-navigator .menu-item[aria-label="Torneos"]::after {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 2px;
-    background: var(--yp-text);
-    border-radius: 1px;
-    top: 50%;
-    left: 50%;
-  }
-
-  :host ::ng-deep .layout-container:has(.tournament-panel:not(.is-closing)) app-navigator .menu-item[aria-label="Torneos"]::before {
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-
-  :host ::ng-deep .layout-container:has(.tournament-panel:not(.is-closing)) app-navigator .menu-item[aria-label="Torneos"]::after {
-    transform: translate(-50%, -50%) rotate(-45deg);
-  }
-
-  /* El backdrop de usuario también termina encima de la barra */
-  .user-menu-backdrop {
-    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
-    backdrop-filter: blur(var(--yp-glass-blur-subtle));
-    background: rgba(8, 11, 18, 0.35);
-  }
-
-  /* El panel de usuario se posiciona sobre la barra */
-  .sideuser-panel {
-    top: auto;
-    bottom: var(--yp-mobile-nav-bottom-space);
-    left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
-    right: calc(var(--yp-space-3) + env(safe-area-inset-right, 0px));
-    width: auto;
-    max-width: none;
-    align-items: flex-end;
-    justify-content: flex-end;
-    transform: none;
-    opacity: 1;
-    animation: none;
-  }
-
-  .sideuser-panel.is-closing {
-    animation: none;
-    opacity: 0;
-    transition: opacity var(--yp-duration-fast) var(--yp-ease-standard);
-  }
-
-  .sideuser-panel app-sideuser {
-    max-width: 308px;
-    width: 100%;
-  }
-}
-
-/* Desktop: integración visual de TournamentBar con Navigator */
-@media (min-width: 961px) {
-  .tournament-panel {
-    left: var(--yp-nav-width);
-    top: auto;
-    bottom: auto;
-    transform: none;
-    position: relative;
-    display: none;
-  }
-
-  .tournament-panel.is-closing {
-    display: none;
-  }
-
-  /* Cuando está abierto, se muestra como submenú del Navigator */
-  .layout-container:has(.tournament-panel:not(.is-closing)) .tournament-panel {
-    display: flex;
-    position: fixed;
-    left: var(--yp-nav-width);
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: var(--yp-z-tournament-panel);
-    opacity: 1;
-    animation: sideuserIn var(--yp-duration-slow) var(--yp-ease-enter) both;
-  }
-}
-
-/* Reduced motion para los paneles */
-@media (prefers-reduced-motion: reduce) {
-  .tournament-panel,
-  .sideuser-panel {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* 960px se comparte con Navigator y los dos paneles: cambiarlo coordinadamente.
-   200px lateral + 704px mínimos de tarjetas + 40px padding + scrollbar ~15px.
-   min(% , vw) y la corrección bottom mantienen las cajas en el viewport CSS si
-   contenido ajeno desborda y el navegador móvil amplía el bloque de los fixed.
-   No ocultan ni corrigen ese desbordamiento interno de otras páginas. */
 @media (max-width: 960px) {
     .layout-container {
+        --tournament-bottom: calc(var(--yp-mobile-nav-effective-height) + 2 * var(--yp-space-3) + env(safe-area-inset-bottom, 0px));
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "main" "footer";
         padding-bottom: var(--yp-mobile-nav-bottom-space);
@@ -405,8 +206,7 @@
         box-shadow: none;
     }
 
-    /* El backdrop termina encima de la barra: sus cuatro acciones siguen
-       disponibles. Se conservan los niveles relativos ya existentes. */
+    /* El filtro termina antes del dock y queda por debajo de ambos paneles. */
     .user-menu-backdrop,
     .tournament-menu-backdrop {
         inset: 0 0 calc(var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)) 0;
@@ -414,34 +214,37 @@
         bottom: max(calc(var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)), calc(100% - 100dvh + var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)));
     }
 
-    .sideuser-panel,
     .tournament-panel {
         top: auto;
+        bottom: var(--tournament-bottom);
+        bottom: max(var(--tournament-bottom), calc(100% - 100vh + var(--tournament-bottom)));
+        bottom: max(var(--tournament-bottom), calc(100% - 100dvh + var(--tournament-bottom)));
         left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
-        bottom: var(--yp-mobile-panel-offset);
-        bottom: max(var(--yp-mobile-panel-offset), calc(100% - 100vh + var(--yp-mobile-panel-offset)));
-        bottom: max(var(--yp-mobile-panel-offset), calc(100% - 100dvh + var(--yp-mobile-panel-offset)));
-        width: min(308px, calc(100% - var(--yp-space-3) - var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc(100vw - var(--yp-space-3) - var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
-        min-width: 0;
-        align-items: flex-start;
-        /* Misma entrada y duración, sin retener transform al terminar:
-           el modal fixed debe volver a referenciar el viewport. */
-        transform: none;
-        opacity: 1;
-        animation-fill-mode: backwards;
+        right: calc(var(--yp-space-3) + env(safe-area-inset-right, 0px));
+        width: min(20rem, calc(100% - 2 * var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc(100vw - 2 * var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+        margin: 0 auto;
+        max-height: calc(100vh - var(--tournament-bottom) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
+        max-height: calc(100dvh - var(--tournament-bottom) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
     }
 
-    .sideuser-panel app-sideuser,
-    .tournament-panel app-tournament-bar {
-        width: 100%;
-        min-width: 0;
+    .sideuser-panel {
+        --user-bottom: calc(var(--yp-mobile-nav-effective-height) + 2 * var(--yp-space-3) + env(safe-area-inset-bottom, 0px));
+        --user-total-inline-inset: calc(2 * var(--yp-space-3) + env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px));
+        --sideuser-align: end;
+        top: calc(var(--yp-space-3) + env(safe-area-inset-top, 0px));
+        left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+        right: calc(var(--yp-space-3) + env(safe-area-inset-right, 0px));
+        bottom: var(--user-bottom);
+        bottom: max(var(--user-bottom), calc(100% - 100vh + var(--user-bottom)));
+        bottom: max(var(--user-bottom), calc(100% - 100dvh + var(--user-bottom)));
+        margin: 0 auto;
+        width: min(340px, calc(100% - var(--user-total-inline-inset)), calc(100vw - var(--user-total-inline-inset)));
     }
+}
 
-    /* Si el modal se abre durante la entrada, retirar también el transform
-       animado en ese instante. No cambia temporizadores ni lógica de sesión. */
-    .sideuser-panel:has(.logout-overlay) {
+@media (prefers-reduced-motion: reduce) {
+    .sideuser-panel.is-closing {
         animation: none;
-        transform: none;
-        opacity: 1;
+        visibility: hidden;
     }
 }
