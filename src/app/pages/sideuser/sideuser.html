@@ -1,14 +1,16 @@
+<!-- Font Awesome para iconos de la interfaz de usuario -->
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 />
 
-<div class="user-menu">
+<!-- Contenedor principal del menú de usuario con glassmorphism oscuro -->
+<div class="user-menu" role="dialog" aria-label="Menú de usuario" aria-modal="true">
 
   <!-- MENSAJE DE NO AUTENTICADO -->
   @if (!isAuthenticated()) {
     <div class="menu-content not-authenticated">
-      <div class="not-auth-icon">
+      <div class="not-auth-icon" aria-hidden="true">
         <i class="fa-solid fa-lock"></i>
       </div>
       <div class="menu-title">Acceso Restringido</div>
@@ -24,136 +26,129 @@
   <!-- MENÚ PRINCIPAL -->
   @if (isAuthenticated() && currentMenu === 'main') {
     <div class="menu-content">
-
       <div class="menu-title">Usuario</div>
 
-      <button class="menu-item" (click)="openMenu('general')">
-        Información General
+      <button class="menu-item" type="button" (click)="openMenu('general')">
+        <span class="menu-item-label">Información General</span>
       </button>
 
-      <button class="menu-item" (click)="openMenu('config')">
-        Configuración
+      <button class="menu-item" type="button" (click)="openMenu('config')">
+        <span class="menu-item-label">Configuración</span>
       </button>
 
-      <button class="menu-item" (click)="openMenu('help')">
-        Ayuda
+      <button class="menu-item" type="button" (click)="openMenu('help')">
+        <span class="menu-item-label">Ayuda</span>
       </button>
 
-      <button class="menu-item" (click)="openLogoutModal()">
-        Cerrar Sesión
+      <button class="menu-item menu-item-danger" type="button" (click)="openLogoutModal()">
+        <span class="menu-item-label">Cerrar Sesión</span>
       </button>
-
     </div>
   }
-
 
   <!-- INFORMACIÓN GENERAL -->
   @if (isAuthenticated() && currentMenu === 'general') {
     <div class="menu-content">
-
-      <button class="back-button" (click)="openMenu('main')">
+      <button class="back-button" type="button" (click)="openMenu('main')" aria-label="Volver al menú principal">
         ← Usuario
       </button>
 
       <div class="menu-title">Información General</div>
 
-      <button class="menu-item" (click)="navigateTo('/torneos_inscritos')">
-        Torneos Inscritos
+      <button class="menu-item" type="button" (click)="navigateTo('/torneos_inscritos')">
+        <span class="menu-item-label">Torneos Inscritos</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/historial')">
-        Torneos Participantes
+      <button class="menu-item" type="button" (click)="navigateTo('/historial')">
+        <span class="menu-item-label">Torneos Participantes</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/stats')">
-        Estadísticas
+      <button class="menu-item" type="button" (click)="navigateTo('/stats')">
+        <span class="menu-item-label">Estadísticas</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/teams')">
-        Equipo(s)
+      <button class="menu-item" type="button" (click)="navigateTo('/teams')">
+        <span class="menu-item-label">Equipo(s)</span>
       </button>
-
     </div>
   }
-
 
   <!-- CONFIGURACIÓN -->
   @if (isAuthenticated() && currentMenu === 'config') {
     <div class="menu-content">
-
-      <button class="back-button" (click)="openMenu('main')">
+      <button class="back-button" type="button" (click)="openMenu('main')" aria-label="Volver al menú principal">
         ← Usuario
       </button>
 
       <div class="menu-title">Configuración</div>
 
-      <button class="menu-item" (click)="navigateTo('/fondo')">
-        Configuración de fondo
+      <button class="menu-item" type="button" (click)="navigateTo('/fondo')">
+        <span class="menu-item-label">Configuración de fondo</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/notificaciones')">
-        Notificaciones
+      <button class="menu-item" type="button" (click)="navigateTo('/notificaciones')">
+        <span class="menu-item-label">Notificaciones</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/privacidad')">
-        Privacidad
+      <button class="menu-item" type="button" (click)="navigateTo('/privacidad')">
+        <span class="menu-item-label">Privacidad</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/perfil')">
-        Perfil
+      <button class="menu-item" type="button" (click)="navigateTo('/perfil')">
+        <span class="menu-item-label">Perfil</span>
       </button>
-
     </div>
   }
-
 
   <!-- AYUDA -->
   @if (isAuthenticated() && currentMenu === 'help') {
     <div class="menu-content">
-
-      <button class="back-button" (click)="openMenu('main')">
+      <button class="back-button" type="button" (click)="openMenu('main')" aria-label="Volver al menú principal">
         ← Usuario
       </button>
 
       <div class="menu-title">Ayuda</div>
 
-      <button class="menu-item" (click)="navigateTo('/tyc')">
-        Términos y Condiciones
+      <button class="menu-item" type="button" (click)="navigateTo('/tyc')">
+        <span class="menu-item-label">Términos y Condiciones</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/privacidad')">
-        Privacidad
+      <button class="menu-item" type="button" (click)="navigateTo('/privacidad')">
+        <span class="menu-item-label">Privacidad</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/faq')">
-        Preguntas Frecuentes
+      <button class="menu-item" type="button" (click)="navigateTo('/faq')">
+        <span class="menu-item-label">Preguntas Frecuentes</span>
       </button>
 
-      <button class="menu-item" (click)="navigateTo('/tutoriales')">
-        Tutoriales - Modo de uso
+      <button class="menu-item" type="button" (click)="navigateTo('/tutoriales')">
+        <span class="menu-item-label">Tutoriales - Modo de uso</span>
       </button>
-
     </div>
   }
 
 </div>
 
-
 <!-- MODAL CERRAR SESIÓN -->
-
 @if (showLogoutModal) {
-  <div class="logout-overlay">
+  <div class="logout-overlay" role="dialog" aria-modal="true" aria-labelledby="logout-title">
     <div class="logout-modal">
-      <p>¿Está seguro de Cerrar Sesión?</p>
+      <p id="logout-title">¿Está seguro de Cerrar Sesión?</p>
       <div class="logout-buttons">
         <button
           class="logout-yes"
-          (click)="confirmLogout()">
+          type="button"
+          (click)="confirmLogout()"
+          aria-label="Confirmar cierre de sesión"
+        >
           Sí
         </button>
         <button
           class="logout-no"
-          (click)="closeLogoutModal()">
+          type="button"
+          (click)="closeLogoutModal()"
+          aria-label="Cancelar cierre de sesión"
+        >
           No
         </button>
       </div>

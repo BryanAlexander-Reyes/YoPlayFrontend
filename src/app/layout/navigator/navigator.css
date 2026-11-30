@@ -1,137 +1,287 @@
-body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: #e8e8e8;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "SF Pro Display", "SF Pro", Arial, sans-serif;
-}
+/* =========================================
+   NAVIGATOR — Navegación principal de YoPLAY
+   Integrado con el sistema de diseño (77 tokens).
+   Desktop: sidebar flotante glass.
+   Mobile (≤960px): dock flotante tipo cápsula.
+   ========================================= */
 
+/* Host: contenedor del componente dentro de la columna Grid de Layout */
 :host {
-    min-height: 100vh;
-    margin-left: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  display: block;
+  width: calc(var(--yp-nav-width) - var(--yp-space-8) - var(--yp-space-8));
+  max-width: 100%;
+  min-width: 0;
+  color: var(--yp-text);
+  font-family: var(--yp-font-family);
+  font-size: var(--yp-font-size-sm);
+  line-height: var(--yp-line-height-normal);
 }
 
+/* Superficie principal: glassmorphism oscuro con fallback opaco */
+.navigator-surface {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--yp-space-2), 2vh, var(--yp-space-5));
+  width: 100%;
+  max-height: calc(100vh - var(--yp-space-4) - var(--yp-space-4));
+  max-height: calc(100dvh - var(--yp-space-4) - var(--yp-space-4));
+  box-sizing: border-box;
+  padding: var(--yp-space-3);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: var(--yp-space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--yp-glass-border) transparent;
+  background-color: var(--yp-glass-fallback-bg);
+  border: var(--yp-border-width) solid var(--yp-glass-border);
+  border-radius: var(--yp-radius-floating);
+  box-shadow: var(--yp-glass-shadow);
+  transition: background-color var(--yp-duration-normal) var(--yp-ease-standard);
+}
+
+/* Mejora progresiva: glassmorphism cuando el navegador lo soporta */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navigator-surface {
+    background-color: var(--yp-glass-bg);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-panel));
+    backdrop-filter: blur(var(--yp-glass-blur-panel));
+  }
+}
+
+/* Logo de YoPLAY */
 .logo-section {
-    width: 96px;
-    height: 96px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    overflow: hidden;
-    margin-bottom: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-block: clamp(var(--yp-space-1), 1vh, var(--yp-space-3));
 }
 
 .logo-section img {
-    width: 72px;
-    height: 72px;
-    object-fit: contain;
-    display: block;
+  display: block;
+  width: 100%;
+  max-width: calc(var(--yp-space-8) + var(--yp-space-8) + var(--yp-space-8));
+  height: auto;
+  object-fit: contain;
 }
 
+/* Contenedor de opciones de navegación */
 .side-menu {
-    width: 96px;
-    height: 480px;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow:
-        0 8px 16px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--yp-space-1);
+  flex-shrink: 0;
 }
 
+/* Cada opción de navegación */
 .menu-item {
-    width: 96px;
-    height: 96px;
-    flex: 0 0 96px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    transition:
-        background 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--yp-space-1);
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: clamp(var(--yp-space-2), 1.5vh, var(--yp-space-4)) var(--yp-space-2);
+  border: var(--yp-border-width) solid transparent;
+  border-radius: var(--yp-radius-md);
+  background-color: transparent;
+  color: var(--yp-muted);
+  font: inherit;
+  font-weight: var(--yp-font-weight-medium);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--yp-duration-normal) var(--yp-ease-standard),
+    border-color var(--yp-duration-normal) var(--yp-ease-standard),
+    color var(--yp-duration-normal) var(--yp-ease-standard),
+    transform var(--yp-duration-fast) var(--yp-ease-standard);
 }
 
-.menu-item input {
-    display: none;
+.menu-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .menu-icon {
-    width: 36px;
-    height: 36px;
-
-    fill: #000000;
-
-    transition:
-        transform 0.25s ease,
-        fill 0.25s ease;
+  width: var(--yp-space-6);
+  height: var(--yp-space-6);
+  flex-shrink: 0;
+  fill: currentColor;
+  color: inherit;
 }
 
-.menu-item:hover .menu-icon {
-    fill: #167b86;
-    transform: scale(1.12);
-}
-
+/* Estados visuales */
 .menu-item:hover {
-    background: linear-gradient(90deg, #d9f5f7 0%, #edfafa 100%);
+  background-color: var(--yp-surface-elevated);
+  border-color: var(--yp-glass-border);
+  color: var(--yp-text);
 }
 
-.menu-item:has(input:checked) .menu-icon {
-    fill: #000000;
-    transform: scale(1.08);
+/* Ruta activa: no representa apertura de paneles */
+.menu-item.is-active {
+  background-color: var(--yp-surface);
+  border-color: var(--yp-action);
+  color: var(--yp-accent);
 }
 
-.menu-item:has(input:checked):hover .menu-icon {
-    fill: #167b86;
-    transform: scale(1.12);
+.menu-item:focus-visible {
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 2px;
 }
 
-.menu-item:nth-child(4) {
-    visibility: hidden;
-    pointer-events: none;
-    height: 80px;
-    flex-basis: 80px;
+.menu-item:active {
+  border-color: var(--yp-action);
+  color: var(--yp-text);
+  transform: translateY(1px);
 }
 
-.menu-item:nth-child(1) {
-    order: 1;
+/* Oculta solo la opción sin funcionalidad */
+.menu-item[hidden] {
+  display: none;
 }
 
-.menu-item:nth-child(5) {
-    order: 5;
+/* Icono de "Crear torneo": dos capas con opacidad diferenciada */
+.menu-item-create .menu-icon path:first-child {
+  opacity: 0.5;
 }
 
-.menu-item:nth-child(2) {
-    order: 2;
+.menu-item-create .menu-icon path:last-child {
+  opacity: 1;
 }
 
-.menu-item:nth-child(3) {
-    order: 3;
+/* =========================================
+   MODO MÓVIL (≤960px) — Dock flotante
+   ========================================= */
+
+@media (max-width: 960px) {
+  :host {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Dock: cápsula horizontal flotante — superficie azul translúcida */
+  .navigator-surface {
+    height: 100%;
+    max-height: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: var(--yp-space-1);
+    padding: var(--yp-space-1) var(--yp-space-2);
+    border-radius: var(--yp-radius-pill);
+    overflow: visible;
+    background-color: var(--yp-glass-fallback-bg);
+    border: var(--yp-border-width) solid rgba(22, 131, 255, 0.25);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .navigator-surface {
+      background-color: rgba(15, 23, 42, 0.65);
+      -webkit-backdrop-filter: blur(var(--yp-glass-blur-panel));
+      backdrop-filter: blur(var(--yp-glass-blur-panel));
+    }
+  }
+
+  .logo-section {
+    display: none;
+  }
+
+  .side-menu {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    min-height: 100%;
+    min-width: 0;
+    width: 100%;
+    gap: var(--yp-space-1);
+  }
+
+  /* Opciones del dock: verticales, compactas */
+  .menu-item {
+    flex: 1 1 0;
+    flex-direction: column;
+    width: auto;
+    min-height: 44px;
+    padding: var(--yp-space-1);
+    border-radius: var(--yp-radius-md);
+    gap: 2px;
+  }
+
+  .menu-label {
+    font-size: max(var(--yp-font-size-xs), 0.7rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .menu-icon {
+    width: var(--yp-space-5);
+    height: var(--yp-space-5);
+  }
+
+  /* Botón Torneos: circular y destacado */
+  .menu-item[aria-label="Torneos"] {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--yp-action), var(--yp-accent));
+    color: var(--yp-text);
+    box-shadow: 0 var(--yp-space-2) var(--yp-space-4) rgba(22, 131, 255, 0.35);
+    border: var(--yp-border-width) solid rgba(124, 201, 255, 0.4);
+    padding: 0;
+    gap: 0;
+    position: relative;
+    overflow: visible;
+    transition:
+      background var(--yp-duration-normal) var(--yp-ease-standard),
+      transform var(--yp-duration-fast) var(--yp-ease-standard),
+      box-shadow var(--yp-duration-normal) var(--yp-ease-standard);
+  }
+
+  .menu-item[aria-label="Torneos"] .menu-icon {
+    width: var(--yp-space-6);
+    height: var(--yp-space-6);
+  }
+
+  .menu-item[aria-label="Torneos"] .menu-label {
+    display: none;
+  }
+
+  .menu-item[aria-label="Torneos"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 var(--yp-space-3) var(--yp-space-5) rgba(22, 131, 255, 0.45);
+  }
+
+  .menu-item[aria-label="Torneos"]:active {
+    transform: scale(0.95);
+  }
+
+  /* Transformación a X cuando TournamentBar está abierto.
+     El estado se detecta mediante :has() en el contenedor de Layout.
+     Los estilos se aplican en layout.css (fuera del scope del componente). */
 }
 
-.menu-item:nth-child(4) {
-    order: 4;
-}
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
 
-.menu-item:nth-child(3) .menu-icon path:first-child {
-    opacity: 0.5;
-}
+@media (prefers-reduced-motion: reduce) {
+  .navigator-surface {
+    transition: none;
+  }
 
-.menu-item:nth-child(3) .menu-icon path:last-child {
-    opacity: 1;
+  .menu-item {
+    transition: none;
+  }
+
+  .menu-item:active {
+    transform: none;
+  }
 }

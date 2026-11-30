@@ -1,155 +1,150 @@
+/* =========================================
+   SIDEUSER — Menú de usuario con Glassmorphism oscuro
+   Integrado visualmente con Navigator.
+   Reutiliza los 77 tokens CSS de src/styles.css.
+   ========================================= */
+
+/* Contenedor principal: superficie glass oscura */
 .user-menu {
-    width: 308px;
-    min-height: 421px;
-    background-color: rgba(255, 255, 255, 0.6);
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    box-sizing: border-box;
-    color: #000000;
-    font-family: "SF Pro Display", "SF Pro", Arial, sans-serif;
-    overflow: hidden;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-    animation: userMenuIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  width: 308px;
+  min-height: 0;
+  background-color: var(--yp-glass-fallback-bg);
+  border: var(--yp-border-width) solid var(--yp-glass-border);
+  border-radius: var(--yp-radius-floating);
+  box-sizing: border-box;
+  color: var(--yp-text);
+  font-family: var(--yp-font-family);
+  font-size: var(--yp-font-size-sm);
+  line-height: var(--yp-line-height-normal);
+  overflow: hidden;
+  box-shadow: var(--yp-glass-shadow);
+  animation: userMenuIn var(--yp-duration-slow) var(--yp-ease-enter) both;
 }
 
+/* Mejora progresiva: glassmorphism cuando el navegador lo soporta */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .user-menu {
+    background-color: var(--yp-glass-bg);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-panel));
+    backdrop-filter: blur(var(--yp-glass-blur-panel));
+  }
+}
 
+/* Contenido del menú: flex column con espaciado consistente */
 .menu-content {
-    width: 100%;
-    min-height: 421px;
-    display: flex;
-    flex-direction: column;
-    padding: 25px 20px;
-    box-sizing: border-box;
-    animation: sectionIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--yp-space-5) var(--yp-space-4);
+  box-sizing: border-box;
+  animation: sectionIn var(--yp-duration-slow) var(--yp-ease-enter) 0.08s both;
 }
 
-
+/* Título del menú */
 .menu-title {
-    font-size: 16px;
-    font-weight: 500;
-    text-align: center;
-    margin-bottom: 24px;
-    animation: contentIn 0.3s ease-out 0.08s both;
+  font-size: var(--yp-font-size-md);
+  font-weight: var(--yp-font-weight-semibold);
+  text-align: center;
+  color: var(--yp-text);
+  margin: 0 0 var(--yp-space-5);
+  padding-bottom: var(--yp-space-3);
+  border-bottom: var(--yp-border-width) solid var(--yp-glass-border);
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.08s both;
 }
 
-
+/* Items del menú: botones uniformes con estados claros */
 .menu-item {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-family: inherit;
-    font-size: 15px;
-    text-align: left;
-    padding: 14px 12px;
-    cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-    animation: contentIn 0.3s ease-out 0.12s both;
+  width: 100%;
+  background: transparent;
+  border: var(--yp-border-width) solid transparent;
+  border-radius: var(--yp-radius-md);
+  color: var(--yp-muted);
+  font-family: inherit;
+  font-size: var(--yp-font-size-sm);
+  font-weight: var(--yp-font-weight-medium);
+  text-align: left;
+  padding: var(--yp-space-3) var(--yp-space-4);
+  margin-bottom: var(--yp-space-1);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color var(--yp-duration-normal) var(--yp-ease-standard),
+    border-color var(--yp-duration-normal) var(--yp-ease-standard),
+    color var(--yp-duration-normal) var(--yp-ease-standard),
+    transform var(--yp-duration-fast) var(--yp-ease-standard);
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.12s both;
 }
-
 
 .menu-item:hover {
-    background-color: #e8e8e8;
-    border-radius: 10px;
-    transform: translateX(4px);
+  background-color: var(--yp-surface-elevated);
+  border-color: var(--yp-glass-border);
+  color: var(--yp-text);
+  transform: translateX(var(--yp-space-1));
 }
 
+.menu-item:focus-visible {
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 2px;
+}
 
+.menu-item:active {
+  border-color: var(--yp-action);
+  color: var(--yp-text);
+  transform: translateX(var(--yp-space-1)) translateY(1px);
+}
+
+/* Item de peligro (Cerrar Sesión) */
+.menu-item-danger {
+  color: var(--yp-danger);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.menu-item-danger:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: var(--yp-danger);
+  color: var(--yp-danger);
+}
+
+.menu-item-danger:focus-visible {
+  outline-color: var(--yp-danger);
+}
+
+.menu-item-label {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Botón de regreso */
 .back-button {
-    width: fit-content;
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 0;
-    margin-bottom: 20px;
-    transition: color 0.2s ease, transform 0.2s ease;
-    animation: contentIn 0.3s ease-out both;
+  width: fit-content;
+  background: transparent;
+  border: none;
+  color: var(--yp-muted);
+  font-family: inherit;
+  font-size: var(--yp-font-size-sm);
+  font-weight: var(--yp-font-weight-medium);
+  cursor: pointer;
+  padding: var(--yp-space-1) var(--yp-space-2);
+  margin: 0 0 var(--yp-space-4);
+  border-radius: var(--yp-radius-sm);
+  transition:
+    color var(--yp-duration-normal) var(--yp-ease-standard),
+    background-color var(--yp-duration-normal) var(--yp-ease-standard),
+    transform var(--yp-duration-fast) var(--yp-ease-standard);
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) both;
 }
-
 
 .back-button:hover {
-    color: #102a43;
-    transform: translateX(-4px);
+  color: var(--yp-text);
+  background-color: var(--yp-surface-elevated);
+  transform: translateX(calc(var(--yp-space-1) * -1));
 }
 
-.logout-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    border-radius: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    animation: overlayIn 0.24s ease-out both;
-}
-
-
-.logout-modal {
-    width: 420px;
-    padding: 30px 35px;
-    background-color: #ffffff;
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    box-sizing: border-box;
-    color: #000000;
-    text-align: center;
-    font-family: "SF Pro", Arial, sans-serif;
-    animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-
-.logout-modal p {
-    margin: 0 0 30px;
-    background: transparent;
-    font-size: 18px;
-}
-
-
-.logout-buttons {
-    display: flex;
-    background: transparent;
-    justify-content: center;
-    align-items: center;
-    gap: 35px;
-}
-
-
-.logout-buttons button {
-    width: 95px;
-    height: 52px;
-    border-radius: 30px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.logout-yes {
-    background-color: #a94442;
-    border: 1px solid #a94442;
-    color: white;
-}
-
-
-.logout-yes:hover {
-    background-color: #ff0000;
-    transform: scale(1.03);
-}
-
-
-.logout-no {
-    background-color: #e8e8e8;
-    border: 1px solid #102a43;
-    color: #000000;
-}
-
-
-.logout-no:hover {
-    background-color: #d5d5d5;
+.back-button:focus-visible {
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 2px;
 }
 
 /* =========================================
@@ -157,109 +152,318 @@
    ========================================= */
 
 .menu-content.not-authenticated {
-    background: linear-gradient(135deg, #f5e6e8 0%, #e8dfe6 100%);
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--yp-space-4);
+  text-align: center;
 }
 
 .not-auth-icon {
-    font-size: 48px;
-    color: #a94442;
-    animation: contentIn 0.3s ease-out 0.05s both;
+  font-size: var(--yp-font-size-3xl);
+  color: var(--yp-danger);
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.05s both;
 }
 
 .menu-content.not-authenticated .menu-title {
-    animation: contentIn 0.3s ease-out 0.1s both;
-    color: #a94442;
-    font-weight: 600;
-    margin: 0;
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.1s both;
+  color: var(--yp-danger);
+  font-weight: var(--yp-font-weight-semibold);
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .not-auth-message {
-    animation: contentIn 0.3s ease-out 0.15s both;
-    text-align: center;
-    font-size: 14px;
-    color: #555;
-    margin: 10px 0 20px;
-    line-height: 1.5;
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.15s both;
+  text-align: center;
+  font-size: var(--yp-font-size-sm);
+  color: var(--yp-muted);
+  margin: 0;
+  line-height: var(--yp-line-height-relaxed);
+  max-width: 240px;
 }
 
 .login-redirect-button {
-    animation: contentIn 0.3s ease-out 0.2s both;
-    display: inline-block;
-    padding: 12px 24px;
-    background-color: #1683ff;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-    border: none;
-    cursor: pointer;
+  animation: contentIn var(--yp-duration-normal) var(--yp-ease-enter) 0.2s both;
+  display: inline-block;
+  padding: var(--yp-space-3) var(--yp-space-5);
+  background: var(--yp-action);
+  color: var(--yp-text);
+  text-decoration: none;
+  border: var(--yp-border-width) solid var(--yp-action);
+  border-radius: var(--yp-radius-md);
+  font-size: var(--yp-font-size-sm);
+  font-weight: var(--yp-font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--yp-duration-normal) var(--yp-ease-standard),
+    transform var(--yp-duration-fast) var(--yp-ease-standard),
+    box-shadow var(--yp-duration-normal) var(--yp-ease-standard);
+  box-shadow: 0 var(--yp-space-2) var(--yp-space-4) rgba(22, 131, 255, 0.2);
 }
 
 .login-redirect-button:hover {
-    background-color: #0b72ff;
-    transform: translateY(-2px);
+  background-color: var(--yp-accent);
+  border-color: var(--yp-accent);
+  color: var(--yp-bg);
+  transform: translateY(calc(var(--yp-space-1) * -1));
+  box-shadow: 0 var(--yp-space-3) var(--yp-space-5) rgba(124, 201, 255, 0.3);
 }
 
+.login-redirect-button:focus-visible {
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   MODAL DE CIERRE DE SESIÓN
+   ========================================= */
+
+.logout-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--yp-backdrop-bg);
+  -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
+  backdrop-filter: blur(var(--yp-glass-blur-subtle));
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--yp-z-modal-overlay);
+  animation: overlayIn var(--yp-duration-fast) var(--yp-ease-enter) both;
+  box-sizing: border-box;
+  padding: var(--yp-space-4);
+}
+
+.logout-modal {
+  width: min(420px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--yp-space-6) var(--yp-space-5);
+  background-color: var(--yp-glass-fallback-bg);
+  border: var(--yp-border-width) solid var(--yp-glass-border);
+  border-radius: var(--yp-radius-floating);
+  box-sizing: border-box;
+  color: var(--yp-text);
+  text-align: center;
+  font-family: var(--yp-font-family);
+  animation: modalIn var(--yp-duration-normal) var(--yp-ease-enter) both;
+  box-shadow: var(--yp-glass-shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .logout-modal {
+    background-color: var(--yp-glass-bg);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    backdrop-filter: blur(var(--yp-glass-blur-subtle));
+  }
+}
+
+.logout-modal p {
+  margin: 0 0 var(--yp-space-6);
+  background: transparent;
+  font-size: var(--yp-font-size-lg);
+  font-weight: var(--yp-font-weight-medium);
+  color: var(--yp-text);
+  line-height: var(--yp-line-height-relaxed);
+}
+
+.logout-buttons {
+  display: flex;
+  background: transparent;
+  justify-content: center;
+  align-items: center;
+  gap: var(--yp-space-4);
+  flex-wrap: wrap;
+}
+
+.logout-buttons button {
+  min-width: 80px;
+  height: 44px;
+  padding: var(--yp-space-2) var(--yp-space-4);
+  border-radius: var(--yp-radius-pill);
+  font-family: inherit;
+  font-size: var(--yp-font-size-sm);
+  font-weight: var(--yp-font-weight-semibold);
+  cursor: pointer;
+  border: var(--yp-border-width) solid transparent;
+  transition:
+    background-color var(--yp-duration-normal) var(--yp-ease-standard),
+    transform var(--yp-duration-fast) var(--yp-ease-standard),
+    box-shadow var(--yp-duration-normal) var(--yp-ease-standard);
+}
+
+.logout-yes {
+  background-color: var(--yp-danger);
+  border-color: var(--yp-danger);
+  color: var(--yp-text);
+  box-shadow: 0 var(--yp-space-2) var(--yp-space-3) rgba(239, 68, 68, 0.25);
+}
+
+.logout-yes:hover {
+  background-color: #ff5a5a;
+  border-color: #ff5a5a;
+  transform: translateY(calc(var(--yp-space-1) * -1));
+  box-shadow: 0 var(--yp-space-3) var(--yp-space-4) rgba(239, 68, 68, 0.35);
+}
+
+.logout-yes:focus-visible {
+  outline: 2px solid var(--yp-danger);
+  outline-offset: 2px;
+}
+
+.logout-no {
+  background-color: var(--yp-surface-elevated);
+  border-color: var(--yp-glass-border);
+  color: var(--yp-muted);
+}
+
+.logout-no:hover {
+  background-color: var(--yp-surface);
+  border-color: var(--yp-muted);
+  color: var(--yp-text);
+  transform: translateY(calc(var(--yp-space-1) * -1));
+}
+
+.logout-no:focus-visible {
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
 @keyframes userMenuIn {
-    from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(var(--yp-space-4)) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes sectionIn {
-    from {
-        opacity: 0;
-        transform: translateX(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateX(var(--yp-space-3));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes contentIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(var(--yp-space-2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes overlayIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes modalIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(var(--yp-space-3)) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
+/* =========================================
+   MOVIMIENTO REDUCIDO
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 1ms !important;
-    }
+  .user-menu,
+  .menu-content,
+  .menu-item,
+  .back-button,
+  .not-auth-icon,
+  .menu-content.not-authenticated .menu-title,
+  .not-auth-message,
+  .login-redirect-button,
+  .logout-overlay,
+  .logout-modal {
+    animation: none;
+    transition: none;
+  }
+
+  .menu-item:hover,
+  .back-button:hover,
+  .login-redirect-button:hover,
+  .logout-yes:hover,
+  .logout-no:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MÓVIL — CONSERVADO DE FASE 3.2
+   ========================================= */
+
+@media (max-width: 960px) {
+  :host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .user-menu {
+    width: 100%;
+    max-width: 308px;
+    min-width: 0;
+    min-height: 0;
+    max-height: calc(100vh - var(--yp-mobile-panel-offset) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - var(--yp-mobile-panel-offset) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+  }
+
+  .menu-content {
+    min-height: 0;
+  }
+
+  .logout-overlay {
+    box-sizing: border-box;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 100vw);
+    height: min(100%, 100vh);
+    height: min(100%, 100dvh);
+    padding: calc(var(--yp-space-3) + env(safe-area-inset-top, 0px))
+             calc(var(--yp-space-3) + env(safe-area-inset-right, 0px))
+             calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px))
+             calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    place-items: center;
+  }
+
+  .logout-modal {
+    width: min(420px, 100%);
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: min(30px, 5vh) min(35px, var(--yp-space-5));
+  }
+
+  .logout-buttons {
+    flex-wrap: wrap;
+  }
 }
