@@ -5,15 +5,19 @@ import {UsuarioService} from '../../../ApisMidUsuario/usuario.service';
 import { SesionService } from '../../../services/sesion.service';
 import { EventEmitter, Output } from '@angular/core';
 import { UsuarioAuth } from '../../../models/usuario-auth';
+import { Environment } from '../../../../environments/environments';
 
+declare const google: any;
 
 @Component({
   selector: 'app-login',
   imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
+  
 })
 export class LoginComponent {
+  private readonly googleClienteId = Environment.googleClientID;
   constructor(
     private router: Router,
     private authService: UsuarioService,
@@ -53,5 +57,14 @@ export class LoginComponent {
         alert(error.mensaje);
       }
     });
+}
+
+private inicializacionGoogle(): void{
+  google.accounts.id.initialize({
+    client_id: this.googleClienteId,
+    callback: (respuesta: any) =>{
+      console.log(respuesta);
+    }
+  });
 }
 }

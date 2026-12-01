@@ -7,6 +7,7 @@ import { CorreoRegistro, CorreoRegistroResponse } from '../models/usuario-regist
 import { CodigoVerificacion, CodigoVerificacionResponse } from '../models/usuario-registro';
 import { cambiarContrasenaResponse, recuperarContrasena } from '../models/usuario-CambioContrasena';
 import { cambiarContrasena } from '../models/usuario-CambioContrasena';
+import { LoginGoogle } from '../models/login-google';
 
 
 @Injectable({
@@ -40,6 +41,9 @@ export class UsuarioService {
 
     public cambiarContrasena(usuario: cambiarContrasena): Observable<cambiarContrasenaResponse> {
         return this.requestManager.put<cambiarContrasenaResponse>('api/cambiarcontrasena', usuario);
+    }
+    public iniciarSesionGoogle(usuario: LoginGoogle):  Observable<UsuarioSesion>{
+        return this.requestManager.post<UsuarioSesion>('api/loginGoogle', usuario)
     }
 
     // traer los datos de documentos

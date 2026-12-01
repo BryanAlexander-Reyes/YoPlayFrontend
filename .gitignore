@@ -45,3 +45,6 @@ Thumbs.db
 
 # Bitácora local de aprendizaje y desarrollo
 /BITACORA_DESARROLLO.txt
+
+
+*.env
