@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {UsuarioService} from '../../../ApisMidUsuario/usuario.service';
@@ -27,7 +27,8 @@ export class LoginComponent implements AfterViewInit {
   constructor(
     private router: Router,
     private authService: UsuarioService,
-    private sesionService: SesionService, 
+    private sesionService: SesionService,
+    private cdr: ChangeDetectorRef 
   ) {}
   @Output() irARegistro = new EventEmitter<void>();
   @Output() abrirRecuperarComponent = new EventEmitter<void>();
@@ -43,10 +44,18 @@ export class LoginComponent implements AfterViewInit {
   }
   email: string = '';
   password: string = '';
+  errorCorreo: string ='';
+  errorContrasena: string='';
+  errorGeneral: string='';
+
   @Output() mostrarSpan = new EventEmitter<void>();
 
   // contraseña y usuario para prueba
   login(): void {
+    console.log('Ejecutando LoginComponent');
+    this.errorCorreo = '';
+    this.errorContrasena = '';
+    this.errorGeneral = '';
     const usuario:UsuarioAuth = {
       correo: this.email,
       contrasena: this.password
@@ -61,11 +70,25 @@ export class LoginComponent implements AfterViewInit {
           this.router.navigate(['/home']);
         }, 1500);
       },
+      // errores para traer de la api y mostrarlos en el login
       error:(error)=>{
-        alert(error.mensaje);
+        console.log('Error recibido:', error);
+        switch (error.codigo){
+          case 'UsuarioIncorrecto':
+            this.errorCorreo= error.mensaje;
+            break;
+          case 'ContrasenaIncorrecta':
+            this.errorContrasena= error.mensaje;
+            break;
+          default:
+            this.errorGeneral= error.mensaje;
+            break;
+        }
+        this.cdr.detectChanges();
       }
     });
 }
+// para login con Google
 
 private inicializacionGoogle(): void{
   if (typeof google === 'undefined'){

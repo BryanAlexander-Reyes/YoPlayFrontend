@@ -30,6 +30,12 @@
       placeholder="Ingrese su correo"
       [(ngModel)]="email"
     />
+    @if (errorCorreo) {
+      <span class="mensaje-error" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ errorCorreo }}
+      </span>
+    }
 
   </div>
 
@@ -48,7 +54,15 @@
       id="contraseña"
       placeholder="Ingrese su contraseña"
       [(ngModel)]="password"
+      [class.input-error]="errorContrasena !==''"
+      (ngModelChange)="errorContrasena=''"
     />
+    @if (errorContrasena) {
+      <span class="mensaje-error" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ errorContrasena }}
+      </span>
+    }
 
   </div>
 
@@ -99,7 +113,7 @@
   <!-- =====================================
        LOGIN CON GOOGLE
        ===================================== -->
-  <div #botonGoogle >
+  <div #botonGoogle>
 
     <button
       type="button"

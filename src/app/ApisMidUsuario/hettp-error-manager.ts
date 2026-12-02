@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 export interface ApiError {
   status: number;
   mensaje: string;
+  codigo?: string;
 }
 
 @Injectable({
@@ -55,7 +56,8 @@ export class HttpErrorManager {
 
     const apiError: ApiError={
         status: error.status,
-        mensaje: mensaje
+        mensaje: mensaje,
+        codigo: error.error?.codigo
     };
 
     return throwError(() => apiError);
