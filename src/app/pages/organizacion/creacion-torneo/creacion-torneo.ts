@@ -5,10 +5,9 @@ import { SpanAuth } from '../../../models/span-auth';
 import { SpanComponent } from '../../spancomponent/spancomponent';
 import { SpanAuthService } from '../../../services/auth-span';
 import { ValidadorComponente } from '../../validador-componente/validador-componente';
-
-interface Deporte {
-  deporte: string;
-}
+import { Torneo as TorneoService } from '../../../ApisMidUsuario/auth-services-torneo';
+import { Deporte } from '../../../models/torneo-auth';
+import { Distribucion } from '../../../models/torneo-auth';
 
 interface Divicion {
   etapa: string;
@@ -20,6 +19,7 @@ interface Premiacion {
 }
 
 interface Torneo {
+  nombre: string;
   lugar: string;
   premiaciones: Premiacion[];
   tipo_deporte: string;
@@ -28,24 +28,76 @@ interface Torneo {
   objetivo: string;
   fechaInicio: string;
   fechaFin: string;
-
 }
 
 @Component({
   selector: 'app-creacion-torneo',
   imports: [FormsModule],
   templateUrl: './creacion-torneo.html',
-  styleUrl: './creacion-torneo.css'
+  styleUrl: './creacion-torneo.css',
 })
-export class CreacionTorneo{
-  mostrarvalidador=false;
-  spancomponten!:SpanAuth;
+export class CreacionTorneo implements OnInit {
+  mostrarvalidador = false;
+  spancomponten!: SpanAuth;
 
-  constructor(private router: Router, private span:SpanAuthService){
-    this.spancomponten= this.span.obtenerestadoCreaciontorneo()
+  constructor(
+    private router: Router,
+    private span: SpanAuthService,
+    private torneoService: TorneoService,
+  ) {
+    this.spancomponten = this.span.obtenerestadoCreaciontorneo();
   }
-  
+
+  ngOnInit(): void {
+    this.torneoService.buscar().subscribe({
+      next: (respuesta) => {
+        this.deportesDisponibles = respuesta.Data;
+        console.log('Deportes cargando:', this.deportesDisponibles);
+      },
+      error: (error) => {
+        console.error('Error al consultar los deportes:', error);
+      },
+    });
+    this.torneoService.buscarDistribucion().subscribe({
+      next: (respuesta) => {
+        this.distribucionesDisponibles = respuesta.Data;
+        console.log('Distribuciones cargadas:', this.distribucionesDisponibles);
+      },
+      error: (error) => {
+        console.error('Error al consultar las distribuciones:', error);
+      },
+    });
+  }
+
+  esDistribucionGrupos(): boolean {
+    const distribucion = this.distribucionesDisponibles.find(
+      (distribucion) => distribucion.Id === this.distribucionesSeleccionada,
+    );
+     console.log('ID seleccionado:', this.distribucionesSeleccionada);
+    console.log('Distribución encontrada:', distribucion);
+    console.log('Es grupos:', distribucion?.Divicion === 'grupos');
+
+    return distribucion?.Divicion === 'grupos';
+    
+  }
+  cambiarDisitribucion(): void {
+    this.cantidadGrupos = null;
+    console.log('usuario cmabio la distribucion');
+  }
+
+  validarCantidadGrupos(): boolean {
+    if (!this.esDistribucionGrupos()) {
+      return true;
+    }
+    if (this.cantidadGrupos === null) {
+      return false;
+    }
+    return this.cantidadPermitidads.includes(this.cantidadGrupos);
+  }
+  validadCantidadEquipos():boolean{}
+
   mostrarErrores: boolean = false;
+  errornombre = '';
   errorLugar = '';
   errorPremiacion = '';
   errorDeporte = '';
@@ -57,9 +109,9 @@ export class CreacionTorneo{
   errorFechaInicio = '';
   errorFechaFin = '';
   errorFechas = '';
-  fechaminima=';'
+  fechaminima = ';';
 
-
+  nombre:string='';
   contador: number = 0;
   lugar: string = '';
   objetivo: string = '';
@@ -70,40 +122,29 @@ export class CreacionTorneo{
   mensaje: string = '';
   mostrarMensaje: boolean = false;
 
-  opcionesDeportes: string[] = [
-    'Fútbol',
-    'Baloncesto',
-    'Voleibol',
-    'Tenis',
-    'Béisbol'
-  ];
+  deportesDisponibles: Deporte[] = [];
+  deporteSeleccionado: number | null = null;
+  distribucionesDisponibles: Distribucion[] = [];
+  distribucionesSeleccionada: number | null = null;
+  cantidadGrupos: number | null = null;
+  cantidadPermitidads: number[] = [4, 5, 6, 7, 8];
 
-  deportes: Deporte[] = [
-    {
-      deporte: ''
-    }
-  ];
-
-  opciondivision: string[] = [
-    'grupos',
-    'todo contra todo',
-    'directa'
-  ];
+  opciondivision: string[] = ['grupos', 'todo contra todo', 'directa'];
 
   diviciones: Divicion[] = [
     {
       etapa: '',
-      cantidad_grupos: null
-    }
+      cantidad_grupos: null,
+    },
   ];
 
   premiaciones: Premiacion[] = [
     {
-      premiacion: ''
+      premiacion: '',
     },
     {
-      premiacion: ''
-    }
+      premiacion: '',
+    },
   ];
 
   sumarcontador(): void {
@@ -120,7 +161,7 @@ export class CreacionTorneo{
 
   agregarpremio(): void {
     this.premiaciones.push({
-      premiacion: ''
+      premiacion: '',
     });
   }
 
@@ -131,19 +172,13 @@ export class CreacionTorneo{
   }
 
   validargrupos(divicion: Divicion): boolean {
-
     if (divicion.etapa !== 'grupos') {
       return true;
     }
 
     const cantidad = divicion.cantidad_grupos;
 
-    if (
-      cantidad === null ||
-      cantidad < 2 ||
-      cantidad > 8 ||
-      cantidad % 2 !== 0
-    ) {
+    if (cantidad === null || cantidad < 2 || cantidad > 8 || cantidad % 2 !== 0) {
       return false;
     }
 
@@ -151,7 +186,6 @@ export class CreacionTorneo{
   }
 
   seleccionarFlayer(event: Event): void {
-
     const input = event.target as HTMLInputElement;
 
     if (!input.files || input.files.length === 0) {
@@ -170,90 +204,86 @@ export class CreacionTorneo{
     lector.readAsDataURL(archivo);
   }
   limpiarErrores(): void {
-  this.errorLugar = '';
-  this.errorPremiacion = '';
-  this.errorDeporte = '';
-  this.errorDivision = '';
-  this.errorGrupos = '';
-  this.errorFlayer = '';
-  this.errorEquipos = '';
-  this.errorObjetivo = '';
-  this.errorFechaInicio = '';
-  this.errorFechaFin = '';
-  this.errorFechas = '';
-  this.fechaminima='';
-}
-
-reglamento(): void {
-  this.mostrarErrores = true;
-
-  setTimeout(() => {
-    this.mostrarErrores = false;
-  }, 5000);
-
-  if (!this.lugar.trim()) return;
-
-  if (this.premiaciones.some(p => !p.premiacion.trim())) return;
-
-  if (!this.deportes[0].deporte) return;
-
-  if (!this.diviciones[0].etapa) return;
-
-  if (
-    this.diviciones[0].etapa === 'grupos' &&
-    !this.validargrupos(this.diviciones[0])
-  ) return;
-
-  if (!this.flayer) return;
-
-  if (this.contador <= 0) return;
-
-  if (!this.objetivo.trim()) return;
-
-  if (!this.fechaInicio || !this.fechaFin) return;
-
-  if (this.fechaFin <= this.fechaInicio) return;
-
-  const torneo: Torneo = {
-    lugar: this.lugar,
-    premiaciones: this.premiaciones,
-    tipo_deporte: this.deportes[0].deporte,
-    divicion: this.diviciones,
-    cantidadEquipos: this.contador,
-    objetivo: this.objetivo,
-    fechaInicio: this.fechaInicio,
-    fechaFin: this.fechaFin,
-  };
-
-  const torneosGuardados: Torneo[] = JSON.parse(
-    localStorage.getItem('torneos') || '[]'
-  );
-
-  torneosGuardados.push(torneo);
-
-   try {
-
-    localStorage.setItem(
-      'torneos',
-      JSON.stringify(torneosGuardados)
-    );
-
-    console.log('Torneo creado:', torneo);
-    console.log('Todos los torneos:', torneosGuardados);
-
-   
-    this.spancomponten = this.span.obtenerestadoCreaciontorneo();
-    this.mostrarvalidador=true;
-    setTimeout(() => {
-
-      this.router.navigate(['/reglamento'], {
-      });
-
-    }, 2000);
-0
-  } catch (error) {
-
-    console.error('Error al guardar el torneo:', error);
-
+    this.errornombre = '';
+    this.errorLugar = '';
+    this.errorPremiacion = '';
+    this.errorDeporte = '';
+    this.errorDivision = '';
+    this.errorGrupos = '';
+    this.errorFlayer = '';
+    this.errorEquipos = '';
+    this.errorObjetivo = '';
+    this.errorFechaInicio = '';
+    this.errorFechaFin = '';
+    this.errorFechas = '';
+    this.fechaminima = '';
   }
-}}
+
+  reglamento(): void {
+    this.mostrarErrores = true;
+
+    setTimeout(() => {
+      this.mostrarErrores = false;
+    }, 5000);
+
+    if (!this.nombre.trim()) return;
+
+    if (!this.lugar.trim()) return;
+
+    if (this.premiaciones.some((p) => !p.premiacion.trim())) return;
+
+    if (this.deporteSeleccionado === null) return;
+
+    if (this.distribucionesSeleccionada === null) {
+      this.errorDivision = 'Debe seleccionar una distribucion';
+      return;
+    }
+    if (!this.validarCantidadGrupos()) {
+      this.errorGrupos = 'Debe seleccionar entre 4 y 8 grupos';
+      return;
+    }
+
+    if (!this.flayer) return;
+
+    if (this.contador <= 0) return;
+
+    if (!this.objetivo.trim()) return;
+
+    if (!this.fechaInicio || !this.fechaFin) return;
+
+    if (this.fechaFin <= this.fechaInicio) return;
+
+    
+
+    const torneo: Torneo = {
+      nombre: this.nombre,
+      lugar: this.lugar,
+      premiaciones: this.premiaciones,
+      tipo_deporte: String(this.deporteSeleccionado),
+      divicion: this.diviciones,
+      cantidadEquipos: this.contador,
+      objetivo: this.objetivo,
+      fechaInicio: this.fechaInicio,
+      fechaFin: this.fechaFin,
+    };
+
+    const torneosGuardados: Torneo[] = JSON.parse(localStorage.getItem('torneos') || '[]');
+
+    torneosGuardados.push(torneo);
+
+    try {
+      localStorage.setItem('torneos', JSON.stringify(torneosGuardados));
+
+      console.log('Torneo creado:', torneo);
+      console.log('Todos los torneos:', torneosGuardados);
+
+      this.spancomponten = this.span.obtenerestadoCreaciontorneo();
+      this.mostrarvalidador = true;
+      setTimeout(() => {
+        this.router.navigate(['/reglamento'], {});
+      }, 2000);
+    } catch (error) {
+      console.error('Error al guardar el torneo:', error);
+    }
+  }
+}
