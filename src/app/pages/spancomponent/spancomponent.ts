@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SpanAuthService } from '../../services/auth-span';
 import { SpanAuth } from '../../models/span-auth';
@@ -13,12 +13,14 @@ import { SpanAuth } from '../../models/span-auth';
 })
 export class SpanComponent  implements OnInit{
    
-  estado!: SpanAuth;
+  @Input() estado: SpanAuth | undefined;
   
   constructor (private span:SpanAuthService){}
 
   ngOnInit():void{
-    this.contenido();
+    if (!this.estado) {
+      this.contenido();
+    }
   }
 
   contenido():void{

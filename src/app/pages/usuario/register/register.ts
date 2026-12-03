@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnInit, ChangeDetectorRef } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -21,6 +21,7 @@ interface TipoDocumento {
 export class RegisterComponent implements OnInit {
   private readonly Document_URL = `${Environment.base}/v1/documento`;
   ngOnInit(): void {
+    this.fechaMaxima =this.obtenerFechaActual();
     this.http.get<TipoDocumento[]>(this.Document_URL).subscribe({
       next: (respuesta) => {
         this.tipoDocumento = (respuesta as any).Data;
@@ -33,11 +34,15 @@ export class RegisterComponent implements OnInit {
   }
 
   registerForm: FormGroup;
+  errorCorreo: string ='';
+  fechaMaxima: string='';
+  registrando: boolean= false;
 
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
     private usuarioService: UsuarioService,
+    private detectorCambios: ChangeDetectorRef,
   ) {
     this.registerForm = this.fb.group({
       // formulario1
@@ -101,6 +106,28 @@ get correoInvalido(): boolean {
   get contrasenasCoinciden(): boolean {
     return this.confirmarContrasena !== '' && this.contrasena === this.confirmarContrasena;
   }
+  // para validar el nombre
+  get nombreValido(): boolean{
+    return this.registerForm.get('nombre')?.valid ?? false;
+  }
+  get nombreInvalido(): boolean{
+    const control = this.registerForm.get('nombre');
+    return !!control && control.touched && control.invalid;
+  }
+  // validar el apellido
+  get apellidoValido(): boolean{
+    return this.registerForm.get('apellido')?.valid ?? false;
+  }
+  get apellidoInvalido(): boolean{
+    const control = this.registerForm.get('apellido');
+    return !!control && control.touched && control.invalid;
+  }
+
+  // 
+
+  // 
+
+  // 
 
 
   tipoDocumento: TipoDocumento[] = [];
@@ -112,6 +139,7 @@ get correoInvalido(): boolean {
   @Input() codigoVerificado = false;
 
   siguiente() {
+    this.errorCorreo = '';
     const controles = this.registerForm.controls;
 
     const camposPrimerPaso = ['email', 'password', 'confirmPassword'];
@@ -149,7 +177,11 @@ get correoInvalido(): boolean {
         this.irValidadorComponent.emit(solicitud.correo);
       },
       error: (error) => {
-        console.error(error);
+        console.log('Error recibido:', error);
+        if (error.codigo === 'CorreoExistente'){
+          this.errorCorreo = error.mensaje;
+        }
+        this.detectorCambios.markForCheck();
       },
     });
   }
@@ -193,5 +225,16 @@ get correoInvalido(): boolean {
   }
   volverALogin() {
     this.irALogin.emit();
+  }
+  obtenerFechaActual(): string {
+    const fecha= new Date();
+    const anio = fecha.getFullYear();
+    const mes = fecha.getMonth()+1;
+    const dia = fecha.getDate();
+
+    console.log(anio, mes, dia)
+
+
+    return `${anio}-${mes}-${dia}`;
   }
 }

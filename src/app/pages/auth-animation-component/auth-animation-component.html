@@ -5,7 +5,11 @@
 
 @if (mostrarCarga) {
   <div class="span-overlay">
-    <app-span-content></app-span-content>
+    <app-span-content 
+    [estado]="esatadoCarga"
+    >
+      
+    </app-span-content>
   </div>
 }
 
