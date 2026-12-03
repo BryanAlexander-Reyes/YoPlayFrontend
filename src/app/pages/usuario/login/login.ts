@@ -47,6 +47,7 @@ export class LoginComponent implements AfterViewInit {
   errorCorreo: string ='';
   errorContrasena: string='';
   errorGeneral: string='';
+  errorGoogle:string="";
 
   @Output() mostrarSpan = new EventEmitter<void>();
 
@@ -56,6 +57,8 @@ export class LoginComponent implements AfterViewInit {
     this.errorCorreo = '';
     this.errorContrasena = '';
     this.errorGeneral = '';
+    this.errorGoogle ='';
+
     const usuario:UsuarioAuth = {
       correo: this.email,
       contrasena: this.password
@@ -79,6 +82,9 @@ export class LoginComponent implements AfterViewInit {
             break;
           case 'ContrasenaIncorrecta':
             this.errorContrasena= error.mensaje;
+            break;
+          case 'UsuarioNoEncontrado':
+            this.errorGoogle=error.mensaje;
             break;
           default:
             this.errorGeneral= error.mensaje;
@@ -132,7 +138,8 @@ private procesarTokenGoogle(token:string):void{
         }, 1500);
       },
       error:(error)=>{
-        alert(error.mensaje);
+        this.errorGoogle= error.mensaje;  
+        this.cdr.detectChanges();
       }
     });
     return;
