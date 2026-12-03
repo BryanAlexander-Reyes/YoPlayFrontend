@@ -1,265 +1,235 @@
-.user-menu {
-    width: 308px;
-    min-height: 421px;
-    background-color: rgba(255, 255, 255, 0.6);
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    box-sizing: border-box;
-    color: #000000;
-    font-family: "SF Pro Display", "SF Pro", Arial, sans-serif;
-    overflow: hidden;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-    animation: userMenuIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+:host {
+  --user-panel-bg: #192c43;
+  --user-row-bg: #243d59;
+  --user-danger: #dc2626;
+  --user-danger-pressed: #b91c1c;
+  --user-danger-border: color-mix(in srgb, var(--yp-danger) 70%, white);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: var(--sideuser-align, center);
+  min-width: 0;
+  height: 100%;
+  color: var(--yp-text);
+  font: 0.9375rem / 1.4 var(--yp-font-family);
 }
 
+.user-menu,
+.logout-modal {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--user-panel-bg);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-floating);
+  box-shadow: var(--yp-shadow-card);
+  scrollbar-color: var(--yp-accent) transparent;
+}
+
+.user-menu {
+  pointer-events: var(--sideuser-pointer, auto);
+  animation: user-surface-in var(--yp-duration-normal) var(--yp-ease-enter) backwards;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .user-menu {
+    /* Layout ya difumina el fondo: aquí solo se aporta la transparencia. */
+    background: color-mix(in srgb, var(--user-panel-bg) 92%, transparent);
+  }
+}
 
 .menu-content {
-    width: 100%;
-    min-height: 421px;
-    display: flex;
-    flex-direction: column;
-    padding: 25px 20px;
-    box-sizing: border-box;
-    animation: sectionIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: grid;
+  gap: var(--yp-space-2);
+  padding: var(--yp-space-4);
+  min-width: 0;
 }
-
 
 .menu-title {
-    font-size: 16px;
-    font-weight: 500;
-    text-align: center;
-    margin-bottom: 24px;
-    animation: contentIn 0.3s ease-out 0.08s both;
+  display: grid;
+  justify-items: center;
+  gap: var(--yp-space-2);
+  margin-block-end: var(--yp-space-1);
+  color: var(--yp-text);
+  font-size: 1.125rem;
+  font-weight: var(--yp-font-weight-bold);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-
-.menu-item {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-family: inherit;
-    font-size: 15px;
-    text-align: left;
-    padding: 14px 12px;
-    cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-    animation: contentIn 0.3s ease-out 0.12s both;
+/* El encabezado principal conserva «Usuario»; el símbolo no representa datos. */
+.menu-content:not(:has(.back-button, .not-auth-icon)) .menu-title::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-pill);
+  background: var(--user-row-bg);
 }
 
-
-.menu-item:hover {
-    background-color: #e8e8e8;
-    border-radius: 10px;
-    transform: translateX(4px);
+.menu-content:not(:has(.back-button, .not-auth-icon)) .menu-title::after {
+  content: '';
+  grid-area: 1 / 1;
+  align-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--yp-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.1'/%3E%3Cpath d='M5 20v-1a7 7 0 0 1 14 0v1'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-
-.back-button {
-    width: fit-content;
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 0;
-    margin-bottom: 20px;
-    transition: color 0.2s ease, transform 0.2s ease;
-    animation: contentIn 0.3s ease-out both;
-}
-
-
-.back-button:hover {
-    color: #102a43;
-    transform: translateX(-4px);
-}
-
-.logout-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    border-radius: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    animation: overlayIn 0.24s ease-out both;
-}
-
-
-.logout-modal {
-    width: 420px;
-    padding: 30px 35px;
-    background-color: #ffffff;
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    box-sizing: border-box;
-    color: #000000;
-    text-align: center;
-    font-family: "SF Pro", Arial, sans-serif;
-    animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-
-.logout-modal p {
-    margin: 0 0 30px;
-    background: transparent;
-    font-size: 18px;
-}
-
-
-.logout-buttons {
-    display: flex;
-    background: transparent;
-    justify-content: center;
-    align-items: center;
-    gap: 35px;
-}
-
-
+.menu-item,
+.back-button,
+.login-redirect-button,
 .logout-buttons button {
-    width: 95px;
-    height: 52px;
-    border-radius: 30px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.15s ease;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--yp-space-2);
+  padding: var(--yp-space-2) var(--yp-space-4);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-pill);
+  background: var(--user-row-bg);
+  color: var(--yp-text);
+  font: inherit;
+  font-weight: var(--yp-font-weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--yp-duration-fast) var(--yp-ease-standard),
+    border-color var(--yp-duration-fast) var(--yp-ease-standard),
+    box-shadow var(--yp-duration-fast) var(--yp-ease-standard);
 }
 
-.logout-yes {
-    background-color: #a94442;
-    border: 1px solid #a94442;
-    color: white;
+:is(.menu-item, .back-button, .login-redirect-button, .logout-buttons button):hover {
+  border-color: var(--yp-accent);
+  background-color: color-mix(in srgb, var(--user-row-bg) 80%, var(--yp-action));
 }
 
-
-.logout-yes:hover {
-    background-color: #ff0000;
-    transform: scale(1.03);
+:is(.menu-item, .back-button, .login-redirect-button, .logout-buttons button):active {
+  background-color: var(--user-panel-bg);
 }
 
-
-.logout-no {
-    background-color: #e8e8e8;
-    border: 1px solid #102a43;
-    color: #000000;
+:is(.menu-item, .back-button, .login-redirect-button, .logout-buttons button):focus-visible {
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 2px;
 }
 
+.menu-item-label { min-width: 0; }
+.back-button { justify-self: start; color: var(--yp-muted); }
 
-.logout-no:hover {
-    background-color: #d5d5d5;
-}
-
-/* =========================================
-   ESTADO NO AUTENTICADO
-   ========================================= */
-
-.menu-content.not-authenticated {
-    background: linear-gradient(135deg, #f5e6e8 0%, #e8dfe6 100%);
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
+.not-authenticated {
+  gap: var(--yp-space-3);
+  justify-items: center;
+  text-align: center;
 }
 
 .not-auth-icon {
-    font-size: 48px;
-    color: #a94442;
-    animation: contentIn 0.3s ease-out 0.05s both;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--yp-radius-pill);
+  background: var(--user-row-bg);
+  color: var(--yp-accent);
 }
 
-.menu-content.not-authenticated .menu-title {
-    animation: contentIn 0.3s ease-out 0.1s both;
-    color: #a94442;
-    font-weight: 600;
-    margin: 0;
+.not-auth-message { margin: 0; color: var(--yp-muted); }
+.login-redirect-button { border-color: var(--yp-action); }
+
+:is(.menu-item.menu-item-danger, .logout-buttons .logout-yes) {
+  --user-danger-start: var(--user-danger);
+  --user-danger-end: var(--user-danger-pressed);
+  color: white;
+  border-color: var(--user-danger-border);
+  background: linear-gradient(135deg, var(--user-danger-start), var(--user-danger-end));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--yp-danger) 23%, transparent);
 }
 
-.not-auth-message {
-    animation: contentIn 0.3s ease-out 0.15s both;
-    text-align: center;
-    font-size: 14px;
-    color: #555;
-    margin: 10px 0 20px;
-    line-height: 1.5;
+:is(.menu-item.menu-item-danger, .logout-buttons .logout-yes):hover {
+  /* --yp-danger puro (#ef4444) no alcanza AA con texto blanco. */
+  --user-danger-start: color-mix(in srgb, var(--user-danger) 80%, var(--yp-danger));
+  --user-danger-end: var(--user-danger);
+  border-color: var(--user-danger-border);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--yp-danger) 35%, transparent);
 }
 
-.login-redirect-button {
-    animation: contentIn 0.3s ease-out 0.2s both;
-    display: inline-block;
-    padding: 12px 24px;
-    background-color: #1683ff;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-    border: none;
-    cursor: pointer;
+:is(.menu-item.menu-item-danger, .logout-buttons .logout-yes):active {
+  --user-danger-start: var(--user-danger-pressed);
+  --user-danger-end: var(--user-danger-pressed);
+  box-shadow: none;
 }
 
-.login-redirect-button:hover {
-    background-color: #0b72ff;
-    transform: translateY(-2px);
+.menu-item-danger::before {
+  content: '';
+  flex: 0 0 1.125em;
+  height: 1.125em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5m5 5H3m12-8h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-@keyframes userMenuIn {
-    from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+/* Hermano de .user-menu: su referencia fija no cambia durante la entrada. */
+.logout-overlay {
+  pointer-events: var(--sideuser-pointer, auto);
+  position: fixed;
+  z-index: var(--yp-z-modal-overlay);
+  inset: 0 auto auto 0;
+  width: min(100%, 100vw);
+  height: min(100%, 100vh);
+  height: min(100%, 100dvh);
+  box-sizing: border-box;
+  padding: calc(var(--yp-space-3) + env(safe-area-inset-top, 0px))
+    calc(var(--yp-space-3) + env(safe-area-inset-right, 0px))
+    calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px))
+    calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: var(--yp-backdrop-bg);
 }
 
-@keyframes sectionIn {
-    from {
-        opacity: 0;
-        transform: translateX(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.logout-modal {
+  width: min(400px, 100%);
+  max-height: 100%;
+  min-width: 0;
+  padding: var(--yp-space-5);
+  text-align: center;
+  animation: user-surface-in var(--yp-duration-normal) var(--yp-ease-enter) backwards;
 }
 
-@keyframes contentIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.logout-modal p {
+  margin: 0 0 var(--yp-space-4);
+  font-size: 1.125rem;
+  font-weight: var(--yp-font-weight-semibold);
+  overflow-wrap: anywhere;
 }
 
-@keyframes overlayIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+.logout-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--yp-space-3);
+  justify-content: center;
 }
 
-@keyframes modalIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+.logout-buttons button { min-width: min(100%, 5rem); }
+.logout-no { color: var(--yp-muted); }
+
+@keyframes user-surface-in {
+  from { opacity: 0; transform: translateY(var(--yp-space-2)) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 1ms !important;
-    }
+  .user-menu,
+  .logout-modal { animation: none; }
+
+  .menu-item,
+  .back-button,
+  .login-redirect-button,
+  .logout-buttons button { transition: none; }
 }

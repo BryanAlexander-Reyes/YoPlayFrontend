@@ -1,21 +1,16 @@
-import { Component, EventEmitter, Input, Output, OnInit} from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import{
-  FormBuilder,
-  FormGroup,
-  Validators,
-  AbstractControl,
-  ValidationErrors
-} from '@angular/forms'
-import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-HttpClient
+HttpClient;
 import { Environment } from '../../../../environments/environments';
+import { UsuarioService } from '../../../ApisMidUsuario/usuario.service';
+import { CorreoRegistro, UsuarioRegistro } from '../../../models/usuario-registro';
 
-interface TipoDocumento{
+interface TipoDocumento {
   Id: number;
-  TipoDocumento:string;
+  TipoDocumento: string;
 }
 @Component({
   selector: 'app-register',
@@ -26,100 +21,177 @@ interface TipoDocumento{
 export class RegisterComponent implements OnInit {
   private readonly Document_URL = `${Environment.base}/v1/documento`;
   ngOnInit(): void {
-    this.http.get<TipoDocumento[]>(
-      this.Document_URL).subscribe({
-        next: (respuesta)=>{
-          this.tipoDocumento = (respuesta as any).Data;
-          console.log('tipos de documentos:', this.tipoDocumento);
-        },
-        error: (error)=>{
-          console.error('Error al consultar los tipos de documentos: ', error);
-        }
-      }
-    );
-  }
-  
-  registerForm: FormGroup;
-
-  constructor (private fb:FormBuilder,
-    private http:HttpClient
-  ){
-    this.registerForm=this.fb.group({
-      // formulario1
-      email:['', Validators.required],
-      password:['', Validators.required],
-      confirmPassword:['', Validators.required],
-
-      // formulario2
-      nombre:['',Validators.required],
-      apellido:['',Validators.required],
-      tipoDocumento:['',Validators.required],
-      identificacion:['',Validators.required],
-      fechaNacimiento:['',Validators.required],
-      terminos:[false,Validators.required],
+    this.http.get<TipoDocumento[]>(this.Document_URL).subscribe({
+      next: (respuesta) => {
+        this.tipoDocumento = (respuesta as any).Data;
+        console.log('tipos de documentos:', this.tipoDocumento);
+      },
+      error: (error) => {
+        console.error('Error al consultar los tipos de documentos: ', error);
+      },
     });
   }
 
-  tipoDocumento: TipoDocumento[]=[];
+  registerForm: FormGroup;
+
+  constructor(
+    private fb: FormBuilder,
+    private http: HttpClient,
+    private usuarioService: UsuarioService,
+  ) {
+    this.registerForm = this.fb.group({
+      // formulario1
+      email: ['', Validators.required, Validators.email,
+        Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+      ],
+      password: [
+        '',
+        Validators.required,
+        Validators.minLength(8),
+        Validators.pattern(/[A-Z]/),
+        Validators.pattern(/[a-z]/),
+        Validators.pattern(/[0-9]/),
+        Validators.pattern(/[^a-zA-Z0-9\s]/),
+      ],
+      confirmPassword: ['', Validators.required],
+
+      // formulario2
+      nombre: ['', Validators.required],
+      apellido: ['', Validators.required],
+      tipoDocumento: ['', Validators.required],
+      identificacion: ['', Validators.required],
+      telefono: ['', Validators.required],
+      fechaNacimiento: ['', Validators.required],
+      terminos: [false, Validators.requiredTrue],
+    });
+  }
+  // validador para correo electronico
+  get correoValido(): boolean {
+  return this.registerForm.get('email')?.valid ?? false;
+}
+
+get correoInvalido(): boolean {
+  const control = this.registerForm.get('email');
+
+  return !!control && control.dirty && control.invalid;
+}
+  // validar para el check de la contraseña
+  get contrasena(): string {
+    return this.registerForm.get('password')?.value || '';
+  }
+  get cumpleLogintud(): boolean {
+    return this.contrasena.length >= 8;
+  }
+  get cumpleMayuscula(): boolean {
+    return /[A-Z]/.test(this.contrasena);
+  }
+  get cumpleMinuscula(): boolean {
+    return /[a-z]/.test(this.contrasena);
+  }
+  get cumpleNumero(): boolean {
+    return /[0-9]/.test(this.contrasena);
+  }
+  get cumpleSimbolo(): boolean {
+    return /[^a-zA-Z0-9\s]/.test(this.contrasena);
+  }
+  // confirmacion de contraseña
+  get confirmarContrasena():string{
+    return  this.registerForm.get('confirmPassword')?.value || '';
+  }
+  get contrasenasCoinciden(): boolean {
+    return this.confirmarContrasena !== '' && this.contrasena === this.confirmarContrasena;
+  }
+
+
+  tipoDocumento: TipoDocumento[] = [];
 
   @Output() irALogin = new EventEmitter<void>();
-  @Output() irValidadorComponent =new EventEmitter<void>();
-
-
+  @Output() irValidadorComponent = new EventEmitter<string>();
 
   mostrarSegundoFormulario = false;
-  @Input() codigoVerificado=false;
+  @Input() codigoVerificado = false;
 
   siguiente() {
-    const  controles = this.registerForm.controls;
-    
-    const camposPrimerPaso=[
-      'email',
-      'password',
-      'confirmPassword'
-    ]
+    const controles = this.registerForm.controls;
 
-    camposPrimerPaso.forEach(campo =>{
+    const camposPrimerPaso = ['email', 'password', 'confirmPassword'];
+
+    camposPrimerPaso.forEach((campo) => {
       const control = controles[campo];
-      if (control){
+      if (control) {
         control.markAsTouched();
-      }else{
+      } else {
         console.error(`No existe el control: ${campo}`);
       }
     });
 
-    if (controles['email'].invalid ||
+    if (
+      controles['email'].invalid ||
       controles['password'].invalid ||
       controles['confirmPassword'].invalid
-    ){
-      return
+    ) {
+      return;
     }
-    if (
-      controles['password'].value !==controles['confirmPassword'].value
-    ){
+    if (controles['password'].value !== controles['confirmPassword'].value) {
       controles['confirmPassword'].setErrors({
-        noCoincide:true
+        noCoincide: true,
       });
+      return;
     }
-    this.irValidadorComponent.emit();
+
+    const solicitud: CorreoRegistro = {
+      correo: controles['email'].value,
+    };
+
+    this.usuarioService.verificarCorreo(solicitud).subscribe({
+      next: (respuesta) => {
+        console.log(respuesta.Mensaje);
+        this.irValidadorComponent.emit(solicitud.correo);
+      },
+      error: (error) => {
+        console.error(error);
+      },
+    });
   }
-  mostrarPrimerFormulario(){
-    this.mostrarSegundoFormulario=false;
+  mostrarPrimerFormulario() {
+    this.mostrarSegundoFormulario = false;
   }
-  registrar(){
-    if(this.registerForm.invalid){
+  registrar() {
+    const solicitud: UsuarioRegistro = {
+      Nombre: this.registerForm.value.nombre,
+      apellido: this.registerForm.value.apellido,
+      email: this.registerForm.value.email,
+      contrasena: this.registerForm.value.password,
+      tipo_documento: { id: Number(this.registerForm.value.tipoDocumento) },
+      numero_documento: this.registerForm.value.identificacion,
+      fecha_nacimiento: this.registerForm.value.fechaNacimiento,
+      telefono: this.registerForm.value.telefono,
+      terminos: this.registerForm.value.terminos,
+    };
+
+    if (this.registerForm.invalid) {
       console.log('El formulario tiene errores');
       this.registerForm.markAllAsTouched();
       return;
     }
-    const datos = this.registerForm.value;
-    console.log('Todos los datos del registro:');
-    console.log(datos)
-
-    this.irValidadorComponent.emit();
+    if (!this.codigoVerificado) {
+      console.log('El código no ha sido verificado, no se puede registrar el usuario');
+    } else {
+      this.usuarioService.registrarUsuario(solicitud).subscribe({
+        next: (respuesta) => {
+          console.log('Usuario Registrado:', respuesta);
+        },
+        error: (error) => {
+          const datos = this.registerForm.value;
+          console.log('Todos los datos del registro:');
+          console.log(datos);
+          console.error(error);
+        },
+      });
+    }
+    console.log(solicitud.tipo_documento);
   }
-  volverALogin(){
+  volverALogin() {
     this.irALogin.emit();
   }
-
 }

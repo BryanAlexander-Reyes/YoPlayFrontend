@@ -1,137 +1,199 @@
-body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: #e8e8e8;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "SF Pro Display", "SF Pro", Arial, sans-serif;
-}
-
 :host {
-    min-height: 100vh;
-    margin-left: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  --nav-icon-size: var(--yp-space-5);
+  --nav-item-gap: var(--yp-space-2);
+  display: block;
+  width: calc(var(--yp-nav-width) - var(--yp-space-4) - var(--yp-space-4));
+  max-width: 100%;
+  min-width: 0;
+  color: var(--yp-text);
+  font-family: var(--yp-font-family);
+  font-size: 0.875rem;
+  line-height: 1.2;
 }
 
-.logo-section {
-    width: 96px;
-    height: 96px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    overflow: hidden;
-    margin-bottom: 60px;
+.navigator-surface {
+  display: grid;
+  gap: var(--yp-space-2);
+  max-height: calc(100vh - var(--yp-space-8));
+  max-height: calc(100dvh - var(--yp-space-8));
+  box-sizing: border-box;
+  padding: var(--yp-space-2);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--yp-glass-fallback-bg);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-radius: var(--yp-radius-floating);
+  box-shadow: var(--yp-shadow-card);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navigator-surface {
+    background: var(--yp-glass);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    backdrop-filter: blur(var(--yp-glass-blur-subtle));
+  }
 }
 
 .logo-section img {
-    width: 72px;
-    height: 72px;
-    object-fit: contain;
-    display: block;
+  display: block;
+  width: min(100%, 96px);
+  height: auto;
+  margin-inline: auto;
 }
 
 .side-menu {
-    width: 96px;
-    height: 480px;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid #102a43;
-    border-radius: 26px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow:
-        0 8px 16px rgba(0, 0, 0, 0.12);
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nav-item-gap);
+  min-width: 0;
 }
 
-.menu-item {
-    width: 96px;
-    height: 96px;
-    flex: 0 0 96px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    transition:
-        background 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+.side-menu > .menu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--nav-icon-size) auto;
+  align-content: center;
+  justify-items: center;
+  gap: var(--yp-space-1);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--yp-space-2) var(--yp-space-1);
+  border: var(--yp-border-width) solid var(--yp-border);
+  border-color: var(--nav-item-emphasis, var(--yp-border));
+  border-radius: var(--yp-radius-pill);
+  background: var(--yp-surface-elevated);
+  background-color: color-mix(in srgb, var(--yp-action) var(--nav-item-tint, 0%), var(--yp-surface-elevated));
+  color: var(--nav-item-ink, var(--yp-muted));
+  font: inherit;
+  font-weight: var(--yp-font-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--yp-duration-fast) var(--yp-ease-standard),
+    border-color var(--yp-duration-fast) var(--yp-ease-standard),
+    color var(--yp-duration-fast) var(--yp-ease-standard);
 }
 
-.menu-item input {
-    display: none;
+.menu-label {
+  display: block;
+  visibility: visible;
+  grid-area: 2 / 1;
+  align-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.menu-icon,
+.menu-item:where([aria-label="Torneos"], [aria-label="Usuario"])::before {
+  grid-area: 1 / 1;
+  align-self: center;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
 }
 
 .menu-icon {
-    width: 36px;
-    height: 36px;
-
-    fill: #000000;
-
-    transition:
-        transform 0.25s ease,
-        fill 0.25s ease;
+  display: block;
+  fill: currentColor;
 }
 
-.menu-item:hover .menu-icon {
-    fill: #167b86;
-    transform: scale(1.12);
+.menu-item:where([aria-label="Torneos"]) {
+  --nav-item-tint: var(--yp-tournament-control-tint, 0%);
+  --nav-item-emphasis: var(--yp-tournament-control-border);
+  --nav-item-ink: var(--yp-tournament-control-ink);
 }
 
-.menu-item:hover {
-    background: linear-gradient(90deg, #d9f5f7 0%, #edfafa 100%);
+.menu-item:where([aria-label="Usuario"]) {
+  --nav-item-tint: var(--yp-user-control-tint, 0%);
+  --nav-item-emphasis: var(--yp-user-control-border);
+  --nav-item-ink: var(--yp-user-control-ink);
+  --nav-user-cross: var(--yp-user-cross, hidden);
 }
 
-.menu-item:has(input:checked) .menu-icon {
-    fill: #000000;
-    transform: scale(1.08);
+.side-menu > .menu-item:where(:hover) {
+  border-color: var(--nav-item-emphasis, var(--yp-accent));
+  color: var(--nav-item-ink, var(--yp-text));
 }
 
-.menu-item:has(input:checked):hover .menu-icon {
-    fill: #167b86;
-    transform: scale(1.12);
+.menu-item:where(.is-active, :active) {
+  --nav-item-tint: 18%;
+  --nav-item-emphasis: var(--yp-action);
+  --nav-item-ink: var(--yp-accent);
 }
 
-.menu-item:nth-child(4) {
-    visibility: hidden;
-    pointer-events: none;
-    height: 80px;
-    flex-basis: 80px;
+.side-menu > .menu-item:focus-visible {
+  border-color: transparent;
+  outline: 2px solid var(--yp-focus);
+  outline-offset: 0;
 }
 
-.menu-item:nth-child(1) {
-    order: 1;
+.side-menu > .menu-item[hidden] {
+  display: none;
 }
 
-.menu-item:nth-child(5) {
-    order: 5;
+.menu-item-create .menu-icon path:first-child {
+  opacity: 0.5;
 }
 
-.menu-item:nth-child(2) {
-    order: 2;
+/* La X y el trofeo comparten una celda y la misma caja. */
+.menu-item:where([aria-label="Torneos"]) .menu-icon {
+  visibility: var(--yp-tournament-trophy, visible);
 }
 
-.menu-item:nth-child(3) {
-    order: 3;
+.menu-item:where([aria-label="Usuario"]) .menu-icon {
+  visibility: var(--yp-user-icon, visible);
 }
 
-.menu-item:nth-child(4) {
-    order: 4;
+.menu-item:where([aria-label="Torneos"], [aria-label="Usuario"])::before {
+  content: "";
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+  visibility: var(--nav-user-cross, var(--yp-tournament-cross, hidden));
+  pointer-events: none;
 }
 
-.menu-item:nth-child(3) .menu-icon path:first-child {
-    opacity: 0.5;
+@media (max-width: 960px) {
+  :host {
+    --nav-item-gap: var(--yp-space-1);
+    width: min(100%, 34rem);
+    height: 100%;
+    font-size: 0.75rem;
+  }
+
+  .navigator-surface {
+    height: 100%;
+    max-height: none;
+    border-radius: var(--yp-radius-pill);
+    align-items: safe center;
+  }
+
+  .logo-section { display: none; }
+
+  .side-menu {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    /* Redondear la unidad común evita repartir fracciones entre botones. */
+    grid-template-columns: repeat(4, max(44px, round(down, calc((100% - 3 * var(--nav-item-gap)) / 4), 1px)));
+    justify-content: center;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .side-menu {
+      grid-template-rows: auto auto;
+    }
+
+    /* Una etiqueta que se parte al ampliar texto crece en la fila común,
+       sin bajar los iconos de los demás controles. */
+    .side-menu > .menu-item:not([hidden]) {
+      grid-row: 1 / span 2;
+      grid-template-rows: subgrid;
+    }
+  }
 }
 
-.menu-item:nth-child(3) .menu-icon path:last-child {
-    opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .side-menu > .menu-item { transition: none; }
 }

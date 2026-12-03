@@ -1,6 +1,6 @@
 <!-- Reproductor de video de presentación -->
 <div *ngIf="mostrarVideo && !videoTerminado" class="video-container">
-  <video 
+  <video
     #videoElement
     class="presentation-video"
     autoplay
@@ -21,9 +21,15 @@
 <div *ngIf="mostrarOverlay" class="video-fade-overlay" [class.fade-out]="videoTerminado"></div>
 
 <!-- Contenido del Home - Siempre en el DOM, visible después del video o si está autenticado -->
-<section class="home-page" [class.hidden]="mostrarVideo && !usuarioAutenticado" [class.fade-in]="videoTerminado && !usuarioAutenticado">
-  <header class="hero-card">
-    <div class="hero-copy">
+<section
+  class="home-page"
+  [class.hidden]="mostrarVideo && !usuarioAutenticado"
+  [class.fade-in]="videoTerminado && !usuarioAutenticado"
+  aria-label="Página principal de YoPlay"
+>
+  <!-- Encabezado de bienvenida -->
+  <header class="welcome-header">
+    <div class="welcome-copy">
       <p class="eyebrow">YoPlay</p>
       <h1>Bienvenido(a), {{ nombre }}</h1>
       <p class="hero-text">Consulta tus torneos, revisa los próximos eventos o crea tu propia competencia.</p>
@@ -33,12 +39,66 @@
     </button>
   </header>
 
-  <section class="tournament-section">
+  <!-- Tarjetas informativas: Compite, Organiza, Conecta -->
+  <div class="info-cards" aria-label="Características de la plataforma">
+    <article class="info-card" role="article">
+      <div class="info-card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
+      <h3 class="info-card-title">Compite</h3>
+      <p class="info-card-text">Inscríbete en torneos activos y demuestra tu nivel deportivo.</p>
+    </article>
+
+    <article class="info-card" role="article">
+      <div class="info-card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <h3 class="info-card-title">Organiza</h3>
+      <p class="info-card-text">Crea y administra tus propios torneos deportivos.</p>
+    </article>
+
+    <article class="info-card" role="article">
+      <div class="info-card-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h3 class="info-card-title">Conecta</h3>
+      <p class="info-card-text">Únete a la comunidad deportiva y comparte tus logros.</p>
+    </article>
+  </div>
+
+  <!-- Torneos Disponibles -->
+  <section class="tournament-section" aria-labelledby="available-tournaments-title">
     <div class="section-header">
-      <h2>Torneos Disponibles</h2>
+      <h2 id="available-tournaments-title">Torneos Disponibles</h2>
     </div>
     <div class="cards-grid">
-      <article *ngFor="let torneo of torneosDisponibles; trackBy: trackTorneo" class="tournament-card" (click)="verMasInformacion(torneo.id)" tabindex="0" (keydown.enter)="verMasInformacion(torneo.id)" (keydown.space)="verMasInformacion(torneo.id)">
+      <article
+        *ngFor="let torneo of torneosDisponibles; trackBy: trackTorneo"
+        class="tournament-card"
+        (click)="verMasInformacion(torneo.id)"
+        tabindex="0"
+        (keydown.enter)="verMasInformacion(torneo.id)"
+        (keydown.space)="verMasInformacion(torneo.id)"
+        role="article"
+        [attr.aria-label]="torneo.titulo"
+      >
         <img [src]="torneo.imagen" [attr.alt]="torneo.titulo" [attr.title]="torneo.titulo" />
         <div class="card-body">
           <span class="tag">{{ torneo.categoria }}</span>
@@ -59,12 +119,22 @@
     <p *ngIf="cargandoTorneos">Cargando torneos...</p>
   </section>
 
-  <section *ngIf="usuarioAutenticado" class="tournament-section">
+  <!-- Torneos en inscripción (solo usuarios autenticados) -->
+  <section *ngIf="usuarioAutenticado" class="tournament-section" aria-labelledby="registration-tournaments-title">
     <div class="section-header">
-      <h2>Torneos en inscripción</h2>
+      <h2 id="registration-tournaments-title">Torneos en inscripción</h2>
     </div>
     <div class="cards-grid">
-      <article *ngFor="let torneo of torneosEnInscripcion; trackBy: trackTorneo" class="tournament-card" (click)="verMasInformacion(torneo.id)" tabindex="0" (keydown.enter)="verMasInformacion(torneo.id)" (keydown.space)="verMasInformacion(torneo.id)">
+      <article
+        *ngFor="let torneo of torneosEnInscripcion; trackBy: trackTorneo"
+        class="tournament-card"
+        (click)="verMasInformacion(torneo.id)"
+        tabindex="0"
+        (keydown.enter)="verMasInformacion(torneo.id)"
+        (keydown.space)="verMasInformacion(torneo.id)"
+        role="article"
+        [attr.aria-label]="torneo.titulo"
+      >
         <img [src]="torneo.imagen" [attr.alt]="torneo.titulo" [attr.title]="torneo.titulo" />
         <div class="card-body">
           <span class="tag">{{ torneo.categoria }}</span>
@@ -84,12 +154,22 @@
     </div>
   </section>
 
-  <section *ngIf="usuarioAutenticado" class="tournament-section">
+  <!-- Tus torneos (solo usuarios autenticados) -->
+  <section *ngIf="usuarioAutenticado" class="tournament-section" aria-labelledby="my-tournaments-title">
     <div class="section-header">
-      <h2>Tus torneos</h2>
+      <h2 id="my-tournaments-title">Tus torneos</h2>
     </div>
     <div class="cards-grid">
-      <article *ngFor="let torneo of tusTorneos; trackBy: trackTorneo" class="tournament-card" (click)="verMasInformacion(torneo.id)" tabindex="0" (keydown.enter)="verMasInformacion(torneo.id)" (keydown.space)="verMasInformacion(torneo.id)">
+      <article
+        *ngFor="let torneo of tusTorneos; trackBy: trackTorneo"
+        class="tournament-card"
+        (click)="verMasInformacion(torneo.id)"
+        tabindex="0"
+        (keydown.enter)="verMasInformacion(torneo.id)"
+        (keydown.space)="verMasInformacion(torneo.id)"
+        role="article"
+        [attr.aria-label]="torneo.titulo"
+      >
         <img [src]="torneo.imagen" [attr.alt]="torneo.titulo" [attr.title]="torneo.titulo" />
         <div class="card-body">
           <span class="tag">{{ torneo.categoria }}</span>

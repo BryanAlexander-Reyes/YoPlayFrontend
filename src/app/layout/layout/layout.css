@@ -1,150 +1,133 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
 .layout-container {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: var(--yp-nav-width) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "navigation main"
+        "navigation footer";
     min-height: 100vh;
-    background-color: #f5f5f5;
-    margin-left: 200px;
+    min-height: 100dvh;
+    min-width: 0;
+    box-sizing: border-box;
+    background-color: var(--yp-bg);
+    /* Grid reserva el lateral una sola vez, también en móvil hasta adaptar Navigator.
+       El documento conserva el scroll; no limitar la altura ni recortar el contenido. */
 }
 
 .layout-header {
-    position: fixed;
+    grid-area: navigation;
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 200px;
+    align-self: start;
+    width: var(--yp-nav-width);
     height: 100vh;
+    height: 100dvh;
+    min-width: 0;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--yp-z-navigation);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    background: #080b12;
+    background: var(--yp-bg);
+    /* Ocupa ambas filas sin estirarse al alto de la página.
+       El margen interno y el mínimo 100vh de Navigator se revisarán en su fase. */
 }
 
 .layout-main {
-    flex: 1;
-    background-color: #080b12;
+    grid-area: main;
+    min-width: 0;
+    box-sizing: border-box;
+    background-color: var(--yp-bg);
 }
 
 .layout-footer {
+    grid-area: footer;
+    min-width: 0;
+    box-sizing: border-box;
     background-color: black;
     color: white;
     text-align: center;
-    margin-top: auto;
     font-weight: bold;
     font-size: 18px;
 }
 
-.user-menu-backdrop {
+.user-menu-backdrop,
+.tournament-menu-backdrop {
     position: fixed;
-    inset: 0 0 0 200px;
-    background: rgba(0, 0, 0, 0.38);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    z-index: 1000;
-    animation: backdropIn 0.28s ease forwards;
+    inset: 0 0 0 var(--yp-nav-width);
+    background: var(--yp-backdrop-bg);
+    -webkit-backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    backdrop-filter: blur(var(--yp-glass-blur-subtle));
+    z-index: var(--yp-z-tournament-backdrop);
 }
 
-.user-menu-backdrop.is-closing {
-    animation: backdropOut 0.24s ease forwards;
+.user-menu-backdrop.is-closing,
+.tournament-menu-backdrop.is-closing,
+.tournament-panel.is-closing {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Solo una capa visible si coinciden ambos estados. Torneos tiene prioridad
+   visual; CSS no cambia el estado de SideUser ni sus eventos. */
+.layout-container:has(> .tournament-panel:not(.is-closing)) > .user-menu-backdrop,
+.layout-container:has(> .tournament-panel:not(.is-closing)) > .sideuser-panel {
+    visibility: hidden;
+}
+
+.layout-container:has(> .tournament-panel:not(.is-closing)) > .layout-header {
+    --yp-tournament-trophy: hidden;
+    --yp-tournament-cross: visible;
+    --yp-tournament-control-tint: 18%;
+    --yp-tournament-control-border: var(--yp-action);
+    --yp-tournament-control-ink: var(--yp-accent);
+}
+
+.layout-container:has(> .sideuser-panel:not(.is-closing)):not(:has(> .tournament-panel:not(.is-closing))) > .layout-header {
+    --yp-user-icon: hidden;
+    --yp-user-cross: visible;
+    --yp-user-control-tint: 18%;
+    --yp-user-control-border: var(--yp-action);
+    --yp-user-control-ink: var(--yp-accent);
 }
 
 .sideuser-panel {
     position: fixed;
-    left: 200px;
-    bottom: 0;
-    z-index: 1001;
-    display: flex;
-    align-items: center;
-    transform: translateY(30px);
-    opacity: 0;
-    animation: sideuserIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    inset-block: var(--yp-space-4);
+    left: var(--yp-nav-width);
+    width: min(340px, calc(100% - var(--yp-nav-width) - var(--yp-space-4)));
+    z-index: var(--yp-z-user-panel);
+    pointer-events: none;
 }
 
 .sideuser-panel.is-closing {
-    animation: sideuserOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+    --sideuser-pointer: none;
+    animation: sideuser-out var(--yp-duration-fast) var(--yp-ease-exit) forwards;
+    pointer-events: none;
 }
 
-@keyframes sideuserIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes sideuserOut {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-}
-
-@keyframes backdropIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes backdropOut {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
-}
-
-.sideuser-panel app-sideuser {
-    display: block;
-    max-width: 100%;
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
-}
-
-.tournament-menu-backdrop {
-    position: fixed;
-    inset: 0 0 0 200px;
-    background: rgba(0, 0, 0, 0.38);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    z-index: 990;
-    animation: backdropIn 0.28s ease forwards;
-}
-
-.tournament-menu-backdrop.is-closing {
-    animation: backdropOut 0.24s ease forwards;
+@keyframes sideuser-out {
+    to { opacity: 0; visibility: hidden; }
 }
 
 .tournament-panel {
     position: fixed;
-    left: 200px;
-    top: 34.5%;
-    transform: translateY(-50%);
-    z-index: 991;
-    display: flex;
-    align-items: center;
-    opacity: 0;
-    animation: sideuserIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.tournament-panel.is-closing {
-    animation: sideuserOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
-}
-
-.tournament-panel app-tournament-bar {
-    display: block;
-    max-width: 100%;
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
+    inset-block: var(--yp-space-4);
+    left: var(--yp-nav-width);
+    right: var(--yp-space-4);
+    margin-block: auto;
+    width: min(20rem, calc(100% - var(--yp-nav-width) - var(--yp-space-4)));
+    height: max-content;
+    max-height: calc(100vh - 2 * var(--yp-space-4));
+    max-height: calc(100dvh - 2 * var(--yp-space-4));
+    z-index: var(--yp-z-tournament-panel);
 }
 
 .login-required-page {
@@ -198,4 +181,70 @@
 .login-required-button:hover {
     transform: translateY(-1px);
     box-shadow: 0 18px 32px rgba(251, 191, 36, 0.38);
+}
+
+@media (max-width: 960px) {
+    .layout-container {
+        --tournament-bottom: calc(var(--yp-mobile-nav-effective-height) + 2 * var(--yp-space-3) + env(safe-area-inset-bottom, 0px));
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "main" "footer";
+        padding-bottom: var(--yp-mobile-nav-bottom-space);
+    }
+
+    .layout-header {
+        position: fixed;
+        grid-area: auto;
+        top: auto;
+        bottom: calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px));
+        bottom: max(calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px)), calc(100% - 100vh + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)));
+        bottom: max(calc(var(--yp-space-3) + env(safe-area-inset-bottom, 0px)), calc(100% - 100dvh + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)));
+        left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+        right: auto;
+        width: min(calc(100% - var(--yp-space-3) - var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc(100vw - var(--yp-space-3) - var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+        height: var(--yp-mobile-nav-effective-height);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    /* El filtro termina antes del dock y queda por debajo de ambos paneles. */
+    .user-menu-backdrop,
+    .tournament-menu-backdrop {
+        inset: 0 0 calc(var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)) 0;
+        bottom: max(calc(var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)), calc(100% - 100vh + var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)));
+        bottom: max(calc(var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)), calc(100% - 100dvh + var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + env(safe-area-inset-bottom, 0px)));
+    }
+
+    .tournament-panel {
+        top: auto;
+        bottom: var(--tournament-bottom);
+        bottom: max(var(--tournament-bottom), calc(100% - 100vh + var(--tournament-bottom)));
+        bottom: max(var(--tournament-bottom), calc(100% - 100dvh + var(--tournament-bottom)));
+        left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+        right: calc(var(--yp-space-3) + env(safe-area-inset-right, 0px));
+        width: min(20rem, calc(100% - 2 * var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc(100vw - 2 * var(--yp-space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+        margin: 0 auto;
+        max-height: calc(100vh - var(--tournament-bottom) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
+        max-height: calc(100dvh - var(--tournament-bottom) - var(--yp-space-3) - env(safe-area-inset-top, 0px));
+    }
+
+    .sideuser-panel {
+        --user-bottom: calc(var(--yp-mobile-nav-effective-height) + 2 * var(--yp-space-3) + env(safe-area-inset-bottom, 0px));
+        --user-total-inline-inset: calc(2 * var(--yp-space-3) + env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px));
+        --sideuser-align: end;
+        top: calc(var(--yp-space-3) + env(safe-area-inset-top, 0px));
+        left: calc(var(--yp-space-3) + env(safe-area-inset-left, 0px));
+        right: calc(var(--yp-space-3) + env(safe-area-inset-right, 0px));
+        bottom: var(--user-bottom);
+        bottom: max(var(--user-bottom), calc(100% - 100vh + var(--user-bottom)));
+        bottom: max(var(--user-bottom), calc(100% - 100dvh + var(--user-bottom)));
+        margin: 0 auto;
+        width: min(340px, calc(100% - var(--user-total-inline-inset)), calc(100vw - var(--user-total-inline-inset)));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sideuser-panel.is-closing {
+        animation: none;
+        visibility: hidden;
+    }
 }
