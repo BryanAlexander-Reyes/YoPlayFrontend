@@ -31,10 +31,10 @@
   <header class="welcome-header">
     <div class="welcome-copy">
       <p class="eyebrow">YoPlay</p>
-      <h1>Bienvenido, {{ nombre }}</h1>
-      <p class="welcome-text">Consulta tus torneos, revisa los próximos eventos o crea tu propia competencia.</p>
+      <h1>Bienvenido(a), {{ nombre }}</h1>
+      <p class="hero-text">Consulta tus torneos, revisa los próximos eventos o crea tu propia competencia.</p>
     </div>
-    <button *ngIf="!usuarioAutenticado" type="button" class="btn-primary" (click)="irAIniciarSesion()">
+    <button *ngIf="!usuarioAutenticado" type="button" class="btn-primary" (click)="irAIniciarSesion()">     
       Iniciar sesión
     </button>
   </header>
@@ -112,7 +112,11 @@
           <button type="button" class="more-info-button">Más información</button>
         </div>
       </article>
+      <article *ngIf="!cargandoTorneos && torneosDisponibles.length === 0" class="tournament-card empty-tournament-card">
+        <h3>{{ errorTorneos ? 'No fué posible cargar los torneos disponibles' : 'No hay torneos disponibles' }}</h3>
+      </article>
     </div>
+    <p *ngIf="cargandoTorneos">Cargando torneos...</p>
   </section>
 
   <!-- Torneos en inscripción (solo usuarios autenticados) -->
@@ -143,6 +147,9 @@
           </ul>
           <button type="button" class="more-info-button">Más información</button>
         </div>
+      </article>
+      <article *ngIf="!cargandoTorneos && torneosEnInscripcion.length === 0" class="tournament-card empty-tournament-card">
+        <h3>No hay torneos en inscripción</h3>
       </article>
     </div>
   </section>
@@ -175,6 +182,9 @@
           </ul>
           <button type="button" class="more-info-button">Más información</button>
         </div>
+      </article>
+      <article *ngIf="!cargandoTorneos && tusTorneos.length === 0" class="tournament-card empty-tournament-card">
+        <h3>No tienes torneos propios</h3>
       </article>
     </div>
   </section>
