@@ -35,6 +35,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   mostrarOverlay = false;
   videoUrl = 'assets/videos/PRESENTACION.mp4?reload=' + Date.now();
   private keyboardUnsubscribe?: () => void;
+  private refrescoTorneos?: ReturnType<typeof setInterval>;
   @ViewChild('videoElement') videoElement!: ElementRef<HTMLVideoElement>;
 
   constructor(
@@ -45,12 +46,16 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    const usuario = localStorage.getItem('usuarioSesion');
-    this.usuarioAutenticado = !!usuario;
+    const usuario = this.obtenerUsuarioSesion();
+    this.usuarioAutenticado = usuario !== null;
 
     if (usuario) {
-      const parsed = JSON.parse(usuario);
-      this.nombre = parsed?.nombre || this.nombre;
+      this.nombre = typeof usuario['nombre'] === 'string' ? usuario['nombre'] : this.nombre;
+
+      const idUsuario = this.obtenerIdUsuario(usuario);
+      if (idUsuario !== null) {
+        this.cargarNombreUsuario(idUsuario);
+      }
     }
 
     // Forzar el estado del video en cada carga para que el video se muestre
@@ -60,6 +65,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     this.mostrarOverlay = false;
 
     this.cargarTorneos();
+    this.refrescoTorneos = setInterval(() => this.cargarTorneos(false), 30_000);
   }
 
   ngAfterViewInit(): void {
@@ -126,6 +132,10 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     if (this.keyboardUnsubscribe) {
       this.keyboardUnsubscribe();
     }
+
+    if (this.refrescoTorneos) {
+      clearInterval(this.refrescoTorneos);
+    }
   }
 
   get torneosDisponibles(): TorneoHome[] {
@@ -140,9 +150,11 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     return this.getRandomGroup(this.torneos.filter((torneo) => torneo.estado === 'mio'));
   }
 
-  private cargarTorneos(): void {
-    this.cargandoTorneos = true;
-    this.errorTorneos = false;
+  private cargarTorneos(mostrarCarga = true): void {
+    if (mostrarCarga) {
+      this.cargandoTorneos = true;
+      this.errorTorneos = false;
+    }
 
     this.midTorneosService.obtenerTorneos().pipe(
       catchError(() => {
@@ -158,6 +170,20 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       // Evita que el estado de carga se quede renderizado si la respuesta llega fuera de Zone.js.
       this.ngZone.run(() => {
         this.torneos = torneos.map((torneo) => this.mapearTorneo(torneo));
+        this.errorTorneos = false;
+        this.changeDetector.detectChanges();
+      });
+    });
+  }
+
+  private cargarNombreUsuario(idUsuario: number): void {
+    this.midTorneosService.obtenerUsuarioPorId(idUsuario).pipe(
+      catchError(() => of(null)),
+    ).subscribe((usuario) => {
+      if (!usuario?.Nombre) return;
+
+      this.ngZone.run(() => {
+        this.nombre = usuario.Nombre;
         this.changeDetector.detectChanges();
       });
     });
@@ -221,6 +247,11 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     } catch {
       return null;
     }
+  }
+
+  private obtenerIdUsuario(usuario: Record<string, unknown>): number | null {
+    const id = Number(usuario['id'] ?? usuario['Id'] ?? usuario['idUsuario'] ?? usuario['IdUsuario']);
+    return Number.isInteger(id) && id > 0 ? id : null;
   }
 
   irAIniciarSesion(): void {
