@@ -45,7 +45,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'home',
+        redirectTo: 'crear_torneo',
         pathMatch: 'full',
       },
       {
@@ -56,12 +56,10 @@ export const routes: Routes = [
         path: 'torneos',
         component: TorneosComponent,
       },
-      // {
-      //   path: 'torneo',
-      //   component: CreacionTorneo,
-      //   path: 'reglamento',
-      //   component: Reglamento,
-      // },
+      {    
+        path: 'reglamento',
+        component: Reglamento,
+      },
       {
         path: 'perfil',
         component: Perfil,
