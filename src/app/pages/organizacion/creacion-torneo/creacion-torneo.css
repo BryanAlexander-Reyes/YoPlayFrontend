@@ -939,9 +939,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         width: 100%;
     }
 }
-/* =========================================================
-   CELULAR
-========================================================= */
+
 
 @media (max-width: 700px) {
 
@@ -1073,9 +1071,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
 }
 
 
-/* =========================================================
-   ANIMACIÓN
-========================================================= */
+
 
 @keyframes desplegar {
 
@@ -1096,9 +1092,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     }
 
 }
-/* =========================================================
-   TRANSICIÓN DEL COMPONENTE
-========================================================= */
+
 
 .card {
     animation: entradaComponente 0.6s ease-out;
@@ -1116,10 +1110,7 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         transform: translateY(0) scale(1);
     }
 }
-/* =========================================================
-   CELULAR
-   Mantiene la misma estructura pero en una sola columna
-========================================================= */
+
 
 @media (max-width: 700px) {
 
@@ -1322,4 +1313,57 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     .mensaje-registro span {
         font-size: 18px;
     }
+}
+/* NOMBRE DEL TORNEO */
+.nombre-torneo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+/* UBICACIÓN */
+.lugar {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* CANTIDAD DE EQUIPOS */
+.cantidad {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* PREMIACIONES */
+.premiaciones-list {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* OBJETIVO */
+.objetivo {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* DEPORTE */
+.deporte {
+    grid-column: 1;
+    grid-row: 4;
+}
+
+/* FECHAS */
+.fechas {
+    grid-column: 2;
+    grid-row: 4;
+}
+
+/* DISTRIBUCIÓN */
+.divisiones {
+    grid-column: 1;
+    grid-row: 5;
+}
+
+
+.form-group-flayer {
+    grid-column: 1;
+    grid-row: 6;
 }
