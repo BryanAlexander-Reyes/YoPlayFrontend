@@ -6,29 +6,22 @@ import { SpanComponent } from '../../spancomponent/spancomponent';
 import { SpanAuthService } from '../../../services/auth-span';
 import { ValidadorComponente } from '../../validador-componente/validador-componente';
 import { Torneo as TorneoService } from '../../../ApisMidUsuario/auth-services-torneo';
-import { Deporte } from '../../../models/torneo-auth';
+import { Deporte, TorneoEntrada } from '../../../models/torneo-auth';
 import { Distribucion } from '../../../models/torneo-auth';
+import { PremiacionEntrada } from '../../../models/torneo-auth';
+import { ImagenEntrada } from '../../../models/torneo-auth';
+
 
 interface Divicion {
   etapa: string;
   cantidad_grupos: number | null;
 }
 
-interface Premiacion {
-  premiacion: string;
+export interface Premiacion {
+  cantidad:number;
+  descripcion:string;
 }
 
-interface Torneo {
-  nombre: string;
-  lugar: string;
-  premiaciones: Premiacion[];
-  tipo_deporte: string;
-  divicion: Divicion[];
-  cantidadEquipos: number;
-  objetivo: string;
-  fechaInicio: string;
-  fechaFin: string;
-}
 
 @Component({
   selector: 'app-creacion-torneo',
@@ -69,6 +62,7 @@ export class CreacionTorneo implements OnInit {
     });
   }
 
+
   esDistribucionGrupos(): boolean {
     const distribucion = this.distribucionesDisponibles.find(
       (distribucion) => distribucion.Id === this.distribucionesSeleccionada,
@@ -94,7 +88,24 @@ export class CreacionTorneo implements OnInit {
     }
     return this.cantidadPermitidads.includes(this.cantidadGrupos);
   }
-  validadCantidadEquipos():boolean{}
+  validarCantidadEquipos():boolean{
+    if(this.contador<=0){
+      return false;
+    }
+    if(!this.esDistribucionGrupos()){
+      return true;
+    }
+    if(this.cantidadGrupos===null){
+      return false;;
+    }
+    return this.contador>=this.cantidadGrupos*2;
+  }
+
+  validarCantidadPremio(cantidad:number|null):boolean{
+    return cantidad !== null &&
+      Number.isInteger(cantidad)&&
+      cantidad > 0;
+  }
 
   mostrarErrores: boolean = false;
   errornombre = '';
@@ -121,6 +132,7 @@ export class CreacionTorneo implements OnInit {
 
   mensaje: string = '';
   mostrarMensaje: boolean = false;
+  tipoImagen: string='';
 
   deportesDisponibles: Deporte[] = [];
   deporteSeleccionado: number | null = null;
@@ -140,11 +152,13 @@ export class CreacionTorneo implements OnInit {
 
   premiaciones: Premiacion[] = [
     {
-      premiacion: '',
+      cantidad:0,
+      descripcion:'',
     },
     {
-      premiacion: '',
-    },
+      cantidad:0,
+      descripcion:'',
+    }
   ];
 
   sumarcontador(): void {
@@ -160,8 +174,9 @@ export class CreacionTorneo implements OnInit {
   }
 
   agregarpremio(): void {
-    this.premiaciones.push({
-      premiacion: '',
+    this.premiaciones.push({  
+      cantidad:0,
+      descripcion:'',
     });
   }
 
@@ -190,10 +205,12 @@ export class CreacionTorneo implements OnInit {
 
     if (!input.files || input.files.length === 0) {
       this.flayer = null;
+      this.tipoImagen='';
       return;
     }
-
     const archivo = input.files[0];
+     
+    this.tipoImagen=archivo.type
 
     const lector = new FileReader();
 
@@ -202,7 +219,9 @@ export class CreacionTorneo implements OnInit {
     };
 
     lector.readAsDataURL(archivo);
+    
   }
+  
   limpiarErrores(): void {
     this.errornombre = '';
     this.errorLugar = '';
@@ -230,7 +249,11 @@ export class CreacionTorneo implements OnInit {
 
     if (!this.lugar.trim()) return;
 
-    if (this.premiaciones.some((p) => !p.premiacion.trim())) return;
+    if (this.premiaciones.some((p) => !this.validarCantidadPremio(p.cantidad)  ||!p.descripcion.trim()))
+    {
+      this.errorPremiacion="Debe completar correctamente la premiaciones"
+      return;
+    }
 
     if (this.deporteSeleccionado === null) return;
 
@@ -242,10 +265,12 @@ export class CreacionTorneo implements OnInit {
       this.errorGrupos = 'Debe seleccionar entre 4 y 8 grupos';
       return;
     }
+    if(!this.validarCantidadEquipos()){
+      this.errorEquipos = 'Debe registrar suficiente equipos';
+      return;
+    }
 
     if (!this.flayer) return;
-
-    if (this.contador <= 0) return;
 
     if (!this.objetivo.trim()) return;
 
@@ -253,28 +278,56 @@ export class CreacionTorneo implements OnInit {
 
     if (this.fechaFin <= this.fechaInicio) return;
 
-    
+    const premiacionesMID: PremiacionEntrada[] =
+     this.premiaciones.map((p)=>({
+      CantidadPremiacion: p.cantidad ?? 0,
+      Descripcion:p.descripcion.trim(),
+      Activo:true,
+     }));
 
-    const torneo: Torneo = {
-      nombre: this.nombre,
-      lugar: this.lugar,
-      premiaciones: this.premiaciones,
-      tipo_deporte: String(this.deporteSeleccionado),
-      divicion: this.diviciones,
-      cantidadEquipos: this.contador,
-      objetivo: this.objetivo,
-      fechaInicio: this.fechaInicio,
-      fechaFin: this.fechaFin,
+    const imagenMID: ImagenEntrada={
+      UrlImagen:this.flayer,
+      TipoImagen: this.tipoImagen,
+      Activo:true,
+    }
+    
+    const torneoMID: TorneoEntrada= {
+      IdTipoDeporte:this.deporteSeleccionado,
+      NombreTorneo:this.nombre.trim(),
+      FechaInicio:this.fechaInicio,
+      FechaFin:this.fechaFin,
+      Ubicacion:this.lugar.trim(),
+      Objetivo:this.objetivo.trim(),
+      FechaFase:'',
+      CantidadEquipo:this.contador,
+      IdTipoDistribucion:this.distribucionesSeleccionada,
+      CantidadGrupos:this.cantidadGrupos ?? 0,
+      Imagen:imagenMID,
+      Premiaciones:premiacionesMID,
+      Activo:true,
     };
 
-    const torneosGuardados: Torneo[] = JSON.parse(localStorage.getItem('torneos') || '[]');
+    
+      this.torneoService.crear(torneoMID).subscribe({
+      next:(respuesta)=>{
+        if(respuesta.ok===true){
+          console.log('torneo creado correctamente')
+        }
+      },
+      error: (error) => {
+        console.error('error de peticion:', error);
+      },
+    })
 
-    torneosGuardados.push(torneo);
+
+    const torneosGuardados: TorneoEntrada[] = JSON.parse(localStorage.getItem('torneos') || '[]');
+
+    torneosGuardados.push(torneoMID);
 
     try {
       localStorage.setItem('torneos', JSON.stringify(torneosGuardados));
 
-      console.log('Torneo creado:', torneo);
+      console.log('Torneo creado:', torneoMID);
       console.log('Todos los torneos:', torneosGuardados);
 
       this.spancomponten = this.span.obtenerestadoCreaciontorneo();
