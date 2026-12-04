@@ -206,20 +206,20 @@
 
 /* ocultar las casillas */
 
-.animacion-verificacion.existoso .codigo-verificacion {
+.animacion-verificacion.exitoso .codigo-verificacion {
   opacity: 0;
   transform: scaleX(0.08);
   pointer-events:none;
 }
 
 /* mostrar tarjeta en verde */
-.animacion-verificacion.existoso .codigo-confirmado {
+.animacion-verificacion.exitoso .codigo-confirmado {
   opacity: 1;
   transform: scaleX(1);
 }
 
 /* efecto de la confirmacion */
-.animacion-verificacion.existoso .codigo-confirmado i {
+.animacion-verificacion.exitoso .codigo-confirmado i {
   font-size:28px;
   animation: aparecerCheck 0.5S ease-out both;
 }

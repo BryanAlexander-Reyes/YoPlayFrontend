@@ -2,8 +2,9 @@
   <div class="header">
     <h2>Codigo de Verificación</h2>
     <p>Ingresa el codigo enviado a tu correo</p>
+    <p>Estado actual: {{ estadoAnimacion }}</p>
   </div>
-  <div class="animacion-verificacion"
+  <div class="animacion-verificacion exitoso"
   [class.verificando]="estadoAnimacion === 'verificando'"
   [class.exitoso]="estadoAnimacion === 'exitoso'"
   [class.error]="estadoAnimacion === 'error'"

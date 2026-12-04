@@ -42,7 +42,7 @@
   width: 460px;
   max-width: 460px;
 
-  flex: 0 0 460px;
+  flex: 0 1 auto;
 
   margin: auto;
 
@@ -377,7 +377,6 @@
 
     max-width: 430px;
 
-    flex-basis: 430px;
   }
 
   .register-card1 h1 {
@@ -644,6 +643,20 @@
 .mensaje-error i,
 .mensaje-correcto i {
   color: inherit;
+}
+
+/* para el bloqueo de los botones */
+
+.siguiente-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.siguiente-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 /* =========================================================

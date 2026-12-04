@@ -52,6 +52,9 @@ export class AuthAnimationComponent {
 
   mostrarLogin(): void {
     this.registroActivo = false;
+    this.codigoVerificado=false;
+    this.correoRegistro='';
+    this.mostrarValidador= false;
   }
   actualizarCarga(estado: SpanAuth):void{
     this.esatadoCarga=estado;

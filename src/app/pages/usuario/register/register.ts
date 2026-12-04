@@ -25,7 +25,7 @@ interface TipoDocumento {
 export class RegisterComponent implements OnInit {
   private readonly Document_URL = `${Environment.base}/v1/documento`;
   ngOnInit(): void {
-    this.fechaMaxima =this.obtenerFechaActual();
+    this.fechaMaxima = this.obtenerFechaActual();
     this.http.get<TipoDocumento[]>(this.Document_URL).subscribe({
       next: (respuesta) => {
         this.tipoDocumento = (respuesta as any).Data;
@@ -36,11 +36,11 @@ export class RegisterComponent implements OnInit {
       },
     });
   }
-  
+
   registerForm: FormGroup;
-  errorCorreo: string ='';
-  fechaMaxima: string='';
-  registrando: boolean= false;
+  errorCorreo: string = '';
+  fechaMaxima: string = '';
+  registrando: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -52,18 +52,19 @@ export class RegisterComponent implements OnInit {
   ) {
     this.registerForm = this.fb.group({
       // formulario1
-      email: ['', Validators.required, Validators.email,
-        Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+      email: ['', [Validators.required, Validators.email,
+      Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+      ]
       ],
       password: [
-        '',
-        Validators.required,
-        Validators.minLength(8),
-        Validators.pattern(/[A-Z]/),
-        Validators.pattern(/[a-z]/),
-        Validators.pattern(/[0-9]/),
-        Validators.pattern(/[^a-zA-Z0-9\s]/),
-      ],
+        '', [
+          Validators.required,
+          Validators.minLength(8),
+          Validators.pattern(/[A-Z]/),
+          Validators.pattern(/[a-z]/),
+          Validators.pattern(/[0-9]/),
+          Validators.pattern(/[^a-zA-Z0-9\s]/),
+        ]],
       confirmPassword: ['', Validators.required],
 
       // formulario2
@@ -78,14 +79,14 @@ export class RegisterComponent implements OnInit {
   }
   // validador para correo electronico
   get correoValido(): boolean {
-  return this.registerForm.get('email')?.valid ?? false;
-}
+    return this.registerForm.get('email')?.valid ?? false;
+  }
 
-get correoInvalido(): boolean {
-  const control = this.registerForm.get('email');
+  get correoInvalido(): boolean {
+    const control = this.registerForm.get('email');
 
-  return !!control && control.dirty && control.invalid;
-}
+    return !!control && control.dirty && control.invalid;
+  }
   // validar para el check de la contraseña
   get contrasena(): string {
     return this.registerForm.get('password')?.value || '';
@@ -106,27 +107,42 @@ get correoInvalido(): boolean {
     return /[^a-zA-Z0-9\s]/.test(this.contrasena);
   }
   // confirmacion de contraseña
-  get confirmarContrasena():string{
-    return  this.registerForm.get('confirmPassword')?.value || '';
+  get confirmarContrasena(): string {
+    return this.registerForm.get('confirmPassword')?.value || '';
   }
   get contrasenasCoinciden(): boolean {
     return this.confirmarContrasena !== '' && this.contrasena === this.confirmarContrasena;
   }
   // para validar el nombre
-  get nombreValido(): boolean{
+  get nombreValido(): boolean {
     return this.registerForm.get('nombre')?.valid ?? false;
   }
-  get nombreInvalido(): boolean{
+  get nombreInvalido(): boolean {
     const control = this.registerForm.get('nombre');
     return !!control && control.touched && control.invalid;
   }
   // validar el apellido
-  get apellidoValido(): boolean{
+  get apellidoValido(): boolean {
     return this.registerForm.get('apellido')?.valid ?? false;
   }
-  get apellidoInvalido(): boolean{
+  get apellidoInvalido(): boolean {
     const control = this.registerForm.get('apellido');
     return !!control && control.touched && control.invalid;
+  }
+
+  // para el boton de siguiente y registro
+  get puedeContinuar(): boolean {
+    return (
+      this.correoValido && (this.registerForm.get('password')?.valid ?? false) && this.contrasenasCoinciden
+    );
+  }
+  get puedeRegistrar(): boolean {
+    return (
+      this.registerForm.valid &&
+      this.contrasenasCoinciden &&
+      this.codigoVerificado &&
+      !this.registrando
+    )
   }
 
   tipoDocumento: TipoDocumento[] = [];
@@ -181,16 +197,26 @@ get correoInvalido(): boolean {
           console.log('tiempocompletado');
           this.cerrarComponent.emit();
           this.irValidadorComponent.emit(solicitud.correo);
-          
+
         }, 1500);
       },
       error: (error) => {
         console.log('Error recibido:', error);
-        if (error.codigo === 'CorreoExistente'){
+
+        if (error.codigo === 'CorreoExistente') {
           this.errorCorreo = error.mensaje;
         }
-        this.iractualizarComponent.emit(this.span.obtenerEstadoError());
+
+        this.iractualizarComponent.emit(
+          this.span.obtenerEstadoError()
+        );
+
         this.detectorCambios.markForCheck();
+
+        setTimeout(() => {
+          this.cerrarComponent.emit();
+          this.detectorCambios.markForCheck();
+        }, 1500);
       },
     });
   }
@@ -198,6 +224,18 @@ get correoInvalido(): boolean {
     this.mostrarSegundoFormulario = false;
   }
   registrar() {
+    if (this.registrando) {
+      return;
+    }
+    if (this.registerForm.invalid || !this.contrasenasCoinciden) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+    if (!this.codigoVerificado) {
+      return;
+    }
+    this.registrando = true;
+
     const solicitud: UsuarioRegistro = {
       Nombre: this.registerForm.value.nombre,
       apellido: this.registerForm.value.apellido,
@@ -222,9 +260,14 @@ get correoInvalido(): boolean {
       this.usuarioService.registrarUsuario(solicitud).subscribe({
         next: (respuesta) => {
           console.log('Usuario Registrado:', respuesta);
-          
+
           this.iractualizarComponent.emit(this.span.obtenerEstadoRegistroVerificado());
           setTimeout(() => {
+            this.registrando = false;
+            this.registerForm.reset({
+              terminos: false
+            });
+            this.errorCorreo = '';
             this.cerrarComponent.emit();
             this.irALogin.emit();
           }, 1500);
@@ -234,8 +277,15 @@ get correoInvalido(): boolean {
           console.log('Todos los datos del registro:');
           console.log(datos);
           console.error(error);
-          this.iractualizarComponent.emit();
+          this.iractualizarComponent.emit(
+            this.span.obtenerEstadoError()
+          );
           this.detectorCambios.markForCheck();
+          setTimeout(() => {
+            this.cerrarComponent.emit();
+            this.registrando = false;
+            this.detectorCambios.markForCheck();
+          }, 1500)
         },
       });
     }
@@ -250,9 +300,9 @@ get correoInvalido(): boolean {
     this.router.navigate(['/tyc']);
   }
   obtenerFechaActual(): string {
-    const fecha= new Date();
+    const fecha = new Date();
     const anio = fecha.getFullYear();
-    const mes = fecha.getMonth()+1;
+    const mes = fecha.getMonth() + 1;
     const dia = fecha.getDate();
 
     console.log(anio, mes, dia)

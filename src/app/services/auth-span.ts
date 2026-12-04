@@ -31,7 +31,7 @@ export class SpanAuthService {
     return {
       icono: 'fa-solid fa-circle-xmark',
       titulo: 'No se pudo confirmar',
-      mensaje: 'El enlace expiró o no es válido',
+      mensaje: 'ERROR EN EL FORMULARIO',
     };
   }
   obtenerestadosiguente(): SpanAuth {

@@ -1,9 +1,9 @@
-import { Component, EventEmitter, Input, input, output, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SpanAuth } from '../../models/span-auth';
 import { UsuarioService } from '../../ApisMidUsuario/usuario.service';
-import { CodigoVerificacion, CodigoVerificacionResponse } from '../../models/usuario-registro';
-import { I } from '@angular/cdk/keycodes';
+import { CodigoVerificacion } from '../../models/usuario-registro';
+
 
 @Component({
   selector: 'app-validador-componente',
@@ -12,7 +12,9 @@ import { I } from '@angular/cdk/keycodes';
   styleUrl: './validador-componente.css',
 })
 export class ValidadorComponente {
-  constructor(private usuarioService: UsuarioService) {}
+  constructor(private usuarioService: UsuarioService,
+    private detectorCambios : ChangeDetectorRef
+  ) {}
   @Output() codigoConfirmado = new EventEmitter<void>();
 
   @Input() estado!: SpanAuth;
@@ -53,6 +55,7 @@ export class ValidadorComponente {
       return;
     }
     this.estadoAnimacion = 'verificando';
+    this.detectorCambios.markForCheck();
     const solicitud: CodigoVerificacion = {
       correo: this.correo,
       codigo:
@@ -66,14 +69,17 @@ export class ValidadorComponente {
           if (!respuesta.token) {
             console.error('No se recibio el token de recuperacion');
             this.estadoAnimacion = 'error';
+            this.detectorCambios.markForCheck();
             return;
           }
           this.estadoAnimacion = 'exitoso';
+          this.detectorCambios.markForCheck();
           setTimeout(() => {
             this.tokenVerificado.emit(respuesta.token);
           }, 1500);
         } else {
           this.estadoAnimacion = 'exitoso';
+          this.detectorCambios.markForCheck();
           setTimeout(() => {
             this.codigoConfirmado.emit();
           }, 1500);
@@ -83,6 +89,8 @@ export class ValidadorComponente {
       error: (error) => {
         console.error(error);
         this.estadoAnimacion = 'error';
+        this.detectorCambios.markForCheck();
+        
       },
     });
   }

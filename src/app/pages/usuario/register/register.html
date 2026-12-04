@@ -99,7 +99,9 @@
     </div>
 
     <!-- SIGUIENTE -->
-    <button type="button" class="siguiente-button" (click)="siguiente()">SIGUIENTE</button>
+    <button type="button" class="siguiente-button" (click)="siguiente()"
+    [disabled]="!puedeContinuar"
+    >SIGUIENTE</button>
   </div>
 
   <!-- =========================================
@@ -214,6 +216,8 @@
     </div>
 
     <!-- REGISTRARSE -->
-    <button type="submit" class="siguiente-button">REGISTRARSE</button>
+    <button type="submit" class="siguiente-button"
+    [disabled]="!puedeRegistrar"
+    >{{registrando ? 'REGISTRANDO...' : 'REGISTRARSE'}}</button>
   </div>
 </form>
