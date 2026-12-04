@@ -29,7 +29,8 @@ export interface Divicion {
 }
 
 export interface Premiacion {
-  premiacion: string;
+  cantidad:number;
+  descripcion:string;
 }
 
 export interface ImagenEntrada{

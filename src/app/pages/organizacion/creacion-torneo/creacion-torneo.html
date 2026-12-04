@@ -12,7 +12,7 @@
   </div>
   }
   <div class="formulario">
-   <div class="form-group-torneo">
+    <div class="form-group-torneo">
       <label>Nombre del torneo</label>
       <span></span>
       <input type="text" [(ngModel)]="nombre" placeholder="Ingrese el nombre del torneo">
@@ -32,11 +32,16 @@
       @for (premiacion of premiaciones; track $index) {
       <div class="form-group premiacion">
         <div class="premiacion-header">
-          <label>Premiación</label>
+          <label>Premiación{{$index +1}}</label>
           <span></span>
         </div>
         <div class="premiacion-input">
-          <input type="text" [(ngModel)]="premiacion.premiacion" placeholder="Ingrese la premiación">
+          <input type="number" 
+          [(ngModel)]="premiacion.cantidad" 
+          placeholder="Cantidad del premio"
+          min="1" 
+          step="1">
+          <input type="text" [(ngModel)]="premiacion.descripcion" placeholder="Descripcion del premio"> 
           @if ($index === 0) {
           <button type="button" class="btn-agregar" (click)="agregarpremio()">+</button>
           }
@@ -44,8 +49,13 @@
           <button type="button" class="btn-eliminar" (click)="quitarpremiacion($index)">−</button>
           }
         </div>
-        @if (mostrarErrores && !premiacion.premiacion.trim()) {
-        <small class="error-campo">La premiación es obligatoria.</small>
+        @if (mostrarErrores && !validarCantidadPremio(premiacion.cantidad)){
+        <small class="error-campo">la cantidad debe ser un nu,ero enteor mayor a cero</small>
+        }
+        @if(mostrarErrores && !premiacion.descripcion.trim()){
+          <small class="error-campo">
+            Deve ingresar una descripcion de la premiacion
+          </small>
         }
       </div>
       }
@@ -81,23 +91,23 @@
         <option [ngValue]="distribucion.Id">
           {{distribucion.Divicion}}
         </option>
-      }
-      </select>
-               @if(esDistribucionGrupos()){
-        <label>Cantidad de grupos</label>
-        <select [(ngModel)]="cantidadGrupos">
-          <option [ngValue]="null">
-            seleccione la cantidad de grupos
-          </option>
-
-          @for (cantidad of cantidadPermitidads; track cantidad) {
-          <option [ngValue]="cantidad">
-            {{cantidad}}
-          </option>
-          }
-        </select>
         }
-    
+      </select>
+      @if(esDistribucionGrupos()){
+      <label>Cantidad de grupos</label>
+      <select [(ngModel)]="cantidadGrupos">
+        <option [ngValue]="null">
+          seleccione la cantidad de grupos
+        </option>
+
+        @for (cantidad of cantidadPermitidads; track cantidad) {
+        <option [ngValue]="cantidad">
+          {{cantidad}}
+        </option>
+        }
+      </select>
+      }
+
     </div>
     <div class="form-group-flayer">
       <label>Imagen del torneo</label>
