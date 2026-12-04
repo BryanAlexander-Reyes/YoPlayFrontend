@@ -7,6 +7,10 @@ HttpClient;
 import { Environment } from '../../../../environments/environments';
 import { UsuarioService } from '../../../ApisMidUsuario/usuario.service';
 import { CorreoRegistro, UsuarioRegistro } from '../../../models/usuario-registro';
+import { SpanAuth } from '../../../models/span-auth';
+import { SpanAuthService } from '../../../services/auth-span';
+import { Router } from '@angular/router';
+
 
 interface TipoDocumento {
   Id: number;
@@ -32,7 +36,7 @@ export class RegisterComponent implements OnInit {
       },
     });
   }
-
+  
   registerForm: FormGroup;
   errorCorreo: string ='';
   fechaMaxima: string='';
@@ -43,6 +47,8 @@ export class RegisterComponent implements OnInit {
     private http: HttpClient,
     private usuarioService: UsuarioService,
     private detectorCambios: ChangeDetectorRef,
+    private span: SpanAuthService,
+    private router: Router,
   ) {
     this.registerForm = this.fb.group({
       // formulario1
@@ -123,17 +129,12 @@ get correoInvalido(): boolean {
     return !!control && control.touched && control.invalid;
   }
 
-  // 
-
-  // 
-
-  // 
-
-
   tipoDocumento: TipoDocumento[] = [];
 
   @Output() irALogin = new EventEmitter<void>();
   @Output() irValidadorComponent = new EventEmitter<string>();
+  @Output() iractualizarComponent = new EventEmitter<SpanAuth>();
+  @Output() cerrarComponent = new EventEmitter<void>();
 
   mostrarSegundoFormulario = false;
   @Input() codigoVerificado = false;
@@ -170,17 +171,25 @@ get correoInvalido(): boolean {
     const solicitud: CorreoRegistro = {
       correo: controles['email'].value,
     };
+    this.iractualizarComponent.emit(this.span.obtenerEstadoVerificarCorreo());
 
     this.usuarioService.verificarCorreo(solicitud).subscribe({
       next: (respuesta) => {
         console.log(respuesta.Mensaje);
-        this.irValidadorComponent.emit(solicitud.correo);
+        this.iractualizarComponent.emit(this.span.obtenerEstadoCorreoVerificado());
+        setTimeout(() => {
+          console.log('tiempocompletado');
+          this.cerrarComponent.emit();
+          this.irValidadorComponent.emit(solicitud.correo);
+          
+        }, 1500);
       },
       error: (error) => {
         console.log('Error recibido:', error);
         if (error.codigo === 'CorreoExistente'){
           this.errorCorreo = error.mensaje;
         }
+        this.iractualizarComponent.emit(this.span.obtenerEstadoError());
         this.detectorCambios.markForCheck();
       },
     });
@@ -209,22 +218,36 @@ get correoInvalido(): boolean {
     if (!this.codigoVerificado) {
       console.log('El código no ha sido verificado, no se puede registrar el usuario');
     } else {
+      this.iractualizarComponent.emit(this.span.obtenerRegistroUsuario())
       this.usuarioService.registrarUsuario(solicitud).subscribe({
         next: (respuesta) => {
           console.log('Usuario Registrado:', respuesta);
+          
+          this.iractualizarComponent.emit(this.span.obtenerEstadoRegistroVerificado());
+          setTimeout(() => {
+            this.cerrarComponent.emit();
+            this.irALogin.emit();
+          }, 1500);
         },
         error: (error) => {
           const datos = this.registerForm.value;
           console.log('Todos los datos del registro:');
           console.log(datos);
           console.error(error);
+          this.iractualizarComponent.emit();
+          this.detectorCambios.markForCheck();
         },
       });
     }
     console.log(solicitud.tipo_documento);
   }
+  // login
   volverALogin() {
     this.irALogin.emit();
+  }
+  // ir a tyc
+  irATerminosYCondiciones(): void {
+    this.router.navigate(['/tyc']);
   }
   obtenerFechaActual(): string {
     const fecha= new Date();

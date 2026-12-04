@@ -207,7 +207,9 @@
       <label for="terminos">
         Acepto
 
-        <a href="#"> Términos y Condiciones </a>
+        <a href="#"
+        (click)="$event.preventDefault(); irATerminosYCondiciones()"
+        > Términos y Condiciones </a>
       </label>
     </div>
 

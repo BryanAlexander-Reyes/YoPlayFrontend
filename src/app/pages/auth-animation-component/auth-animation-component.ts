@@ -18,7 +18,7 @@ export class AuthAnimationComponent {
   mostrarRestablecer=false;
   mostrarValidador=false;
   mostrarCarga = false;
-  esatadoCarga!: SpanAuth | undefined;
+  esatadoCarga: SpanAuth | undefined;
   codigoVerificado =false;
   correoRegistro:string='';
 

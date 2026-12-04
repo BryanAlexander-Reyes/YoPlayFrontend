@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, input, output, Output } from '@angular/
 import { FormsModule } from '@angular/forms';
 import { SpanAuth } from '../../models/span-auth';
 import { UsuarioService } from '../../ApisMidUsuario/usuario.service';
-import {CodigoVerificacion, CodigoVerificacionResponse} from '../../models/usuario-registro';
+import { CodigoVerificacion, CodigoVerificacionResponse } from '../../models/usuario-registro';
 import { I } from '@angular/cdk/keycodes';
 
 @Component({
@@ -14,19 +14,22 @@ import { I } from '@angular/cdk/keycodes';
 export class ValidadorComponente {
   constructor(private usuarioService: UsuarioService) {}
   @Output() codigoConfirmado = new EventEmitter<void>();
-  
-  @Input() estado!:SpanAuth;
-  @Input() correo:string = '';
+
+  @Input() estado!: SpanAuth;
+  @Input() correo: string = '';
   @Input() proposito: 'registro' | 'recuperacion' = 'registro';
   @Output() tokenVerificado = new EventEmitter<string>();
-                                                                      
+
   codigo1 = '';
   codigo2 = '';
   codigo3 = '';
   codigo4 = '';
   codigo5 = '';
   codigo6 = '';
-  
+
+  // animacion
+  estadoAnimacion: 'inicial' | 'verificando' | 'exitoso' | 'error' = 'inicial';
+  // ================
 
   siguienteInput(event: Event, siguiente: HTMLInputElement): void {
     const inputActual = event.target as HTMLInputElement;
@@ -43,34 +46,44 @@ export class ValidadorComponente {
   }
 
   confirmarCodigo(): void {
-    if (!this.codigoValido()) {
+    if (!this.codigoValido() ||
+      this.estadoAnimacion === 'verificando' || 
+    this.estadoAnimacion === 'exitoso'
+    ) {
       return;
     }
-    const solicitud: CodigoVerificacion= {
+    this.estadoAnimacion = 'verificando';
+    const solicitud: CodigoVerificacion = {
       correo: this.correo,
-      codigo: this.codigo1 +
-      this.codigo2+
-      this.codigo3+
-      this.codigo4+
-      this.codigo5+
-      this.codigo6,
-      proposito: this.proposito
+      codigo:
+        this.codigo1 + this.codigo2 + this.codigo3 + this.codigo4 + this.codigo5 + this.codigo6,
+      proposito: this.proposito,
     };
     this.usuarioService.enviarCodigoVerificacion(solicitud).subscribe({
-      next: respuesta=>{
+      next: (respuesta) => {
         console.log(respuesta.Mensaje);
         if (this.proposito === 'recuperacion') {
-          if (!respuesta.token){
+          if (!respuesta.token) {
             console.error('No se recibio el token de recuperacion');
+            this.estadoAnimacion = 'error';
             return;
           }
-          this.tokenVerificado.emit(respuesta.token);
-        }else{
-        this.codigoConfirmado.emit();}
+          this.estadoAnimacion = 'exitoso';
+          setTimeout(() => {
+            this.tokenVerificado.emit(respuesta.token);
+          }, 1500);
+        } else {
+          this.estadoAnimacion = 'exitoso';
+          setTimeout(() => {
+            this.codigoConfirmado.emit();
+          }, 1500);
+          
+        }
       },
-      error: error=>{
+      error: (error) => {
         console.error(error);
-      }
-    })
+        this.estadoAnimacion = 'error';
+      },
+    });
   }
 }
