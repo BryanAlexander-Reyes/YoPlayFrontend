@@ -8,7 +8,7 @@
   @if (mostrarMensaje) {
   <div class="mensaje-registro">
     <span>✓</span>
-    {{ mensaje }}
+    {{ Mensaje }}
   </div>
   }
   <div class="formulario">
@@ -159,7 +159,15 @@
     </div>
   </div>
   <div class="añadir">
-    <button type="button" (click)="reglamento()">
+    <button type="button" (click)="reglamento()"
+    [disabled]="creandoTorneo || idTorneoCreado !==null">
+      {{
+        idTorneoCreado !==null
+        ? 'Torneo creado'
+        : creandoTorneo
+        ?'Creando torneo...'
+        :'continuar'
+      }}
       <i class="fa-solid fa-book"></i>
       Añade Reglamento
     </button>

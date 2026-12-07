@@ -130,10 +130,11 @@ export class CreacionTorneo implements OnInit {
   fechaFin: string = '';
   flayer: string | null = null;
 
-  mensaje: string = '';
+  Mensaje: string = '';
   mostrarMensaje: boolean = false;
   tipoImagen: string='';
-
+  creandoTorneo:boolean=false;
+  idTorneoCreado:number | null = null;
   deportesDisponibles: Deporte[] = [];
   deporteSeleccionado: number | null = null;
   distribucionesDisponibles: Distribucion[] = [];
@@ -239,7 +240,13 @@ export class CreacionTorneo implements OnInit {
   }
 
   reglamento(): void {
+    
+
+    if (this.creandoTorneo || this.idTorneoCreado !==null){
+      return;
+    }
     this.mostrarErrores = true;
+    
 
     setTimeout(() => {
       this.mostrarErrores = false;
@@ -307,19 +314,40 @@ export class CreacionTorneo implements OnInit {
       Activo:true,
     };
 
-    
-      this.torneoService.crear(torneoMID).subscribe({
-      next:(respuesta)=>{
-        if(respuesta.ok===true){
-          console.log('torneo creado correctamente')
+this.creandoTorneo = true;
+
+this.torneoService.crear(torneoMID).subscribe({
+    next: (respuesta) => {
+
+        const idTorneo = respuesta.torneo?.Data?.Id;
+
+        if (!respuesta.ok) {
+
+            if (idTorneo !== undefined) {
+                this.idTorneoCreado = idTorneo;
+            }
+
+            this.creandoTorneo = false;
+            console.error(respuesta.Mensaje);
+            return;
         }
-      },
-      error: (error) => {
-        console.error('error de peticion:', error);
-      },
-    })
+
+        if (idTorneo === undefined) {
+            console.error('No se pudo obtener el ID del torneo');
+            return;
+        }
+
+        this.idTorneoCreado = idTorneo;
+        this.creandoTorneo = false;
+
+        this.Mensaje = respuesta.Mensaje;
+        this.mostrarMensaje = true;
+
+        console.log('ID del torneo:', this.idTorneoCreado);
+        console.log('Mensaje:', this.Mensaje);
 
 
+        
     const torneosGuardados: TorneoEntrada[] = JSON.parse(localStorage.getItem('torneos') || '[]');
 
     torneosGuardados.push(torneoMID);
@@ -333,10 +361,21 @@ export class CreacionTorneo implements OnInit {
       this.spancomponten = this.span.obtenerestadoCreaciontorneo();
       this.mostrarvalidador = true;
       setTimeout(() => {
-        this.router.navigate(['/reglamento'], {});
-      }, 2000);
+        this.router.navigate(['/reglamento'],{
+          queryParams:{
+            idTorneo:idTorneo,
+            IdTipoDeporte:torneoMID.IdTipoDeporte
+          }
+        });
+      },2000);
     } catch (error) {
       console.error('Error al guardar el torneo:', error);
     }
+    },
+    error: (error) => {
+        this.creandoTorneo = false;
+        console.error('Error de petición:', error);
+    },
+    });
   }
 }
