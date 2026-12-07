@@ -2,250 +2,222 @@
      REGISTER COMPONENT
      ========================================= -->
 
-<form
-  class="register-form-container"
-  [formGroup]="registerForm"
-  (ngSubmit)="registrar()"
->
-
+<form class="register-form-container" [formGroup]="registerForm" (ngSubmit)="registrar()">
   <!-- =========================================
        FORMULARIO 1
        ========================================= -->
-  <div
-    *ngIf="!mostrarSegundoFormulario"
-    class="formulario"
-  >
-
+  <div *ngIf="!codigoVerificado" class="formulario">
     <!-- TÍTULO -->
     <div class="register-card1">
+      <h1>Crear Cuenta</h1>
 
-      <h1>
-        Crear Cuenta
-      </h1>
-
-      <p>
-        Haz parte de nuestra comunidad deportiva
-      </p>
-
+      <p>Haz parte de nuestra comunidad deportiva</p>
     </div>
-
 
     <!-- EMAIL -->
     <div class="register-form">
+      <label for="email"> Email </label>
 
-      <label for="email">
-        Email
-      </label>
-
-      <input
-        type="email"
-        id="email"
-        formControlName="email"
-        placeholder="Ingrese su email"
-      />
+      <input type="email" id="email" formControlName="email" placeholder="Ingrese su email"
+        [class.input-correcto]="correoValido && !errorCorreo" [class.input-error]="correoInvalido || !!errorCorreo "
+        (input)="errorCorreo=''" />
+      @if (errorCorreo) {
+      <div class="mensaje-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ errorCorreo }}
+      </div>
+      } @else if (correoValido) {
+      <div class="mensaje-correcto">
+        <i class="fa-solid fa-check-circle"></i>
+        Formato de correo válido
+      </div>
+      } @else if (correoInvalido) {
+      <div class="mensaje-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        Ingrese un correo electrónico válido
+      </div>
+      }
 
     </div>
-
 
     <!-- CONTRASEÑA -->
     <div class="register-form">
+      <label for="password"> Contraseña </label>
 
-      <label for="password">
-        Contraseña
-      </label>
-
-      <input
-        type="password"
-        id="password"
-        formControlName="password"
-        placeholder="Ingrese su contraseña"
-      />
-
+      <input type="password" id="password" formControlName="password" placeholder="Ingrese su contraseña" />
+      <div class="requisitos-constrasena">
+        <div [class.cumplido]="cumpleLogintud">
+          <i class="fa-solid fa-check-circle"></i>Minimo 8 caracteres
+        </div>
+        <div [class.cumplido]="cumpleMayuscula">
+          <i class="fa-solid fa-check-circle"></i>
+          Una letra mayuscula
+        </div>
+        <div [class.cumplido]="cumpleMinuscula">
+          <i class="fa-solid fa-check-circle"></i>
+          Una letra minuscula
+        </div>
+        <div [class.cumplido]="cumpleNumero">
+          <i class="fa-solid fa-check-circle"></i>
+          Minimo un numero
+        </div>
+        <div [class.cumplido]="cumpleSimbolo">
+          <i class="fa-solid fa-check-circle"></i>
+          Un carácter especial
+        </div>
+      </div>
     </div>
-
 
     <!-- CONFIRMAR CONTRASEÑA -->
     <div class="register-form">
+      <label for="confirmPassword"> Confirmar Contraseña </label>
 
-      <label for="confirmPassword">
-        Confirmar Contraseña
-      </label>
+      <input type="password" id="confirmPassword" formControlName="confirmPassword" placeholder="Confirme su contraseña"
+        [class.input-correcto]="contrasenasCoinciden"
+        [class.input-error]="confirmarContrasena !=='' && !contrasenasCoinciden" />
+      @if (confirmarContrasena !=='' ) {
 
-      <input
-        type="password"
-        id="confirmPassword"
-        formControlName='confirmPassword'
-        placeholder="Confirme su contraseña"
-      />
-
+      @if (contrasenasCoinciden) {
+      <div class="mensaje-correcto">
+        <i class="fa-solid fa-check-circle"></i>
+        Las contraseñas coinciden
+      </div>
+      }@else{
+      <div class="mensaje-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        Las contraseñas no coinciden
+      </div>
+      }
+      }
     </div>
-
 
     <!-- VOLVER A LOGIN -->
     <div class="volver-login">
+      <span> ¿Ya tienes una cuenta? </span>
 
-      <span>
-        ¿Ya tienes una cuenta?
-      </span>
-
-      <a
-        (click)="volverALogin()"
-      >
-        Inicia sesión
-      </a>
-
+      <a (click)="volverALogin()"> Inicia sesión </a>
     </div>
 
-
     <!-- SIGUIENTE -->
-    <button
-      type="button"
-      class="siguiente-button"
-      (click)="siguiente()"
-    >
-      SIGUIENTE
-    </button>
-
+    <button type="button" class="siguiente-button" (click)="siguiente()"
+    [disabled]="!puedeContinuar"
+    >SIGUIENTE</button>
   </div>
-
 
   <!-- =========================================
        FORMULARIO 2
        ========================================= -->
 
-  <div
-    *ngIf="mostrarSegundoFormulario"
-    class="formulario"
-  >
-
+  <div *ngIf="codigoVerificado" class="formulario">
     <div class="register-card1">
-
-      <h1>
-        Datos Básicos
-      </h1>
-
+      <h1>Datos Básicos</h1>
     </div>
-      <!-- NOMBRE -->
-      <div class="register-form">
-        <label for="nombre">
-          Nombre
-        </label>
+    <!-- NOMBRE -->
+    <div class="register-form">
+      <label for="nombre"> Nombre </label>
 
-        <input
-          type="text"
-          id="nombre"
-          formControlName="nombre"
-          placeholder="Nombre"
-        />
+      <input 
+      type="text" 
+      id="nombre" 
+      formControlName="nombre" 
+      placeholder="Nombre" 
+      [class.input-correcto]="nombreValido"
+      [class.input-error]="nombreInvalido"
+      />
+      @if (nombreValido) {
+        <div class="mensaje-correcto">
+          <i class="fa-solid fa-check-circle"></i>
+          Nombre válido
+        </div>
+      }@else if (nombreInvalido) {
+        <div class="mensaje-error">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          El nombre es requerido
+        </div>
+      }
+    </div>
 
-      </div>
+    <!-- APELLIDO -->
+    <div class="register-form">
+      <label for="apellido"> Apellido </label>
+      <input type="text"
+       id="apellido" 
+       formControlName="apellido" 
+       placeholder="Apellido" 
+       [class.input-correcto]="apellidoValido"
+       [class.input-error]="apellidoInvalido"
+       />
+       @if (apellidoValido) {
+        <div class="mensaje-correcto">
+          <i class="fa-solid fa-check-circle"></i>
+          Apellido válido
+        </div>
+       }@else if (apellidoInvalido) {
+        <div class="mensaje-error">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          El apellido es requerido
+        </div>
+       }
+    </div>
 
+    <!-- TIPO DE DOCUMENTO -->
+    <div class="register-form">
+      <label for="tipoDocumento"> Tipo de documento </label>
+      <select id="tipoDocumento" formControlName="tipoDocumento">
+        <option value="" disabled selected>Tipo de documento</option>
+        @for (tipo of tipoDocumento; track tipo.Id) {
+        <option [ngValue]="tipo.Id">
+          {{ tipo.TipoDocumento }}
+        </option>
+        }
+      </select>
+    </div>
 
-      <!-- APELLIDO -->
-      <div class="register-form">
-        <label for="apellido">
-          Apellido
-        </label>
-        <input
-          type="text"
-          id="apellido"
-          formControlName="apellido"
-          placeholder="Apellido"
-        />
+    <!-- IDENTIFICACIÓN -->
+    <div class="register-form">
+      <label for="identificacion"> Número de identificación </label>
+      <input type="text" 
+      id="identificacion" 
+      formControlName="identificacion" 
+      placeholder="Número de identificación" 
+      />
+    </div>
 
-      </div>
+    <!-- TELEFONO -->
+    <div class="register-form">
+      <label for="telefono"> Teléfono </label>
+      <input type="tel"
+      id="telefono" 
+      formControlName="telefono" 
+      placeholder="Teléfono" 
+      
+      />
+    </div>
 
+    <!-- FECHA DE NACIMIENTO -->
+    <div class="register-form">
+      <label for="fechaNacimiento"> Fecha de nacimiento </label>
+      <input placeholder="Fecha de nacimiento" type="date" id="fechaNacimiento" formControlName="fechaNacimiento"
+      [max]="fechaMaxima"
+       />
+    </div>
 
-      <!-- TIPO DE DOCUMENTO -->
-      <div class="register-form">
+    <!-- TÉRMINOS -->
+    <div class="terminos">
+      <input type="checkbox" id="terminos" formControlName="terminos" />
 
-        <label for="tipoDocumento">
-          Tipo de documento
-        </label>
-        <select id="tipoDocumento"
-        formControlName="tipoDocumento">
+      <label for="terminos">
+        Acepto
 
-          <option
-            value=""
-            disabled
-            selected
-            
-          >
-            Tipo de documento
-          </option>
-          @for (tipo of tipoDocumento; track tipo.valor){
-            <option
-              value="{{ tipo.valor }}"
-            >
-              {{ tipo.nombre }}
-            </option>
-          }
-        </select>
+        <a href="#"
+        (click)="$event.preventDefault(); irATerminosYCondiciones()"
+        > Términos y Condiciones </a>
+      </label>
+    </div>
 
-      </div>
-
-
-      <!-- IDENTIFICACIÓN -->
-      <div class="register-form">
-        <label for="identificacion">
-          Número de identificación
-        </label>
-        <input
-          type="text"
-          id="identificacion"
-          formControlName="identificacion"
-          placeholder="Número de identificación"
-        />
-
-      </div>
-
-
-      <!-- FECHA DE NACIMIENTO -->
-      <div class="register-form">
-        <label for="fechaNacimiento">
-          Fecha de nacimiento
-        </label>
-        <input
-        placeholder="Fecha de nacimiento"
-          type="date"
-          id="fechaNacimiento"
-          formControlName="fechaNacimiento"
-        />
-
-      </div>
-
-
-      <!-- TÉRMINOS -->
-      <div class="terminos">
-
-        <input
-          type="checkbox"
-          id="terminos"
-          formControlName="terminos"
-        />
-
-        <label for="terminos">
-
-          Acepto
-
-          <a href="#">
-            Términos y Condiciones
-          </a>
-
-        </label>
-
-      </div>
-
-
-      <!-- REGISTRARSE -->
-      <button
-        type="submit"
-        class="siguiente-button"
-      >
-        REGISTRARSE
-      </button>
-      <button type="button"class="volver-formulario" (click)="mostrarPrimerFormulario()" ><i class="fa-solid fa-circle-arrow-left"> Volver</i></button>
-
+    <!-- REGISTRARSE -->
+    <button type="submit" class="siguiente-button"
+    [disabled]="!puedeRegistrar"
+    >{{registrando ? 'REGISTRANDO...' : 'REGISTRARSE'}}</button>
   </div>
-
 </form>

@@ -3,3 +3,129 @@
     background: black;
     
 } */
+
+/* Sistema de diseño YoPLAY: catálogo de tokens, sin aplicar estilos visuales.
+   Los componentes se migrarán por separado y con autorización independiente.
+   No redefine --mat-sys-* ni cambia el tema claro actual de Angular Material. */
+:root {
+  /* Colores corporativos: responsabilidades sobre superficies oscuras.
+     No aplicar estos tokens de texto/borde indiscriminadamente a paneles claros. */
+  --yp-bg: #080b12;
+  --yp-surface: #111722;
+  --yp-surface-elevated: #151d2c;
+  --yp-text: #f8fafc;
+  --yp-muted: #cbd5e1;
+  --yp-action: #1683ff;
+  --yp-accent: #7cc9ff;
+  --yp-accent-cyan: #00d9ff;
+  --yp-focus: #7dd3fc;
+  --yp-warning: #fbbf24;
+  --yp-danger: #ef4444;
+  --yp-border: rgba(148, 163, 184, 0.25);
+  --yp-glass: rgba(15, 23, 42, 0.92);
+
+  /* Tipografía: referencia compatible con Material; no reemplaza fuentes locales
+     ni tamaños fluidos clamp(). Roboto carga explícitamente 300/400/500 en
+     index.html; revisar la carga de 600/700/800 antes de migrar componentes. */
+  --yp-font-family: Roboto, sans-serif;
+  --yp-font-size-xs: 12px;
+  --yp-font-size-sm: 14px;
+  --yp-font-size-md: 16px;
+  --yp-font-size-lg: 18px;
+  --yp-font-size-xl: 20px;
+  --yp-font-size-2xl: 32px;
+  --yp-font-size-3xl: 40px;
+  --yp-font-weight-regular: 400;
+  --yp-font-weight-medium: 500;
+  --yp-font-weight-semibold: 600;
+  --yp-font-weight-bold: 700;
+  --yp-font-weight-extrabold: 800;
+  --yp-line-height-tight: 1.2;
+  --yp-line-height-normal: 1.5;
+  --yp-line-height-relaxed: 1.7;
+
+  /* Espaciados: el sufijo representa múltiplos de 4px; space-8 = 32px.
+     Catálogo para futuros márgenes, paddings y gaps; sin normalización actual. */
+  --yp-space-1: 4px;
+  --yp-space-2: 8px;
+  --yp-space-3: 12px;
+  --yp-space-4: 16px;
+  --yp-space-5: 20px;
+  --yp-space-6: 24px;
+  --yp-space-8: 32px;
+
+  /* Bordes: grosor y radios reutilizados, sin sustituir variantes existentes. */
+  --yp-border-width: 1px;
+  --yp-radius-sm: 8px;
+  --yp-radius-md: 16px;
+  --yp-radius-lg: 20px;
+  --yp-radius-floating: 26px;
+  --yp-radius-pill: 999px;
+
+  /* Sombras: elevación para tarjetas, paneles y elementos flotantes oscuros. */
+  --yp-shadow-card: 0 14px 30px rgba(2, 6, 23, 0.38);
+  --yp-shadow-panel: 0 20px 40px rgba(2, 6, 23, 0.45);
+  --yp-shadow-floating: 0 18px 35px rgba(0, 0, 0, 0.28);
+
+  /* Glassmorphism: base oscura futura, aún sin backdrop-filter aplicado.
+     Subtle reutiliza 6px; panel/strong son decisiones nuevas autorizadas.
+     Al consumir: evaluar soporte estándar/WebKit, fallback opaco, contraste,
+     rendimiento y movimiento reducido para las animaciones asociadas. */
+  --yp-glass-bg: var(--yp-glass);
+  --yp-glass-blur-subtle: 6px;
+  --yp-glass-blur-panel: 18px;
+  --yp-glass-blur-strong: 24px;
+  --yp-glass-blur: var(--yp-glass-blur-subtle);
+  --yp-glass-border: var(--yp-border);
+  --yp-glass-shadow: var(--yp-shadow-floating);
+  --yp-glass-fallback-bg: var(--yp-surface-elevated);
+  --yp-backdrop-bg: rgba(0, 0, 0, 0.38);
+
+  /* Transiciones: duraciones y curvas compartidas para futuras interacciones.
+     No modifica animaciones existentes ni temporizadores de componentes. */
+  --yp-duration-fast: 150ms;
+  --yp-duration-normal: 250ms;
+  --yp-duration-slow: 350ms;
+  --yp-ease-standard: ease;
+  --yp-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --yp-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Dimensiones: lateral de escritorio conservado. Los tokens móviles solo se
+     consumen hasta 960px. Base 96px para icono, dos líneas y foco; crece con rem.
+     La altura efectiva usa como máximo medio viewport para dejar sitio a paneles;
+     su reserva usa la misma caja. En zoom extremo, la barra admite scroll propio.
+     El área segura inferior se suma una sola vez, fuera de la altura. */
+  --yp-nav-width: 200px;
+  --yp-mobile-nav-height: max(96px, calc(8rem - var(--yp-space-8)));
+  --yp-mobile-nav-effective-height: min(var(--yp-mobile-nav-height), max(44px, calc(50vh - var(--yp-space-3) - var(--yp-space-3) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))));
+  --yp-container-gap: var(--yp-space-6);
+  --yp-mobile-nav-bottom-space: calc(var(--yp-mobile-nav-effective-height) + var(--yp-space-3) + var(--yp-space-4) + env(safe-area-inset-bottom, 0px));
+  /* Las dos entradas existentes desplazan hasta 30px + 18px. Este margen
+     mantiene los paneles sobre la barra incluso durante esas animaciones. */
+  --yp-mobile-panel-offset: calc(var(--yp-mobile-nav-bottom-space) + var(--yp-space-8));
+
+  /* Niveles de apilamiento PROVISIONALES: fotografía de valores existentes,
+     NO una jerarquía definitiva ni una solución a conflictos de stacking context.
+     Hay coincidencias intencionalmente conservadas: navegación/backdrop (1000),
+     intro/modales (9999). Revisar también overlays de Material y autenticación
+     (2147483647 en su CSS) antes de migrar cualquier consumidor. */
+  --yp-z-tournament-backdrop: 990;
+  --yp-z-tournament-panel: 991;
+  --yp-z-navigation: 1000;
+  --yp-z-user-backdrop: 1000;
+  --yp-z-user-panel: 1001;
+  --yp-z-fixture-modal: 1100;
+  --yp-z-login-required: 1200;
+  --yp-z-modal-overlay: 9999;
+  --yp-z-intro-backdrop: 9998;
+  --yp-z-intro: 9999;
+  --yp-z-intro-control: 10000;
+}
+
+/* Una custom property acepta unidades desconocidas: el fallback dvh necesita
+   detección explícita, no dos asignaciones consecutivas del mismo token. */
+@supports (height: 100dvh) {
+  :root {
+    --yp-mobile-nav-effective-height: min(var(--yp-mobile-nav-height), max(44px, calc(50dvh - var(--yp-space-3) - var(--yp-space-3) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))));
+  }
+}

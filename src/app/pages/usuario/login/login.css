@@ -110,6 +110,8 @@
   color: #111;
 
   font-size: 16px;
+  
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input:focus {
@@ -119,6 +121,56 @@
     0 0 0 2px rgba(0, 217, 255, 0.12);
 }
 
+/*================================
+  VALIDACIONES DEL FORMULARIO
+================================*/
+
+.login .form-group input.input-error {
+  border: 1px solid #ff5252;
+  box-shadow: 0 0 0 2px rgba(255, 82, 82, 0.15);
+}
+
+.login .form-group input.input-error:focus {
+  border-color: #ff5252;
+  box-shadow: 0 0 0 3px rgba(255, 82, 82, 0.20);
+}
+
+.span .mensaje-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #ff6b6b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  animation: errorEntrada 0.2s ease;
+}
+
+.login .mensaje-error i {
+  color: inherit;
+  font-size: 12px;
+}
+
+@keyframes errorEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.login .form-group span.mensaje-error {
+  color: #ff6b6b !important;
+}
+
+.login .form-group span.mensaje-error i {
+  color: inherit;
+}
 
 /* =========================================
    RECUPERAR

@@ -1,5 +1,9 @@
 export  interface UsuarioAuth{
-    nombre:string,
-    correo:string,
-    rol:string,
+    contrasena: string,
+    correo: string,
+}
+
+export interface UsuarioSesion{
+    mensaje: string,
+    id_usuario: number,
 }

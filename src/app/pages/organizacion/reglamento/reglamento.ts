@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute} from '@angular/router';
 
 interface reglamento {
   regla: string;
@@ -13,8 +13,10 @@ interface reglamento {
   templateUrl: './reglamento.html',
   styleUrl: './reglamento.css',
 })
-export class Reglamento {
+export class Reglamento  implements OnInit {
 
+  idTorneo: number | null = null
+  IdTipoDeporte: number | null = null
   mostrarErrores:boolean=false;
   aceptar:boolean=false;
   reglamentos: reglamento[] = [
@@ -35,7 +37,39 @@ export class Reglamento {
 
  
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}  
+
+  ngOnInit():void{
+    const torneo = this.route.snapshot.queryParamMap.get('idTorneo');
+    const deporte = this.route.snapshot.queryParamMap.get('idTipoDeporte');
+
+    console.log('ID del torneo:', torneo);
+    console.log('ID del deporte:', deporte);
+
+    if(torneo===null || deporte===null){
+      console.error('faltan los identificadores')
+      return;
+    }
+    const idTorneo = Number(torneo);
+    const idDeporte = Number(deporte);
+
+   if(
+    !Number.isInteger(idDeporte)||
+    !Number.isInteger(idTorneo)||
+    idTorneo <=0 ||
+    idDeporte <= 0
+   ){
+    console.error('los identificadores no son validos');
+   }
+   this.IdTipoDeporte = idDeporte
+   this.idTorneo = idTorneo
+
+   console.log('id del torneo:',idTorneo)
+   console.log('id del deporte:', idDeporte)
+  }
 
   agregaregla(): void {
     this.reglamentos.push({

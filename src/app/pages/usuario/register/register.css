@@ -42,7 +42,7 @@
   width: 460px;
   max-width: 460px;
 
-  flex: 0 0 460px;
+  flex: 0 1 auto;
 
   margin: auto;
 
@@ -377,7 +377,6 @@
 
     max-width: 430px;
 
-    flex-basis: 430px;
   }
 
   .register-card1 h1 {
@@ -578,6 +577,87 @@
   transform: translateX(-4px);
 }
 
+/* ===================================
+  check del formulario 
+  ====================================
+   */
+.requisitos-constrasena {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.requisitos-constrasena div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9ca3af;
+  transition: color 0.2s ease;
+}
+
+.requisitos-constrasena div.cumplido {
+  color: #4ade80;
+}
+
+.requisitos-constrasena i {
+  color: inherit;
+  font-size: 12px;
+}
+
+
+/* Validación incorrecta */
+.register-form input.input-error {
+  border-color: #ff5252;
+  box-shadow: 0 0 0 2px rgba(255, 82, 82, 0.12);
+}
+
+/* Validación correcta */
+.register-form input.input-correcto {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.12);
+}
+
+/* Estilos compartidos de los mensajes */
+.mensaje-error,
+.mensaje-correcto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Mensaje incorrecto */
+.mensaje-error {
+  color: #ff6b6b;
+}
+
+/* Mensaje correcto */
+.mensaje-correcto {
+  color: #4ade80;
+}
+
+.mensaje-error i,
+.mensaje-correcto i {
+  color: inherit;
+}
+
+/* para el bloqueo de los botones */
+
+.siguiente-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.siguiente-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
 
 /* =========================================================
    ANIMACIÓN PARA EL BOTÓN EN CELULAR

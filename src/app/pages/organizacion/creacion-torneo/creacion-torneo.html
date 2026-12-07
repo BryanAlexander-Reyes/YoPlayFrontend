@@ -6,86 +6,114 @@
     <p>Completa los datos para crear un torneo</p>
   </div>
   @if (mostrarMensaje) {
-    <div class="mensaje-registro">
-      <span>✓</span>
-      {{ mensaje }}
-    </div>
+  <div class="mensaje-registro">
+    <span>✓</span>
+    {{ Mensaje }}
+  </div>
   }
   <div class="formulario">
+    <div class="form-group-torneo">
+      <label>Nombre del torneo</label>
+      <span></span>
+      <input type="text" [(ngModel)]="nombre" placeholder="Ingrese el nombre del torneo">
+      @if (mostrarErrores && !nombre.trim()) {
+      <small class="error-campo">Nombre del torneo es obligatorio</small>
+      }
+    </div>
     <div class="form-group lugar">
-      <label>Lugar de Encuentro</label>
+      <label>Ubicacion</label>
       <span></span>
       <input type="text" [(ngModel)]="lugar" placeholder="Ingrese el lugar de Encuentro">
       @if (mostrarErrores && !lugar.trim()) {
-        <small class="error-campo">El lugar de encuentro es obligatorio.</small>
+      <small class="error-campo">El lugar de encuentro es obligatorio.</small>
       }
     </div>
     <div class="premiaciones-list">
       @for (premiacion of premiaciones; track $index) {
-        <div class="form-group premiacion">
-          <div class="premiacion-header">
-            <label>Premiación</label>
-            <span></span>
-          </div>
-          <div class="premiacion-input">
-            <input type="text" [(ngModel)]="premiacion.premiacion" placeholder="Ingrese la premiación">
-            @if ($index === 0) {
-              <button type="button" class="btn-agregar" (click)="agregarpremio()">+</button>
-            }
-            @if (premiaciones.length > 1) {
-              <button type="button" class="btn-eliminar" (click)="quitarpremiacion($index)">−</button>
-            }
-          </div>
-          @if (mostrarErrores && !premiacion.premiacion.trim()) {
-            <small class="error-campo">La premiación es obligatoria.</small>
+      <div class="form-group premiacion">
+        <div class="premiacion-header">
+          <label>Premiación{{$index +1}}</label>
+          <span></span>
+        </div>
+        <div class="premiacion-input">
+          <input type="number" 
+          [(ngModel)]="premiacion.cantidad" 
+          placeholder="Cantidad del premio"
+          min="1" 
+          step="1">
+          <input type="text" [(ngModel)]="premiacion.descripcion" placeholder="Descripcion del premio"> 
+          @if ($index === 0) {
+          <button type="button" class="btn-agregar" (click)="agregarpremio()">+</button>
+          }
+          @if (premiaciones.length > 1) {
+          <button type="button" class="btn-eliminar" (click)="quitarpremiacion($index)">−</button>
           }
         </div>
+        @if (mostrarErrores && !validarCantidadPremio(premiacion.cantidad)){
+        <small class="error-campo">la cantidad debe ser un nu,ero enteor mayor a cero</small>
+        }
+        @if(mostrarErrores && !premiacion.descripcion.trim()){
+          <small class="error-campo">
+            Deve ingresar una descripcion de la premiacion
+          </small>
+        }
+      </div>
       }
     </div>
+
     <div class="form-group deporte">
       <label>Tipo de Deporte</label>
       <span></span>
-      @for (deporte of deportes; track $index) {
-        <select [(ngModel)]="deporte.deporte">
-          <option value="">Seleccione un deporte</option>
-          @for (opcion of opcionesDeportes; track opcion) {
-            <option [value]="opcion">{{ opcion }}</option>
-          }
-        </select>
-        @if (mostrarErrores && !deporte.deporte) {
-          <small class="error-campo">Debe seleccionar un deporte.</small>
+
+      <select [(ngModel)]="deporteSeleccionado" name="tipoDeporte">
+        <option [ngValue]="null">Seleccione un deporte</option>
+
+        @for (deporte of deportesDisponibles; track deporte.Id) {
+        <option [ngValue]="deporte.Id">
+          {{ deporte.NombreDeporte }}
+        </option>
         }
+      </select>
+
+      @if (mostrarErrores && deporteSeleccionado === null) {
+      <small class="error-campo">Debe seleccionar un deporte.</small>
       }
     </div>
+
     <div class="form-group divisiones">
-      <label>Divisiones</label>
+      <label>Ditribucion</label>
       <span></span>
-      @for (divicion of diviciones; track $index) {
-        <select [(ngModel)]="divicion.etapa">
-          <option value="">Seleccione una división</option>
-          @for (opcion of opciondivision; track opcion) {
-            <option [value]="opcion">{{ opcion }}</option>
-          }
-        </select>
-        @if (mostrarErrores && !divicion.etapa) {
-          <small class="error-campo">Debe seleccionar una división.</small>
+      <select [(ngModel)]="distribucionesSeleccionada" name="tipodistribucion" (ngModelChange)="cambiarDisitribucion()">
+        <option [ngValue]="null">
+          Seleccione una Distribucion
+        </option>
+        @for ( distribucion of distribucionesDisponibles; track distribucion.Id){
+        <option [ngValue]="distribucion.Id">
+          {{distribucion.Divicion}}
+        </option>
         }
-        @if (divicion.etapa === 'grupos') {
-          <div class="cantidad_grupos">
-            <label>Cantidad de grupos</label>
-            <input type="number" min="2" max="8" step="2" placeholder="Ingrese la cantidad de grupos" [(ngModel)]="divicion.cantidad_grupos">
-            @if (mostrarErrores && (divicion.cantidad_grupos === null || divicion.cantidad_grupos < 2 || divicion.cantidad_grupos > 8 || divicion.cantidad_grupos % 2 !== 0)) {
-              <small class="error-campo">La cantidad debe ser un número par entre 2 y 8.</small>
-            }
-          </div>
+      </select>
+      @if(esDistribucionGrupos()){
+      <label>Cantidad de grupos</label>
+      <select [(ngModel)]="cantidadGrupos">
+        <option [ngValue]="null">
+          seleccione la cantidad de grupos
+        </option>
+
+        @for (cantidad of cantidadPermitidads; track cantidad) {
+        <option [ngValue]="cantidad">
+          {{cantidad}}
+        </option>
         }
+      </select>
       }
+
     </div>
     <div class="form-group-flayer">
       <label>Imagen del torneo</label>
       <input type="file" accept="image/*" (change)="seleccionarFlayer($event)">
       @if (mostrarErrores && !flayer) {
-        <small class="error-campo">Debe seleccionar una imagen para el torneo.</small>
+      <small class="error-campo">Debe seleccionar una imagen para el torneo.</small>
       }
     </div>
     <div class="form-group cantidad">
@@ -96,16 +124,15 @@
         <input type="number" [(ngModel)]="contador" readonly>
         <button type="button" (click)="sumarcontador()">+</button>
       </div>
-      @if (mostrarErrores && contador <= 0) {
-        <small class="error-campo">Debe ingresar la cantidad de equipos.</small>
-      }
+      @if (mostrarErrores && contador <= 0) { <small class="error-campo">Debe ingresar la cantidad de equipos.</small>
+        }
     </div>
     <div class="form-group objetivo">
       <label>Objetivo</label>
       <span></span>
       <textarea [(ngModel)]="objetivo" placeholder="Escribe el objetivo"></textarea>
       @if (mostrarErrores && !objetivo.trim()) {
-        <small class="error-campo">El objetivo es obligatorio.</small>
+      <small class="error-campo">El objetivo es obligatorio.</small>
       }
     </div>
     <div class="form-group fechas">
@@ -116,30 +143,37 @@
         <input type="datetime-local" [(ngModel)]="fechaFin" [min]="fechaminima">
       </div>
       @if (mostrarErrores && !fechaInicio) {
-        <small class="error-campo">La fecha y hora de inicio son obligatorias.</small>
+      <small class="error-campo">La fecha y hora de inicio son obligatorias.</small>
       }
       @if (mostrarErrores && !fechaFin) {
-        <small class="error-campo">La fecha y hora de fin son obligatorias.</small>
+      <small class="error-campo">La fecha y hora de fin son obligatorias.</small>
       }
-      @if (mostrarErrores && fechaInicio && fechaFin && fechaFin <= fechaInicio) {
-        <small class="error-campo">La fecha y hora de fin debe ser posterior a la fecha de inicio.</small>
-      }
-      @if (mostrarErrores && fechaInicio && fechaInicio < fechaminima){
-        <small class="error-campo">
+      @if (mostrarErrores && fechaInicio && fechaFin && fechaFin <= fechaInicio) { <small class="error-campo">La fecha y
+        hora de fin debe ser posterior a la fecha de inicio.</small>
+        }
+        @if (mostrarErrores && fechaInicio && fechaInicio < fechaminima){ <small class="error-campo">
           la fecha y hora de inicio no puede ser anterior a la fecha actual
-        </small>
-      }
+          </small>
+          }
 
     </div>
   </div>
-  <div class="añadir"> 
-  <button type="button" (click)="reglamento()"> 
-    <i class="fa-solid fa-book"></i> 
-    Añade Reglamento 
-  </button> 
-</div>
+  <div class="añadir">
+    <button type="button" (click)="reglamento()"
+    [disabled]="creandoTorneo || idTorneoCreado !==null">
+      {{
+        idTorneoCreado !==null
+        ? 'Torneo creado'
+        : creandoTorneo
+        ?'Creando torneo...'
+        :'continuar'
+      }}
+      <i class="fa-solid fa-book"></i>
+      Añade Reglamento
+    </button>
+  </div>
 
-@if (mostrarvalidador) { 
+  @if (mostrarvalidador) {
   <div class="span-overlay">
     <div class="tarjeta-carga">
       <div class="icono-carga">
@@ -155,5 +189,5 @@
       </div>
     </div>
   </div>
-}
+  }
 </section>

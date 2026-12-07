@@ -5,7 +5,11 @@
 
 @if (mostrarCarga) {
   <div class="span-overlay">
-    <app-span-content></app-span-content>
+    <app-span-content 
+    [estado]="esatadoCarga"
+    >
+      
+    </app-span-content>
   </div>
 }
 
@@ -94,7 +98,10 @@
 
     <app-register
       (irALogin)="mostrarLogin()" 
-      (irValidadorComponent)="abrirModalValidacion()">
+      [codigoVerificado]="codigoVerificado"
+      (irValidadorComponent)="abrirModalValidacion($event)"
+      (iractualizarComponent)="actualizarCarga($event)"
+      (cerrarComponent)="cerrarCarga()">
       
     </app-register>
 
@@ -105,13 +112,20 @@
         <button class="cerrar-modal" (click)="cerrarRecuperar()">
           <i class="fa-solid fa-square-xmark"></i>
         </button>
-        <app-restablecer-component></app-restablecer-component>
+        <app-restablecer-component
+        (irALogin)="cerrarRecuperar()"
+        >
+        </app-restablecer-component>
       </div>
     </div>
   }
   @if(mostrarValidador){
     <div class="modal-validar">
-      <app-validador-componente></app-validador-componente>
+      <app-validador-componente
+      (codigoConfirmado)="continuarRegistro()"
+      [correo]="correoRegistro"
+      >
+      </app-validador-componente>
     </div>
   }
 </div>

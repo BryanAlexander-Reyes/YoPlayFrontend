@@ -1,57 +1,147 @@
-import { Component, output } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import  {Router} from '@angular/router'
-import { AuthService } from '../../../services/auth';
+import { Router } from '@angular/router';
+import {UsuarioService} from '../../../ApisMidUsuario/usuario.service';
+import { SesionService } from '../../../services/sesion.service';
 import { EventEmitter, Output } from '@angular/core';
-import {RestablecerComponent} from '../restablecer-component/restablecer-component'
-;
+import { UsuarioAuth } from '../../../models/usuario-auth';
+import { Environment } from '../../../../environments/environments';
+import { LoginGoogle } from '../../../models/login-google';
+
+declare const google: any;
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, ],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
+  
 })
-export class LoginComponent {
+export class LoginComponent implements AfterViewInit {
 
-    constructor(private router:Router, private authService:AuthService){}
-    @Output() irARegistro = new EventEmitter<void>();
-    @Output() abrirRecuperarComponent = new EventEmitter<void>();
+  ngAfterViewInit(): void {
+    this.inicializacionGoogle();
+  }
 
-    goToRegister(): void {
-      this.irARegistro.emit();
-    }
+  private readonly googleClienteId = Environment.googleClientID;
+  constructor(
+    private router: Router,
+    private authService: UsuarioService,
+    private sesionService: SesionService,
+    private cdr: ChangeDetectorRef 
+  ) {}
+  @Output() irARegistro = new EventEmitter<void>();
+  @Output() abrirRecuperarComponent = new EventEmitter<void>();
+  // para el boton de google
+  @ViewChild('botonGoogle')botonGoogle!: ElementRef<HTMLDivElement>;
 
-    abrirRecuperar(): void {
-        this.abrirRecuperarComponent.emit();
-      }
-  email:string='';
-  password:string='';
+  goToRegister(): void {
+    this.irARegistro.emit();
+  }
+
+  abrirRecuperar(): void {
+    this.abrirRecuperarComponent.emit();
+  }
+  email: string = '';
+  password: string = '';
+  errorCorreo: string ='';
+  errorContrasena: string='';
+  errorGeneral: string='';
+  errorGoogle:string="";
+
   @Output() mostrarSpan = new EventEmitter<void>();
 
   // contraseña y usuario para prueba
- login(): void {
+  login(): void {
+    console.log('Ejecutando LoginComponent');
+    this.errorCorreo = '';
+    this.errorContrasena = '';
+    this.errorGeneral = '';
+    this.errorGoogle ='';
 
-  const autenticado = this.authService.iniciarSesion(
-    this.email,
-    this.password
-  );
+    const usuario:UsuarioAuth = {
+      correo: this.email,
+      contrasena: this.password
+    };
+    this.authService.iniciarSesion(usuario).subscribe({
+      next: (respuesta) => {
+        this.sesionService.guardarUsuario(respuesta.id_usuario);
 
-  if (!autenticado) {
-    alert('Correo o contraseña incorrecta');
+        this.mostrarSpan.emit();
+
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 1500);
+      },
+      // errores para traer de la api y mostrarlos en el login
+      error:(error)=>{
+        console.log('Error recibido:', error);
+        switch (error.codigo){
+          case 'UsuarioIncorrecto':
+            this.errorCorreo= error.mensaje;
+            break;
+          case 'ContrasenaIncorrecta':
+            this.errorContrasena= error.mensaje;
+            break;
+          case 'UsuarioNoEncontrado':
+            this.errorGoogle=error.mensaje;
+            break;
+          default:
+            this.errorGeneral= error.mensaje;
+            break;
+        }
+        this.cdr.detectChanges();
+      }
+    });
+}
+// para login con Google
+
+private inicializacionGoogle(): void{
+  if (typeof google === 'undefined'){
+    console.log("la biblioteca de google no se ha cargado correctamente");
     return;
   }
-
-  const usuario = this.authService.obtenerUsuario();
-
-  alert(
-    `Bienvenido al sistema ${usuario?.nombre}\nrol: ${usuario?.rol}`
+  google.accounts.id.initialize({
+    client_id: this.googleClienteId,
+    callback: (respuesta: any) =>{
+      this.procesarTokenGoogle(respuesta.credential);
+    }
+  });
+  google.accounts.id.renderButton(
+    this.botonGoogle.nativeElement,
+    {
+      theme: 'outline',
+      size:'large',
+      shape:'pill',
+      text:'signin_with',
+      logo_alignment:'left'
+    }
   );
+}
 
-  this.mostrarSpan.emit();
-  
-  // Esperar 1.5 segundos para que se vea la animación de carga antes de navegar
-  setTimeout(() => {
-    this.router.navigate(['/home']);
-  }, 1500);
-}}
+private procesarTokenGoogle(token:string):void{
+  if (!token){
+    console.error("No fue posible obtener el token de Google");
+    return;
+  }
+  const usuario: LoginGoogle ={
+    token: token
+  };
+  this.authService.iniciarSesionGoogle(usuario).subscribe({
+      next: (respuesta) => {
+        this.sesionService.guardarUsuario(respuesta.id_usuario);
+
+        this.mostrarSpan.emit();
+
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 1500);
+      },
+      error:(error)=>{
+        this.errorGoogle= error.mensaje;  
+        this.cdr.detectChanges();
+      }
+    });
+    return;
+}
+}
