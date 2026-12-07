@@ -5,7 +5,11 @@
 
 @if (mostrarCarga) {
   <div class="span-overlay">
-    <app-span-content></app-span-content>
+    <app-span-content 
+    [estado]="esatadoCarga"
+    >
+      
+    </app-span-content>
   </div>
 }
 
@@ -95,7 +99,9 @@
     <app-register
       (irALogin)="mostrarLogin()" 
       [codigoVerificado]="codigoVerificado"
-      (irValidadorComponent)="abrirModalValidacion($event)">
+      (irValidadorComponent)="abrirModalValidacion($event)"
+      (iractualizarComponent)="actualizarCarga($event)"
+      (cerrarComponent)="cerrarCarga()">
       
     </app-register>
 

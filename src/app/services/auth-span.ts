@@ -1,4 +1,4 @@
-import { SpanAuth }from '../models/span-auth'
+import { SpanAuth } from '../models/span-auth'
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 })
 export class SpanAuthService {
 
-  constructor() {}
+  constructor() { }
 
   // Estado mostrado mientras se espera confirmacion
   obtenerEstadoLoading(): SpanAuth {
@@ -31,35 +31,63 @@ export class SpanAuthService {
     return {
       icono: 'fa-solid fa-circle-xmark',
       titulo: 'No se pudo confirmar',
-      mensaje: 'El enlace expiró o no es válido',
+      mensaje: 'ERROR EN EL FORMULARIO',
     };
   }
-  obtenerestadosiguente():SpanAuth {
-    return{
-      icono:'fa-solid fa-basketball fa-spin',
-      titulo:'Siguiente Proceso',
-      mensaje:'Equipo Registrado'
+  obtenerestadosiguente(): SpanAuth {
+    return {
+      icono: 'fa-solid fa-basketball fa-spin',
+      titulo: 'Siguiente Proceso',
+      mensaje: 'Equipo Registrado'
     }
   }
-    obtenerestadoCreaciontorneo():SpanAuth {
-    return{
-      icono:'fa-solid fa-trophy',
-      titulo:'Creando Torneo....',
-      mensaje:'Estamos preparando tu torneo'
+  obtenerestadoCreaciontorneo(): SpanAuth {
+    return {
+      icono: 'fa-solid fa-trophy',
+      titulo: 'Creando Torneo....',
+      mensaje: 'Estamos preparando tu torneo'
     }
   }
-    obtenerestadoreglamento():SpanAuth {
-    return{
-      icono:'fa-brands fa-cmplid',
-      titulo:'Reglamento Creado',
-      mensaje:'Torneo Completado'
+  obtenerestadoreglamento(): SpanAuth {
+    return {
+      icono: 'fa-brands fa-cmplid',
+      titulo: 'Reglamento Creado',
+      mensaje: 'Torneo Completado'
     }
   }
-  usuariocompleto():SpanAuth{
-    return{
-      icono:'fa-brands fa-cmplid',
-      titulo:'Iniciando Sesión',
-      mensaje:'Entrando'
+  usuariocompleto(): SpanAuth {
+    return {
+      icono: 'fa-brands fa-cmplid',
+      titulo: 'Iniciando Sesión',
+      mensaje: 'Entrando'
+    }
+  }
+  obtenerEstadoVerificarCorreo(): SpanAuth {
+    return {
+      icono: 'fa-solid fa-futbol fa-spin',
+      titulo: 'Verificando Correo',
+      mensaje: 'Estamos verificando tu correo electrónico'
+    }
+  }
+  obtenerEstadoCorreoVerificado(): SpanAuth {
+    return {
+      icono: 'fa-solid fa-circle-check',
+      titulo: 'Código enviado',
+      mensaje: 'Revisa tu correo electronico',
+    }
+  }
+  obtenerRegistroUsuario(): SpanAuth {
+    return {
+      icono: 'fa-solid fa-basketball fa-spin',
+      titulo: 'Creando cuenta',
+      mensaje: 'Estamos preparando tu cuenta'
+    }
+  }
+  obtenerEstadoRegistroVerificado(): SpanAuth {
+    return {
+      icono: 'fa-solid fa-circle-check',
+      titulo: 'Cuenta Registrada',
+      mensaje: 'Cuenta registrada exitosamente',
     }
   }
 }

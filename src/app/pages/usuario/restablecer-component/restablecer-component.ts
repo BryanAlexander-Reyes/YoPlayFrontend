@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { FormsModule, Validators } from '@angular/forms';
 import { ValidadorComponente } from '../../validador-componente/validador-componente';
@@ -23,7 +23,9 @@ export class RestablecerComponent {
   codigoVerificado = false;
   private tokenRecuperacion: string = '';
 
-  constructor(private usuarioService: UsuarioService){
+  constructor(private usuarioService: UsuarioService,
+    private detectorCambios: ChangeDetectorRef
+  ){
   }
 
   restablecer(): void {
@@ -38,6 +40,7 @@ export class RestablecerComponent {
     this.usuarioService.recuperarContrasena(solicitud).subscribe({
       next: respuesta => {
         console.log('Solicitud de restablecimiento enviada:', respuesta);
+        this.detectorCambios.markForCheck();
         this.emailVerificado = true;
       },
       error: error => {
