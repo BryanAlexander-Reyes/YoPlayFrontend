@@ -6,6 +6,161 @@
     color: #ffffff;
     font-family: Arial, sans-serif;
 }
+
+/* Diseño alineado con Perfil y Privacidad. */
+.general-card {
+    min-height: 100vh;
+    color: #111;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
+        url('/assets/futbol.jpg') center / cover fixed;
+}
+
+.header {
+    min-height: 145px;
+    height: auto;
+    padding: 0 60px;
+    background: #080b12;
+}
+
+.header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+}
+
+.card-secundaria {
+    min-height: calc(100vh - 145px);
+    padding-bottom: 54px;
+}
+
+.sub-header {
+    min-height: 120px;
+    height: auto;
+    padding: 0 60px;
+    background: rgba(80, 80, 80, 0.45);
+}
+
+.sub-header h2 {
+    color: #111;
+    font-size: 1.15rem;
+}
+
+.card-secundaria > p {
+    width: min(80%, 1050px);
+    margin: 0 auto;
+    padding: 34px 0 0;
+    color: #222;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.card-central {
+    width: min(80%, 1050px);
+    min-height: 0;
+    margin: 22px auto 0;
+    padding: 30px 38px;
+    border: 0;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card-central > h3 {
+    margin: 0;
+    padding: 0 58px 20px 0;
+    border-bottom: 1px solid rgba(8, 11, 18, 0.14);
+    color: #111;
+    font-size: 1.3rem;
+}
+
+.card-central > .switch {
+    top: 31px;
+    right: 38px;
+}
+
+.notificaciones-torneo,
+.notificaciones-personalizadas,
+.notificaciones-productos {
+    display: flex;
+    align-items: center;
+    min-height: 92px;
+    margin: 14px 0 0;
+    padding: 18px 72px 18px 20px;
+    border: 1px solid rgba(8, 11, 18, 0.1);
+    border-radius: 11px;
+    background: rgba(209, 206, 206, 0.35);
+    box-shadow: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.notificaciones-torneo:hover,
+.notificaciones-personalizadas:hover,
+.notificaciones-productos:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.notificaciones-torneo h4,
+.notificaciones-personalizadas h4,
+.notificaciones-productos h4 {
+    margin-bottom: 4px;
+    color: #111;
+    font-size: 1rem;
+}
+
+.notificaciones-torneo p,
+.notificaciones-personalizadas p,
+.notificaciones-productos p {
+    color: #333;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.switch {
+    width: 38px;
+    height: 21px;
+}
+
+.slider {
+    background: #a8a8a8;
+}
+
+.slider::before {
+    width: 15px;
+    height: 15px;
+    top: 3px;
+    left: 3px;
+}
+
+.switch input:checked + .slider {
+    background: #2ac866;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(17px);
+}
+
+.switch input:focus-visible + .slider {
+    outline: 3px solid #1683ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .header { min-height: 62px; padding: 0 18px; }
+    .sub-header { min-height: 55px; padding: 0 18px; }
+    .card-secundaria > p { width: calc(100% - 30px); padding-top: 28px; font-size: 0.84rem; }
+    .card-central { width: calc(100% - 30px); padding: 23px 20px; }
+    .card-central > h3 { font-size: 1.12rem; }
+    .card-central > .switch { top: 24px; right: 20px; }
+    .notificaciones-torneo,
+    .notificaciones-personalizadas,
+    .notificaciones-productos { min-height: 0; padding: 16px 58px 16px 16px; }
+    .notificaciones-torneo h4,
+    .notificaciones-personalizadas h4,
+    .notificaciones-productos h4 { font-size: 0.94rem; }
+    .notificaciones-torneo p,
+    .notificaciones-personalizadas p,
+    .notificaciones-productos p { font-size: 0.82rem; }
+}
 .header {
     width: 100%;
     height: 145px;
@@ -238,4 +393,106 @@
     .card-central > .switch {
         right: 20px;
     }
+}
+
+/* Capa final: prevalece sobre la maqueta heredada del componente. */
+.general-card .header {
+    min-height: 145px;
+    height: auto;
+    padding: 0 60px;
+    background: #080b12;
+}
+
+.general-card .header h1 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
+
+.general-card .sub-header {
+    min-height: 120px;
+    height: auto;
+    padding: 0 60px;
+    background: rgba(80, 80, 80, 0.45);
+}
+
+.general-card .sub-header h2 { color: #111; font-size: 1.15rem; }
+
+.general-card .card-secundaria > p {
+    width: min(80%, 1050px);
+    margin: 0 auto;
+    padding: 34px 0 0;
+    color: #222;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.general-card .card-central {
+    width: min(80%, 1050px);
+    min-height: 0;
+    margin: 22px auto 0;
+    padding: 30px 38px;
+    border: 0;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.general-card .card-central > h3 {
+    margin: 0;
+    padding: 0 58px 20px 0;
+    border-bottom: 1px solid rgba(8, 11, 18, 0.14);
+    color: #111;
+    font-size: 1.3rem;
+}
+
+.general-card .card-central > .switch { top: 31px; right: 38px; }
+
+.general-card .notificaciones-torneo,
+.general-card .notificaciones-personalizadas,
+.general-card .notificaciones-productos {
+    display: flex;
+    align-items: center;
+    min-height: 92px;
+    margin: 14px 0 0;
+    padding: 18px 72px 18px 20px;
+    border: 1px solid rgba(8, 11, 18, 0.1);
+    border-radius: 11px;
+    background: rgba(209, 206, 206, 0.35);
+    box-shadow: none;
+}
+
+.general-card .notificaciones-torneo:hover,
+.general-card .notificaciones-personalizadas:hover,
+.general-card .notificaciones-productos:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.general-card .notificaciones-torneo h4,
+.general-card .notificaciones-personalizadas h4,
+.general-card .notificaciones-productos h4 { margin-bottom: 4px; color: #111; font-size: 1rem; }
+
+.general-card .notificaciones-torneo p,
+.general-card .notificaciones-personalizadas p,
+.general-card .notificaciones-productos p { color: #333; font-size: 0.94rem; line-height: 1.5; }
+
+.general-card .switch { width: 38px; height: 21px; }
+.general-card .slider { background: #a8a8a8; }
+.general-card .slider::before { width: 15px; height: 15px; top: 3px; left: 3px; }
+.general-card .switch input:checked + .slider { background: #2ac866; }
+.general-card .switch input:checked + .slider::before { transform: translateX(17px); }
+
+@media (max-width: 700px) {
+    .general-card .header { min-height: 62px; padding: 0 18px; }
+    .general-card .sub-header { min-height: 55px; padding: 0 18px; }
+    .general-card .card-secundaria > p { width: calc(100% - 30px); padding-top: 28px; font-size: 0.84rem; }
+    .general-card .card-central { width: calc(100% - 30px); padding: 23px 20px; }
+    .general-card .card-central > h3 { font-size: 1.12rem; }
+    .general-card .card-central > .switch { top: 24px; right: 20px; }
+    .general-card .notificaciones-torneo,
+    .general-card .notificaciones-personalizadas,
+    .general-card .notificaciones-productos { min-height: 0; padding: 16px 58px 16px 16px; }
+    .general-card .notificaciones-torneo h4,
+    .general-card .notificaciones-personalizadas h4,
+    .general-card .notificaciones-productos h4 { font-size: 0.94rem; }
+    .general-card .notificaciones-torneo p,
+    .general-card .notificaciones-personalizadas p,
+    .general-card .notificaciones-productos p { font-size: 0.82rem; }
 }

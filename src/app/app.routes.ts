@@ -25,7 +25,6 @@ import { authGuard } from './guards/auth-guard';
 import { Sideuser } from './pages/sideuser/sideuser';
 import { AuthAnimationComponent } from './pages/auth-animation-component/auth-animation-component';
 import { Notificacion } from './pages/notificacion/notificacion';
-import { ConfiguracionFondo } from './pages/configuracion-fondo/configuracion-fondo';
 import { Tutorial } from './pages/tutorial/tutorial';
 import { TI } from './pages/t-i/t-i';
 import { TP } from './pages/t-p/t-p';
@@ -67,10 +66,6 @@ export const routes: Routes = [
       {
         path: 'notificaciones',
         component: Notificacion
-      },
-      {
-        path: 'fondo',
-        component: ConfiguracionFondo
       },
       {
         path:'tutoriales',
