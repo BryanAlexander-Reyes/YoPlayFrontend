@@ -1,476 +1,607 @@
 :host {
-    display: block;
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
 }
 
 :host,
 :host * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .span-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(4px);
-    border-radius: 20px;
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  border-radius: 20px;
 }
 
 .tarjeta-carga {
-    width: 380px;
-    min-height: 250px;
-    padding: 40px 30px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border-radius: 20px;
-    background: #111111;
-    border: 1px solid rgba(0, 217, 232, 0.4);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-    color: #ffffff;
+  width: 380px;
+  min-height: 250px;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 20px;
+  background: #111111;
+  border: 1px solid rgba(0, 217, 232, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
 }
 
+/* =====================================================
+   MODAL DE ERROR DE REGISTRO
+   ===================================================== */
+
+.tarjeta-error {
+  width: min(420px, 92%);
+  min-height: 280px;
+  padding: 32px 28px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background: #111722;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 20px;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(239, 68, 68, 0.06);
+
+  color: #ffffff;
+
+  animation: entradaError 0.3s ease-out;
+}
+
+.icono-error {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.icono-error i {
+  font-size: 32px;
+  color: #ff6b6b;
+}
+
+.tarjeta-error h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ff6b6b;
+}
+
+.tarjeta-error p {
+  margin: 0 0 15px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d5dbe4;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-error .informacion-error {
+  font-size: 12px;
+  color: #8e99aa;
+}
+
+.boton-cerrar-error {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 16px;
+
+  border: 1px solid rgba(22, 131, 255, 0.4);
+  border-radius: 8px;
+
+  background: rgba(22, 131, 255, 0.1);
+  color: #69b0ff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.boton-cerrar-error:hover {
+  background: #1683ff;
+  color: #ffffff;
+}
+
+.boton-cerrar-error:focus-visible {
+  outline: 2px solid #1683ff;
+  outline-offset: 3px;
+}
+
+@keyframes entradaError {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-error {
+    animation: none;
+  }
+}
+
+/* ============================== */
+
 .icono-carga {
-    width: 65px;
-    height: 65px;
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: rgba(0, 217, 232, 0.1);
+  width: 65px;
+  height: 65px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: rgba(0, 217, 232, 0.1);
 }
 
 .icono-carga i {
-    font-size: 32px;
-    color: #00d9e8;
+  font-size: 32px;
+  color: #00d9e8;
 }
 
 .tarjeta-carga h2 {
-    margin: 0 0 10px;
-    font-size: 24px;
-    color: #00d9e8;
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #00d9e8;
 }
 
 .tarjeta-carga p {
-    margin: 0 0 25px;
-    font-size: 14px;
-    color: #cccccc;
+  margin: 0 0 25px;
+  font-size: 14px;
+  color: #cccccc;
 }
 
 .barra-carga {
-    width: 100%;
-    height: 7px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: #333333;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #333333;
 }
 
 .progreso {
-    width: 40%;
-    height: 100%;
-    border-radius: 10px;
-    background: #00d9e8;
-    animation: cargarTorneo 2s linear forwards;
+  width: 40%;
+  height: 100%;
+  border-radius: 10px;
+  background: #00d9e8;
+  animation: cargarTorneo 2s linear forwards;
 }
 
 @keyframes cargarTorneo {
-    from {
-        width: 0%;
-    }
+  from {
+    width: 0%;
+  }
 
-    to {
-        width: 100%;
-    }
+  to {
+    width: 100%;
+  }
 }
 .card-general {
-    width: 95%;
-    max-width: 1200px;
-    min-height: 650px;
-    margin: 25px auto;
-    padding: 25px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    background: #0b0f17;
-    color: #fff;
-    border: 1px solid rgba(255,255,255,.06);
-    border-radius: 15px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.45);
-    animation: entradaComponente .6s ease-out;
+  width: 95%;
+  max-width: 1200px;
+  min-height: 650px;
+  margin: 25px auto;
+  padding: 25px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  background: #0b0f17;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+  animation: entradaComponente 0.6s ease-out;
 }
 
 .header {
-    grid-column: 1 / -1;
-    width: 100%;
-    text-align: center;
-    margin-bottom: 5px;
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 5px;
 }
 
 .header > span {
-    display: inline-block;
-    width: 50px;
-    height: 2px;
-    margin: 0 8px 8px;
-    background: #1683ff;
-    box-shadow: 0 0 5px #1683ff,0 0 12px rgba(22,131,255,.8);
+  display: inline-block;
+  width: 50px;
+  height: 2px;
+  margin: 0 8px 8px;
+  background: #1683ff;
+  box-shadow:
+    0 0 5px #1683ff,
+    0 0 12px rgba(22, 131, 255, 0.8);
 }
 
 .header h1 {
-    display: inline-block;
-    margin: 0;
-    color: #fff;
-    font-size: 30px;
-    font-weight: 800;
+  display: inline-block;
+  margin: 0;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .header p {
-    margin: 6px auto 0;
-    color: #8e99aa;
-    font-size: 14px;
+  margin: 6px auto 0;
+  color: #8e99aa;
+  font-size: 14px;
 }
 
 .formulario-datosequipo {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 12px;
-    padding: 18px;
-    background: #111722;
-    border: 1px solid rgba(255,255,255,.06);
-    border-radius: 13px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  background: #111722;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 13px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 .formulario-datosequipo > p:first-child {
-    margin: 0;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 800;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .formulario-datosequipo > span:first-of-type {
-    width: 100%;
-    height: 2px;
-    margin-top: -5px;
-    background: #1683ff;
-    box-shadow: 0 0 5px #1683ff,0 0 12px rgba(22,131,255,.7);
+  width: 100%;
+  height: 2px;
+  margin-top: -5px;
+  background: #1683ff;
+  box-shadow:
+    0 0 5px #1683ff,
+    0 0 12px rgba(22, 131, 255, 0.7);
 }
 
 .equipo,
 .juego-categoria,
 .region {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
 }
 
 .equipo p,
 .juego-categoria p,
 .region p,
 .capitan > p:not(:first-child) {
-    margin: 0;
-    color: #d5dbe4;
-    font-size: 13px;
-    font-weight: 700;
+  margin: 0;
+  color: #d5dbe4;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .equipo > span,
 .juego-categoria > span,
 .region > span,
 .capitan > span {
-    display: none;
+  display: none;
 }
 
 .equipo input,
 .juego-categoria input,
 .region input,
 .capitan input {
-    width: 100%;
-    height: 40px;
-    padding: 0 11px;
-    border: 1px solid #202a3b;
-    border-radius: 8px;
-    outline: none;
-    background: #151d2c;
-    color: #fff;
-    font-size: 12px;
-    transition: .2s ease;
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #202a3b;
+  border-radius: 8px;
+  outline: none;
+  background: #151d2c;
+  color: #fff;
+  font-size: 12px;
+  transition: 0.2s ease;
 }
 
 .equipo input::placeholder,
 .juego-categoria input::placeholder,
 .region input::placeholder,
 .capitan input::placeholder {
-    color: #667085;
+  color: #667085;
 }
 
 .equipo input:focus,
 .juego-categoria input:focus,
 .region input:focus,
 .capitan input:focus {
-    border-color: #1683ff;
-    background: #192335;
-    box-shadow: 0 0 0 2px rgba(22,131,255,.12);
+  border-color: #1683ff;
+  background: #192335;
+  box-shadow: 0 0 0 2px rgba(22, 131, 255, 0.12);
 }
 
 .capitan {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 8px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255,255,255,.07);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .capitan > p:first-child {
-    margin: 0 0 3px;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 800;
+  margin: 0 0 3px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .integrantes {
-    width: 100%;
-    padding: 18px;
-    background: #111722;
-    border: 1px solid rgba(255,255,255,.06);
-    border-radius: 13px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  width: 100%;
+  padding: 18px;
+  background: #111722;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 13px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 .integrantes > p:first-child {
-    margin: 0;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 800;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .integrantes > span:first-of-type {
-    display: block;
-    width: 100%;
-    height: 2px;
-    margin: 10px 0 12px;
-    background: #1683ff;
-    box-shadow: 0 0 5px #1683ff,0 0 12px rgba(22,131,255,.7);
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 10px 0 12px;
+  background: #1683ff;
+  box-shadow:
+    0 0 5px #1683ff,
+    0 0 12px rgba(22, 131, 255, 0.7);
 }
 
 .miembros {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .miembro {
-    width: 100%;
-    padding: 10px;
-    background: #151d2c;
-    border: 1px solid rgba(255,255,255,.06);
-    border-radius: 9px;
-}
-
-.titulos {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 7px;
-    margin-bottom: 5px;
-}
-
-.titulos span {
-    color: #7f8b9f;
-    font-size: 10px;
-    font-weight: 700;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: .5px;
+  width: 100%;
+  padding: 10px;
+  background: #151d2c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
 }
 
 .campos {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 7px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 8px;
+  width: 100%;
 }
 
 .campos > div {
-    min-width: 0;
+  grid-column: span 2;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.campos > .campo-opcional {
+  grid-column: span 3;
+}
+
+.campos label {
+  color: #aeb7c6;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .campos input {
-    width: 100%;
-    min-width: 0;
-    height: 35px;
-    padding: 0 9px;
-    border: 1px solid #202a3b;
-    border-radius: 7px;
-    outline: none;
-    background: #111722;
-    color: #fff;
-    font-size: 11px;
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+  padding: 0 9px;
+  border: 1px solid #202a3b;
+  border-radius: 7px;
+  outline: none;
+  background: #111722;
+  color: #fff;
+  font-size: 11px;
 }
 
 .campos input::placeholder {
-    color: #667085;
+  color: #667085;
 }
 
 .campos input:focus {
-    border-color: #1683ff;
-    box-shadow: 0 0 0 2px rgba(22,131,255,.12);
+  border-color: #1683ff;
+  box-shadow: 0 0 0 2px rgba(22, 131, 255, 0.12);
 }
 
 .miembro + button {
-    width: 100%;
-    margin-top: 4px;
-    padding: 5px 9px;
-    border: 1px solid rgba(239,68,68,.3);
-    border-radius: 5px;
-    background: rgba(239,68,68,.08);
-    color: #ff6b6b;
-    font-size: 9px;
-    font-weight: 700;
-    cursor: pointer;
+  width: 100%;
+  margin-top: 4px;
+  padding: 5px 9px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 5px;
+  background: rgba(239, 68, 68, 0.08);
+  color: #ff6b6b;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .miembro + button:hover {
-    background: rgba(239,68,68,.18);
+  background: rgba(239, 68, 68, 0.18);
 }
 
 .integrantes > button:first-of-type {
-    width: 100%;
-    margin-top: 10px;
-    padding: 8px;
-    border: 1px dashed #1683ff;
-    border-radius: 7px;
-    background: rgba(22,131,255,.08);
-    color: #1683ff;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .2s ease;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px dashed #1683ff;
+  border-radius: 7px;
+  background: rgba(22, 131, 255, 0.08);
+  color: #1683ff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .integrantes > button:first-of-type:hover {
-    background: #1683ff;
-    color: #fff;
+  background: #1683ff;
+  color: #fff;
 }
 
 .terminos-equipo {
-    margin-top: 12px;
+  margin-top: 12px;
 }
 
 #terminos {
-    width: 14px;
-    height: 14px;
-    margin-right: 5px;
-    vertical-align: middle;
-    accent-color: #1683ff;
-    cursor: pointer;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: middle;
+  accent-color: #1683ff;
+  cursor: pointer;
 }
 
-label[for="terminos"] {
-    color: #aeb7c6;
-    font-size: 11px;
-    cursor: pointer;
+label[for='terminos'] {
+  color: #aeb7c6;
+  font-size: 11px;
+  cursor: pointer;
 }
 
 .integrantes > button:last-child {
-    display: block;
-    width: 100%;
-    min-height: 40px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 7px;
-    background: #1683ff;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .2s ease;
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #1683ff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .integrantes > button:last-child:hover {
-    background: #006fe6;
-    transform: translateY(-1px);
-    box-shadow: 0 7px 18px rgba(22,131,255,.25);
+  background: #006fe6;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(22, 131, 255, 0.25);
 }
 
 .error-campo {
-    display: block;
-    margin-top: 3px;
-    color: #ff6b6b;
-    font-size: 10px;
-    font-weight: 600;
+  display: block;
+  margin-top: 3px;
+  color: #ff6b6b;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 @keyframes entradaComponente {
-    from {
-        opacity: 0;
-        transform: translateY(30px) scale(.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (max-width: 700px) {
-    .card-general {
-        width: 100%;
-        min-height: auto;
-        margin: 0 auto;
-        padding: 10px;
-        grid-template-columns: 1fr;
-        gap: 14px;
-        border-radius: 0;
-    }
+  .card-general {
+    width: 100%;
+    min-height: auto;
+    margin: 0 auto;
+    padding: 10px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    border-radius: 0;
+  }
 
-    .header h1 {
-        font-size: 23px;
-    }
+  .header h1 {
+    font-size: 23px;
+  }
 
-    .header p {
-        font-size: 11px;
-    }
+  .header p {
+    font-size: 11px;
+  }
 
-    .formulario-datosequipo,
-    .integrantes {
-        padding: 14px;
-    }
+  .formulario-datosequipo,
+  .integrantes {
+    padding: 14px;
+  }
 
-    .formulario-datosequipo > p:first-child,
-    .capitan > p:first-child,
-    .integrantes > p:first-child {
-        font-size: 17px;
-    }
+  .formulario-datosequipo > p:first-child,
+  .capitan > p:first-child,
+  .integrantes > p:first-child {
+    font-size: 17px;
+  }
 
-    .campos {
-        grid-template-columns: 1fr;
-    }
+  .campos {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
-    .titulos {
-        display: none;
-    }
+  .campos > div,
+  .campos > .campo-opcional {
+    grid-column: 1 / -1;
+  }
 
-    .equipo input,
-    .juego-categoria input,
-    .region input,
-    .capitan input {
-        height: 38px;
-    }
+  .campos input {
+    min-height: 44px;
+    font-size: 13px;
+  }
 
-    .campos input {
-        height: 34px;
-    }
+  .equipo input,
+  .juego-categoria input,
+  .region input,
+  .capitan input {
+    height: 38px;
+  }
+
+  .campos input {
+    height: 34px;
+  }
 }
