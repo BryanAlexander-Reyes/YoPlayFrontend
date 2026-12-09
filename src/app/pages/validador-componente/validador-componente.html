@@ -2,41 +2,39 @@
   <div class="header">
     <h2>Codigo de Verificación</h2>
     <p>Ingresa el codigo enviado a tu correo</p>
+    <p>Estado actual: {{ estadoAnimacion }}</p>
   </div>
-  <div class="codigo-verificacion">
-    <input inputmode="numeric"
-    [(ngModel)]="codigo1"
-    type="text" maxlength="1"  />
-    <br />
-    <input inputmode="numeric"
-    [(ngModel)]="codigo2" maxlength="1"
-     />
-    <br>
-    <input inputmode="numeric"
-    [(ngModel)]="codigo3"
-    type="text" maxlength="1"  />
-    <br>
-    <input inputmode="numeric"
-    [(ngModel)]="codigo4" type="text" maxlength="1"  />
-    <br>
-    <input inputmode="numeric"
-    type="text" maxlength="1" 
-    [(ngModel)]="codigo5" 
-    />
-    <br>
-    <input inputmode="numeric"
-    type="text" maxlength="1" 
-    [(ngModel)]="codigo6" />
-    
-    
+  <div class="animacion-verificacion exitoso"
+  [class.verificando]="estadoAnimacion === 'verificando'"
+  [class.exitoso]="estadoAnimacion === 'exitoso'"
+  [class.error]="estadoAnimacion === 'error'"
+  >
+    <div class="codigo-verificacion">
+      <input inputmode="numeric" [(ngModel)]="codigo1" type="text" maxlength="1" />
+      
+      <input inputmode="numeric" [(ngModel)]="codigo2" maxlength="1" />
+      
+      <input inputmode="numeric" [(ngModel)]="codigo3" type="text" maxlength="1" />
+      
+      <input inputmode="numeric" [(ngModel)]="codigo4" type="text" maxlength="1" />
+      
+      <input inputmode="numeric" type="text" maxlength="1" [(ngModel)]="codigo5" />
+      
+      <input inputmode="numeric" type="text" maxlength="1" [(ngModel)]="codigo6" />
+    </div>
+    <!-- para las animaciones -->
+    <div class="linea-escaner"></div>
+    <div class="codigo-confirmado">
+      <i class="fa-solid fa-circle-check"></i>
+      <span>Código confirmado</span>
+    </div>
   </div>
   <button
-  type="button"
-  (click)="confirmarCodigo()"
-  [disabled]="!codigoValido()"
-  [class.boton-activo]="codigoValido()">
-  Confirmar
-</button>
-
+      type="button"
+      (click)="confirmarCodigo()"
+      [disabled]="!codigoValido() ||estadoAnimacion === 'verificando' || estadoAnimacion === 'exitoso'"
+      [class.boton-activo]="codigoValido() && estadoAnimacion !== 'verificando' && estadoAnimacion !== 'exitoso'"
+    >
+      Confirmar
+    </button>
 </div>
-

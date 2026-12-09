@@ -42,7 +42,7 @@
   width: 460px;
   max-width: 460px;
 
-  flex: 0 0 460px;
+  flex: 0 1 auto;
 
   margin: auto;
 
@@ -377,7 +377,6 @@
 
     max-width: 430px;
 
-    flex-basis: 430px;
   }
 
   .register-card1 h1 {
@@ -582,14 +581,14 @@
   check del formulario 
   ====================================
    */
-.requisitos-contrasena {
+.requisitos-constrasena {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-top: 8px;
 }
 
-.requisitos-contrasena div {
+.requisitos-constrasena div {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -598,11 +597,11 @@
   transition: color 0.2s ease;
 }
 
-.requisitos-contrasena div.cumplido {
+.requisitos-constrasena div.cumplido {
   color: #4ade80;
 }
 
-.requisitos-contrasena i {
+.requisitos-constrasena i {
   color: inherit;
   font-size: 12px;
 }
@@ -644,6 +643,20 @@
 .mensaje-error i,
 .mensaje-correcto i {
   color: inherit;
+}
+
+/* para el bloqueo de los botones */
+
+.siguiente-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.siguiente-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 /* =========================================================

@@ -1,142 +1,265 @@
 <section class="card-general">
-    <div class="header">
-        <span></span>
-        <h1>Registro de equipos</h1>
-        <span></span>
-        <p>Completa los datos para registrar a tu equipo</p>
+  <div class="header">
+    <span></span>
+    <h1>Registro de equipos</h1>
+    <span></span>
+    <p>Completa los datos para registrar a tu equipo</p>
+  </div>
+  <section class="formulario-datosequipo">
+    <p>Datos del Equipo</p>
+    <span></span>
+    <div class="equipo">
+      <p>Nombre del equipo</p>
+      <span></span>
+      <input
+        type="text"
+        [(ngModel)]="dato[0].nombreequipo"
+        placeholder="Ingrese el nombre del equipo"
+      />
+      @if (mostrarErrores && !dato[0].nombreequipo.trim()) {
+        <small class="error-campo">El nombre del equipo es obligatorio.</small>
+      }
     </div>
-    <section class="formulario-datosequipo">
-        <p>Datos del Equipo</p>
-        <span></span>
-        <div class="equipo">
-            <p>Nombre del equipo</p>
-            <span></span>
-            <input type="text" [(ngModel)]="dato[0].nombreequipo" placeholder="Ingrese el nombre del equipo">
-            @if (mostrarErrores && !dato[0].nombreequipo.trim()) {
-            <small class="error-campo">El nombre del equipo es obligatorio.</small>
-            }
-        </div>
-        <div class="juego-categoria">
-            <p>Juego/Categoria</p>
-            <span></span>
-            <input type="text" [(ngModel)]="dato[0].categoria" placeholder="Ingrese del juego categoria">
-            @if (mostrarErrores && !dato[0].categoria.trim()) {
-            <small class="error-campo">El juego o categoría es obligatorio.</small>
-            }
-        </div>
-        <div class="region">
-            <p>Region</p>
-            <span></span>
-            <input type="text" [(ngModel)]="dato[0].region" placeholder="Lugar de donde viene">
-            @if (mostrarErrores && !dato[0].region.trim()) {
-            <small class="error-campo">La región es obligatoria.</small>
-            }
-        </div>
-        <div class="capitan">
-            <p>Datos del Capitan</p>
-            <span></span>
-            <p>Nombre Completo</p>
-            <span></span>
-            <input type="text" [(ngModel)]="dato[0].nombreCapitan" placeholder="Ingrese su nombre">
-            @if (mostrarErrores && !dato[0].nombreCapitan.trim()) {
-            <small class="error-campo">El nombre del capitán es obligatorio.</small>
-            }
-            <p>Telefono/WhatsApp</p>
-            <span></span>
-            <input type="text" [(ngModel)]="dato[0].documentoCapitan" placeholder="Ingrese numero de celular">
-            @if (mostrarErrores && !dato[0].documentoCapitan.trim()) {
-            <small class="error-campo">El teléfono es obligatorio.</small>
-            }
-            @if (mostrarErrores && dato[0].documentoCapitan.trim() && !/^\d+$/.test(dato[0].documentoCapitan.trim())) {
-            <small class="error-campo">Debe contener únicamente números.</small>
-            }
-            <p>Email</p>
-            <span></span>
-            <input type="email" [(ngModel)]="dato[0].correoCapitan" placeholder="Ingrese su correo electronico">
-            @if (mostrarErrores && !dato[0].correoCapitan.trim()) {
-            <small class="error-campo">El correo electrónico es obligatorio.</small>
-            }
-            @if (mostrarErrores && dato[0].correoCapitan.trim() &&
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dato[0].correoCapitan.trim())
-            ) {
-            <small class="error-campo">
-                Debe ingresar un correo electrónico válido.
-            </small>
-            }
-        </div>
-    </section>
-    <section class="integrantes">
-        <p>Integrantes del equipo</p>
-        <span></span>
-        <div class="miembros">
-            @for (miembro of miembros; track $index) {
-            <div class="miembro">
-                <div class="titulos">
-                    <span>Nombre</span>
-                    <span>Posición</span>
-                    <span>Número</span>
-                </div>
-                <div class="campos">
-                    <div>
-                        <input type="text" [(ngModel)]="miembro.nombre" placeholder="Nombre">
-                        @if (mostrarErrores && !miembro.nombre.trim()) {
-                        <small class="error-campo">Obligatorio.</small>
-                        }
-                    </div>
-                    <div>
-                        <input type="text" [(ngModel)]="miembro.posicion" placeholder="Posición">
-                        @if (mostrarErrores && !miembro.posicion.trim()) {
-                        <small class="error-campo">Obligatorio.</small>
-                        }
-                    </div>
-                    <div>
-                        <input type="text" [(ngModel)]="miembro.numero" placeholder="Número" inputmode="numeric">
-                        @if (mostrarErrores && !miembro.numero.trim()) {
-                        <small class="error-campo">Obligatorio.</small>
-                        }
-                        @if (mostrarErrores && miembro.numero.trim() && !/^\d+$/.test(miembro.numero.trim())) {
-                        <small class="error-campo">Debe contener únicamente números.</small>
-                        }
-                    </div>
-                </div>
+    <div class="juego-categoria">
+      <p>Juego/Categoria</p>
+      <span></span>
+      <input
+        type="text"
+        [(ngModel)]="dato[0].categoria"
+        placeholder="Ingrese del juego categoria"
+      />
+      @if (mostrarErrores && !dato[0].categoria.trim()) {
+        <small class="error-campo">El juego o categoría es obligatorio.</small>
+      }
+    </div>
+    <div class="region">
+      <p>Region</p>
+      <span></span>
+      <input type="text" [(ngModel)]="dato[0].region" placeholder="Lugar de donde viene" />
+      @if (mostrarErrores && !dato[0].region.trim()) {
+        <small class="error-campo">La región es obligatoria.</small>
+      }
+    </div>
+    <div class="capitan">
+      <p>Datos del Capitan</p>
+      <span></span>
+      <p>Nombre Completo</p>
+      <span></span>
+      <input type="text" [(ngModel)]="dato[0].nombreCapitan" placeholder="Ingrese su nombre" />
+      @if (mostrarErrores && !dato[0].nombreCapitan.trim()) {
+        <small class="error-campo">El nombre del capitán es obligatorio.</small>
+      }
+      <p>Telefono/WhatsApp</p>
+      <span></span>
+      <input
+        type="text"
+        [(ngModel)]="dato[0].documentoCapitan"
+        placeholder="Ingrese numero de celular"
+      />
+      @if (mostrarErrores && !dato[0].documentoCapitan.trim()) {
+        <small class="error-campo">El teléfono es obligatorio.</small>
+      }
+      @if (
+        mostrarErrores &&
+        dato[0].documentoCapitan.trim() &&
+        !/^\d+$/.test(dato[0].documentoCapitan.trim())
+      ) {
+        <small class="error-campo">Debe contener únicamente números.</small>
+      }
+      <p>Email</p>
+      <span></span>
+      <input
+        type="email"
+        [(ngModel)]="dato[0].correoCapitan"
+        placeholder="Ingrese su correo electronico"
+      />
+      @if (mostrarErrores && !dato[0].correoCapitan.trim()) {
+        <small class="error-campo">El correo electrónico es obligatorio.</small>
+      }
+      @if (
+        mostrarErrores &&
+        dato[0].correoCapitan.trim() &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dato[0].correoCapitan.trim())
+      ) {
+        <small class="error-campo"> Debe ingresar un correo electrónico válido. </small>
+      }
+    </div>
+  </section>
+  <section class="integrantes">
+    <p>Integrantes del equipo</p>
+    <span></span>
+    <div class="miembros">
+
+      @for (miembro of miembros; track $index) {
+
+        <div class="miembro">
+          <div class="campos">
+
+            <!-- NOMBRE -->
+            <div>
+              <label [attr.for]="'nombre-' + $index">
+                Nombre
+              </label>
+
+              <input
+                [id]="'nombre-' + $index"
+                type="text"
+                [(ngModel)]="miembro.nombre"
+                placeholder="Nombre"
+              />
+
+              @if (mostrarErrores && !miembro.nombre.trim()) {
+                <small class="error-campo">
+                  Obligatorio.
+                </small>
+              }
             </div>
-            <button type="button" (click)="quitarMiembros($index)">
-                Quitar miembro
-            </button>
-            }
+
+            <!-- POSICIÓN -->
+            <div>
+              <label [attr.for]="'posicion-' + $index">
+                Posición
+              </label>
+
+              <input
+                [id]="'posicion-' + $index"
+                type="text"
+                [(ngModel)]="miembro.posicion"
+                placeholder="Posición"
+              />
+
+              @if (mostrarErrores && !miembro.posicion.trim()) {
+                <small class="error-campo">
+                  Obligatorio.
+                </small>
+              }
+            </div>
+
+            <!-- NÚMERO -->
+            <div>
+              <label [attr.for]="'numero-' + $index">
+                Número
+              </label>
+
+              <input
+                [id]="'numero-' + $index"
+                type="text"
+                [(ngModel)]="miembro.numero"
+                placeholder="Número"
+                inputmode="numeric"
+                maxlength="3"
+              />
+
+              @if (mostrarErrores && !miembro.numero.trim()) {
+                <small class="error-campo">
+                  Obligatorio.
+                </small>
+              }
+
+              @if (
+                mostrarErrores &&
+                miembro.numero.trim() &&
+                !/^\d{1,3}$/.test(miembro.numero.trim())
+              ) {
+                <small class="error-campo">
+                  Debe contener entre 1 y 3 dígitos.
+                </small>
+              }
+            </div>
+
+            <!-- CORREO OPCIONAL -->
+            <div class="campo-opcional">
+              <label [attr.for]="'correo-' + $index">
+                Correo (opcional)
+              </label>
+
+              <input
+                [id]="'correo-' + $index"
+                type="email"
+                [(ngModel)]="miembro.correo"
+                placeholder="Correo electrónico"
+              />
+            </div>
+
+            <!-- TELÉFONO OPCIONAL -->
+            <div class="campo-opcional">
+              <label [attr.for]="'telefono-' + $index">
+                Teléfono (opcional)
+              </label>
+
+              <input
+                [id]="'telefono-' + $index"
+                type="tel"
+                [(ngModel)]="miembro.telefono"
+                placeholder="Teléfono"
+              />
+            </div>
+
+          </div>
         </div>
-        <button type="button" (click)="agregarMiembro()">
-            AÑADIR MÁS
+        <button
+          type="button"
+          (click)="quitarMiembros($index)"
+          [disabled]="registrando || miembros.length <= 1"
+        >
+          Quitar miembro
         </button>
-        <div class="terminos-equipo">
-            <input type="checkbox" id="terminos" [(ngModel)]="aceptaTerminos">
-            <label for="terminos">
-                Acepto los términos y condiciones del torneo
-            </label>
-            @if (mostrarErrores && !aceptaTerminos) {
-            <small class="error-campo">Debe aceptar los términos y condiciones.</small>
-            }
-        </div>
-        <button type="button" (click)="registrarEquipo()">
-            Registrar Equipo
-        </button>
-    </section>
-    @if (mostrarvalidar) {
+      }
+    </div>
+    <button type="button" (click)="agregarMiembro()" [disabled]="registrando">AÑADIR MÁS</button>
+    <div class="terminos-equipo">
+      <input type="checkbox" id="terminos" [(ngModel)]="aceptaTerminos" />
+      <label for="terminos"> Acepto los términos y condiciones del torneo </label>
+      @if (mostrarErrores && !aceptaTerminos) {
+        <small class="error-campo">Debe aceptar los términos y condiciones.</small>
+      }
+    </div>
+    <button type="button" (click)="registrarEquipo()" [disabled]="registrando">
+      {{ registrando ? 'Registrando equipo...' : 'Registrar Equipo' }}
+    </button>
+  </section>
+  @if (mostrarvalidar) {
     <div class="span-overlay">
-        <div class="tarjeta-carga">
-            <div class="icono-carga">
-                <i class="fa-solid fa-basketball fa-spin"></i>
-            </div>
-
-            <h2>Creando torneo</h2>
-
-            <p>Estamos guardando la información del torneo...</p>
-
-            <div class="barra-carga">
-                <div class="progreso"></div>
-            </div>
+      <div class="tarjeta-carga">
+        <div class="icono-carga">
+          <i class="fa-solid fa-basketball fa-spin"></i>
         </div>
-    </div>
-    }
 
+        <h2>Equipo Registrado</h2>
+
+        <p>El equipo ha sido registrado correctamente</p>
+
+        <div class="barra-carga">
+          <div class="progreso"></div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (mostrarErrorRegistro) {
+    <div class="span-overlay">
+      <div
+        class="tarjeta-error"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="titulo-error"
+        aria-describedby="mensaje-error"
+      >
+        <div class="icono-error">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+
+        <h2 id="titulo-error">No se pudo registrar el equipo</h2>
+
+        <p id="mensaje-error">
+          {{ mensajeErrorRegistro }}
+        </p>
+
+        <p class="informacion-error">Los datos ingresados se han conservado.</p>
+
+        <button type="button" class="boton-cerrar-error" (click)="cerrarErrorRegistro()">
+          Volver al formulario
+        </button>
+      </div>
+    </div>
+  }
 </section>

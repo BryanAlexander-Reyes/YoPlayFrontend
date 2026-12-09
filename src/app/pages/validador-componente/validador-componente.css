@@ -10,7 +10,6 @@
   box-sizing: border-box;
 }
 
-
 /* =========================================================
    TARJETA
    ========================================================= */
@@ -29,19 +28,14 @@
 
   box-sizing: border-box;
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(8, 17, 30, 0.98),
-      rgba(5, 7, 12, 0.98)
-    );
+  background: linear-gradient(145deg, rgba(8, 17, 30, 0.98), rgba(5, 7, 12, 0.98));
 
   border: 1px solid rgba(0, 229, 255, 0.55);
 
   border-radius: 28px;
 
   box-shadow:
-    0 0 15px rgba(0, 229, 255, 0.20),
+    0 0 15px rgba(0, 229, 255, 0.2),
     0 0 45px rgba(0, 229, 255, 0.08);
 
   overflow: hidden;
@@ -49,13 +43,12 @@
   isolation: isolate;
 }
 
-
 /* =========================================================
    DECORACIONES
    ========================================================= */
 
 .validator-content::before {
-  content: "";
+  content: '';
 
   position: absolute;
 
@@ -74,9 +67,8 @@
   z-index: -1;
 }
 
-
 .validator-content::after {
-  content: "";
+  content: '';
 
   position: absolute;
 
@@ -95,7 +87,6 @@
   z-index: -1;
 }
 
-
 /* =========================================================
    HEADER
    ========================================================= */
@@ -108,7 +99,6 @@
   margin-bottom: 30px;
 }
 
-
 .header h2 {
   margin: 0;
 
@@ -119,10 +109,8 @@
 
   line-height: 1.2;
 
-  text-shadow:
-    0 0 8px rgba(0, 229, 255, 0.25);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.25);
 }
-
 
 .header p {
   margin: 12px auto 0;
@@ -136,9 +124,8 @@
   line-height: 1.5;
 }
 
-
 .header::after {
-  content: "";
+  content: '';
 
   display: block;
 
@@ -149,17 +136,130 @@
 
   border-radius: 20px;
 
-  background:
-    linear-gradient(
-      90deg,
-      #0865ff,
-      #00e5ff
-    );
+  background: linear-gradient(90deg, #0865ff, #00e5ff);
 
-  box-shadow:
-    0 0 10px rgba(0, 229, 255, 0.45);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
 }
 
+/* =========================================================
+   ANIMACION DE VERIFICACION
+   ========================================================= */
+.animacion-verificacion {
+  position: relative;
+  width: 100%;
+  margin: 10px 0 30px;
+}
+
+.linea-escaner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #00e5ff;
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.codigo-confirmado {
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid #4ade80;
+  border-radius:12px;
+
+  color: #86efac;
+  font-size: 15px;
+  font-weight:800;
+
+  opacity:0;
+  transform: scaleX(0.08);
+
+  transition: opacity 00.5s ease,
+  transform 0.5s ease;
+
+  pointer-events:none;
+}
+
+@keyframes escanearCodigo {
+  from{
+    left: 0;
+  }
+  to{
+    left: calc(100% - 3px);
+  }
+  
+}
+/* la velocidad de la animacion */
+.animacion-verificacion.verificando .linea-escaner {
+  animation: escanearCodigo 0.8s ease-in-out infinite alternate;
+  opacity: 1;
+}
+
+/* ocultar las casillas */
+
+.animacion-verificacion.exitoso .codigo-verificacion {
+  opacity: 0;
+  transform: scaleX(0.08);
+  pointer-events:none;
+}
+
+/* mostrar tarjeta en verde */
+.animacion-verificacion.exitoso .codigo-confirmado {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* efecto de la confirmacion */
+.animacion-verificacion.exitoso .codigo-confirmado i {
+  font-size:28px;
+  animation: aparecerCheck 0.5S ease-out both;
+}
+@keyframes aparecerCheck {
+  0%{
+    opacity:0;
+    transform: scale(0.4);
+  }
+  70%{
+    opacity:1;
+    transform: scale(1.2);
+  }
+  100%{
+    opacity:1;
+    transform: scale(1);
+  }
+}
+/* animacion error */
+.animacion-verificacion.error .codigo-verificacion {
+  animation: codigoIncorrecto 0.4s ease-in-out;
+}
+
+.animacion-verificacion.error input {
+  border-color: #fb7185;
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.08);
+}
+@keyframes codigoIncorrecto {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25%, 75% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
 
 /* =========================================================
    CÓDIGOS
@@ -177,14 +277,9 @@
 
   gap: 10px;
 
-  margin: 10px 0 30px;
-}
-
-
-/* Ocultar los <br> */
-
-.codigo-verificacion br {
-  display: none;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
 }
 
 
@@ -229,7 +324,6 @@
     transform 0.25s ease;
 }
 
-
 .codigo-verificacion input:focus {
   border-color: #00e5ff;
 
@@ -241,7 +335,6 @@
 
   transform: translateY(-3px);
 }
-
 
 /* =========================================================
    BOTÓN
@@ -257,12 +350,7 @@
 
   border-radius: 12px;
 
-  background:
-    linear-gradient(
-      135deg,
-      #0865ff,
-      #00b7ff
-    );
+  background: linear-gradient(135deg, #0865ff, #00b7ff);
 
   color: #ffffff;
 
@@ -281,7 +369,6 @@
     opacity 0.2s ease;
 }
 
-
 /* Botón deshabilitado */
 
 .validator-content > button:disabled {
@@ -289,34 +376,22 @@
 
   cursor: not-allowed;
 
-  background:
-    linear-gradient(
-      135deg,
-      #26344a,
-      #34445d
-    );
+  background: linear-gradient(135deg, #26344a, #34445d);
 
   box-shadow: none;
 }
-
 
 /* Botón activo */
 
 .validator-content > button.boton-activo {
   opacity: 1;
 
-  background:
-    linear-gradient(
-      135deg,
-      #0865ff,
-      #00b7ff
-    );
+  background: linear-gradient(135deg, #0865ff, #00b7ff);
 
   box-shadow:
     0 8px 22px rgba(0, 183, 255, 0.22),
     0 0 15px rgba(0, 229, 255, 0.18);
 }
-
 
 .validator-content > button.boton-activo:hover {
   transform: translateY(-2px);
@@ -324,18 +399,15 @@
   filter: brightness(1.08);
 }
 
-
 .validator-content > button.boton-activo:active {
   transform: translateY(0);
 }
-
 
 /* =========================================================
    TABLET
    ========================================================= */
 
 @media (max-width: 600px) {
-
   :host {
     padding: 15px;
   }
@@ -363,7 +435,6 @@
   .codigo-verificacion {
     gap: 8px;
 
-    margin-bottom: 25px;
   }
 
   .codigo-verificacion input {
@@ -377,13 +448,11 @@
   }
 }
 
-
 /* =========================================================
    CELULARES PEQUEÑOS
    ========================================================= */
 
 @media (max-width: 400px) {
-
   :host {
     padding: 12px;
   }

@@ -13,12 +13,14 @@ import { SpanAuth } from '../../models/span-auth';
 })
 export class SpanComponent  implements OnInit{
    
-  estado!: SpanAuth;
+  @Input() estado: SpanAuth | undefined;
   
   constructor (private span:SpanAuthService){}
 
   ngOnInit():void{
-    this.contenido();
+    if (!this.estado) {
+      this.contenido();
+    }
   }
 
   contenido():void{

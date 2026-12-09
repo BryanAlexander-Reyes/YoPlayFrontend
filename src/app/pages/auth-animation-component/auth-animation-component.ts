@@ -6,6 +6,7 @@ import { RegisterComponent } from '../usuario/register/register';
 import {RestablecerComponent} from '../usuario/restablecer-component/restablecer-component';
 import { ValidadorComponente } from '../validador-componente/validador-componente';
 import { SpanComponent } from '../spancomponent/spancomponent';
+import { SpanAuth } from '../../models/span-auth';
 
 @Component({
   selector: 'app-auth-animation-component',
@@ -17,11 +18,13 @@ export class AuthAnimationComponent {
   mostrarRestablecer=false;
   mostrarValidador=false;
   mostrarCarga = false;
+  esatadoCarga: SpanAuth | undefined;
   codigoVerificado =false;
   correoRegistro:string='';
 
   activarCarga(): void {
     this.mostrarCarga = true;
+    
   }
 
   abrirModal(){
@@ -49,6 +52,17 @@ export class AuthAnimationComponent {
 
   mostrarLogin(): void {
     this.registroActivo = false;
+    this.codigoVerificado=false;
+    this.correoRegistro='';
+    this.mostrarValidador= false;
+  }
+  actualizarCarga(estado: SpanAuth):void{
+    this.esatadoCarga=estado;
+    this.mostrarCarga=true;
+  }
+  cerrarCarga():void{
+    this.mostrarCarga=false;
+    this.esatadoCarga=undefined;
   }
   @ViewChild(RegisterComponent)
   registerComponent!: RegisterComponent

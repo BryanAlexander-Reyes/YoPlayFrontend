@@ -13,14 +13,20 @@ import {RegistroEquipos} from "../../organizacion/registro-equipos/registro-equi
 })
 export class InscripcionComponente implements OnInit{
   torneo: Torneo | undefined;
+  id_torneo:number = 0;
   constructor(private torneosService: TorneosService,
     private route:ActivatedRoute
   ){}
   ngOnInit(): void {
-    const id = Number(
+    this.id_torneo = Number(
       this.route.snapshot.paramMap.get('id')
     );
-    this.torneo=this.torneosService.obtenerTorneoPorId(id);
+    if(!Number.isInteger(this.id_torneo) || this.id_torneo <= 0 ){
+      console.log('ID del toeneo no es valido')
+      return;
+    }
+    this.torneo=this.torneosService.obtenerTorneoPorId(this.id_torneo);
+    console.log('ID del torneo: ',this.id_torneo);
     console.log('el torneo encontrado es:', this.torneo)
   }
 }
