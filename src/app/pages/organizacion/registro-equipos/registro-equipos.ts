@@ -18,8 +18,9 @@ interface Datos {
   categoria: string;
   region: string;
   nombreCapitan: string;
-  documentoCapitan: string;
+  telefonoCapitan: string;
   correoCapitan: string;
+  numeroCapitan: string;
 }
 
 @Component({
@@ -35,7 +36,7 @@ export class RegistroEquipos {
     private router: Router,
     private sesionService: SesionService,
     private registroEquipoService: RegistroEquipoService,
-  ) {}
+  ) { }
 
   mostrarvalidar = false;
   mostrarErrores: boolean = false;
@@ -50,8 +51,9 @@ export class RegistroEquipos {
       categoria: '',
       region: '',
       nombreCapitan: '',
-      documentoCapitan: '',
+      telefonoCapitan: '',
       correoCapitan: '',
+      numeroCapitan: '',
     },
   ];
 
@@ -124,8 +126,10 @@ export class RegistroEquipos {
       datos.categoria.trim() !== '' &&
       datos.region.trim() !== '' &&
       datos.nombreCapitan.trim() !== '' &&
-      /^\d+$/.test(datos.documentoCapitan.trim()) &&
-      /^[^\s@/]+@[^\s@]+\.[^\s@]+$/.test(datos.correoCapitan.trim());
+      /^\d+$/.test(datos.telefonoCapitan.trim()) &&
+      /^[^\s@/]+@[^\s@]+\.[^\s@]+$/.test(datos.correoCapitan.trim()) &&
+      /^\^d{1,3}$/.test(datos.numeroCapitan.trim()) &&
+      /^\d{1,3}$/.test(datos.numeroCapitan.trim());
 
     const miembrosValidos =
       this.miembros.length > 0 &&
@@ -135,6 +139,14 @@ export class RegistroEquipos {
           miembro.posicion.trim() !== '' &&
           /^\d{1,3}$/.test(miembro.numero.trim()),
       );
+    const existeOtroCapitan = this.miembros.some(
+      (miembro) =>
+        miembro.posicion
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') == 'capitan'
+    )
 
     if (!datosEquipoValidos) {
       this.ocultarErrores();
@@ -143,6 +155,12 @@ export class RegistroEquipos {
 
     if (!miembrosValidos) {
       this.ocultarErrores();
+      return;
+    }
+    if (existeOtroCapitan){
+      this.abrirErrorRegistro(
+        'El equipo únicamente puede tener un Capitán.'
+      );
       return;
     }
 
@@ -157,13 +175,21 @@ export class RegistroEquipos {
       nombre_equipo: datos.nombreequipo,
       categoria: datos.categoria,
       region: datos.region,
-      integrantes: this.miembros.map((miembro) => ({
+      integrantes: [{
+        nombre:datos.nombreCapitan.trim(),
+        posicion: 'Capitán',
+        numero: datos.numeroCapitan.trim(),
+        correo: datos.correoCapitan.trim(),
+        telefono: datos.telefonoCapitan.trim(),
+      },
+      ...this.miembros.map((miembro) => ({
         nombre: miembro.nombre,
         posicion: miembro.posicion,
         numero: miembro.numero,
         correo: miembro.correo?.trim() || undefined,
         telefono: miembro.telefono?.trim() || undefined,
       })),
+    ],
     };
     this.registrando = true;
     this.registroEquipoService.registrarEquipo(equipo).subscribe({

@@ -549,6 +549,24 @@ label[for='terminos'] {
   }
 }
 
+/* =========================================================
+   POSICIÓN FIJA DEL CAPITÁN
+   ========================================================= */
+
+.capitan .posicion-capitan {
+  background: rgba(22, 131, 255, 0.08);
+  border: 1px solid rgba(22, 131, 255, 0.35);
+  color: #69b0ff;
+  font-weight: 700;
+  cursor: default;
+}
+
+.capitan .posicion-capitan:focus {
+  background: rgba(22, 131, 255, 0.08);
+  border-color: rgba(22, 131, 255, 0.35);
+  box-shadow: none;
+}
+
 @media (max-width: 700px) {
   .card-general {
     width: 100%;
