@@ -49,20 +49,36 @@
       @if (mostrarErrores && !dato[0].nombreCapitan.trim()) {
         <small class="error-campo">El nombre del capitán es obligatorio.</small>
       }
-      <p>Telefono/WhatsApp</p>
-      <span></span>
+      <!-- posicion del capitan -->
+       <p>Posición</p>
+       <input type="text"
+       value="Capitán"
+       readonly
+       class="posicion-capitan"
+       >
+      <!-- Numero camisa -->
+      <p>Número</p>
+      <input type="text"
+      [(ngModel)]="dato[0].numeroCapitan"
+      placeholder="numeric"
+      maxlength="3"
+      >
+      @if(mostrarErrores && !/^\d{1,3}$/.test(dato[0].numeroCapitan.trim())){
+        <small class="error-campo">debe ingresar un número de 1 a 3 digitos.</small>
+      }
+      <p>Teléfono/WhatsApp</p>
       <input
-        type="text"
-        [(ngModel)]="dato[0].documentoCapitan"
+        type="tel"
+        [(ngModel)]="dato[0].telefonoCapitan"
         placeholder="Ingrese numero de celular"
       />
-      @if (mostrarErrores && !dato[0].documentoCapitan.trim()) {
+      @if (mostrarErrores && !dato[0].telefonoCapitan.trim()) {
         <small class="error-campo">El teléfono es obligatorio.</small>
       }
       @if (
         mostrarErrores &&
-        dato[0].documentoCapitan.trim() &&
-        !/^\d+$/.test(dato[0].documentoCapitan.trim())
+        dato[0].telefonoCapitan.trim() &&
+        !/^\d+$/.test(dato[0].telefonoCapitan.trim())
       ) {
         <small class="error-campo">Debe contener únicamente números.</small>
       }
