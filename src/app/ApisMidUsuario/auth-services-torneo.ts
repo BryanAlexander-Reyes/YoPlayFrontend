@@ -5,6 +5,7 @@ import { RespuestaDeportes } from '../models/torneo-auth';
 import { HttpClient } from '@angular/common/http';
 import { RespuestaDistribuciones } from '../models/torneo-auth';
 import { TorneoEntrada, RespuestaCreacionTorneo } from '../models/torneo-auth';
+import {RespuestaTiposReglamento,ReglamentoEntrada,RespuestaCreacionReglamento} from '../models/torneo-auth';
 @Injectable({
     providedIn:'root'
 })
@@ -21,14 +22,25 @@ public buscar():Observable<RespuestaDeportes> {
     return this.requestManager.get<RespuestaDeportes>('api/tipo_deporte');
 }
 
-    buscarReglamentos(idDeporte: number) {
-  return this.requestManager.get(
-    `http://localhost:8082/v1/tipo_reglamento?query=TipoDeporte__Id:${idDeporte}`
-  );
-}
+public buscarReglamentos(
+    idDeporte: number
+): Observable<RespuestaTiposReglamento> {
 
+    return this.requestManager.get<RespuestaTiposReglamento>(
+        `api/tipo_reglamento/${idDeporte}`
+    );
+}
 public buscarDistribucion():Observable<RespuestaDistribuciones>{
     return this.requestManager.get<RespuestaDistribuciones>('api/tipo_distribucion');
+}
+public crearReglamento(
+    datos: ReglamentoEntrada
+): Observable<RespuestaCreacionReglamento> {
+
+    return this.requestManager.post<RespuestaCreacionReglamento>(
+        'api/reglamento',
+        datos
+    );
 }
 }
 
