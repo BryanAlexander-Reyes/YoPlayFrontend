@@ -34,6 +34,7 @@ export class Reglamento implements OnInit {
   idioma: string = 'Español';
 
   generarPdf: boolean = false;
+  descargandoPdf: boolean = false;
 
   constructor(
     private router: Router,
@@ -228,4 +229,59 @@ crearReglamento(): void {
         }
     });
 }
+
+descargarPDF(): void {
+
+    if (
+        this.idTorneo === null ||
+        this.idReglamentoCreado === null ||
+        this.descargandoPdf
+    ) {
+        return;
+    }
+
+    const idTorneo = this.idTorneo;
+
+    this.descargandoPdf = true;
+    this.errorReglamento = '';
+
+    this.torneoService.descargarPDF(idTorneo).subscribe({
+
+        next: (respuesta) => {
+
+            const url = URL.createObjectURL(respuesta);
+
+            const enlace = document.createElement('a');
+
+            enlace.href = url;
+
+            enlace.download = `reglamento-torneo-${idTorneo}.pdf`;
+
+            document.body.appendChild(enlace);
+
+            enlace.click();
+
+            enlace.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 1000);
+
+            this.descargandoPdf = false;
+
+            this.router.navigate(['/torneos_activos']);
+        },
+
+        error: (error) => {
+
+            this.descargandoPdf = false;
+
+            this.errorReglamento =
+                'El reglamento fue creado, pero no se pudo descargar el PDF';
+
+            console.error('Error al descargar el PDF:', error);
+        }
+    });
+}
+
 }

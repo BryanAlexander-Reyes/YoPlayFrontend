@@ -29,6 +29,13 @@ export class RequestManagerUsuario {
             catchError(error =>this.errorManager.handleError(error))
         );
     }
+    public getBlob(endpoint: string): Observable<Blob> {
+    return this.http.get(`${this.path}${endpoint}`, {
+        responseType: 'blob'
+    }).pipe(
+        catchError(error => this.errorManager.handleError(error))
+    );
+}
 
     public post<T>(endpoint: string, element: unknown): Observable<T> {
         return this.http.post<T>(`${this.path}${endpoint}`, element).pipe(

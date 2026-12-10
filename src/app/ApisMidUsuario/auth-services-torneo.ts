@@ -42,6 +42,11 @@ public crearReglamento(
         datos
     );
 }
+public descargarPDF(idTorneo: number): Observable<Blob> {
+    return this.requestManager.getBlob(
+        `api/torneos/${idTorneo}/pdf`
+    );
+}
 }
 
 
