@@ -1,52 +1,119 @@
 <div class="card-contenerdor">
-    <p *ngIf="cargando">Cargando información del torneo...</p>
-    <p *ngIf="error">No fue posible cargar la información del torneo.</p>
-    <ng-container *ngIf="torneo">
+  <p class="mensaje-estado" *ngIf="cargando">Cargando información del torneo...</p>
+
+  <p class="mensaje-estado mensaje-error" *ngIf="error">
+    No fue posible cargar la información del torneo.
+  </p>
+
+  <ng-container *ngIf="torneo">
     <div class="header">
-        <h1>Informacion Torneo {{torneo.NombreTorneo}}</h1>
+      <h1>Información Torneo {{ torneo.NombreTorneo }}</h1>
     </div>
+
     <section class="cardInformacion">
-        <div class="flayer">
-            <img [src]="torneo.Imagen" [alt]="torneo.NombreTorneo">
+      <div class="flayer">
+        <img [src]="torneo.Imagen" [alt]="torneo.NombreTorneo" />
+      </div>
+
+      <div class="descripcionheader">
+        <h1>{{ torneo.NombreTorneo }}</h1>
+        <p>Estado: {{ torneo.Estado }}</p>
+      </div>
+
+      <div class="datos-torneo">
+        <div class="dato">
+          <span>
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+
+          <div>
+            <strong>{{ torneo.Ubicacion }}</strong>
+          </div>
         </div>
-        <div class="descripcionheader">
-            <h1>{{torneo.NombreTorneo}}</h1>
-            <p>Estado: {{torneo.Estado}}</p>
+
+        <div class="dato">
+          <span>
+            <i class="fa-regular fa-calendar-days"></i>
+          </span>
+
+          <strong>{{ torneo.Fecha }}</strong>
         </div>
-        <div class="datos-torneo">
-            <div class="dato">
-                <span > <i class="fa-solid fa-location-dot"></i></span>
-                <div>
-                    <strong>
-                        {{torneo.Ubicacion}}
-                    </strong>
-                </div>
-            </div>
-            <div class="dato">
-                <span><i class="fa-regular fa-calendar-days"></i></span>
-                <strong>
-                    {{torneo.Fecha}}
-                </strong>
-            </div>
-            <div class="dato">
-                <span><i class="fa-solid fa-clock"></i></span>
-                <strong>
-                    Por confirmar
-                </strong>
-            </div>
-            <div class="dato premio">
-                <span><i class="fa-solid fa-trophy"></i></span>
-                <strong>
-                    {{torneo.Premios.length ? torneo.Premios[0].Descripcion : 'Por confirmar'}}
-                </strong>
-            </div>
+
+        <div class="dato">
+          <span>
+            <i class="fa-solid fa-clock"></i>
+          </span>
+
+          <strong>Por confirmar</strong>
         </div>
+
+        <div class="dato premio">
+          <span>
+            <i class="fa-solid fa-trophy"></i>
+          </span>
+
+          <strong>
+            {{ torneo.Premios.length ? torneo.Premios[0].Descripcion : 'Por confirmar' }}
+          </strong>
+        </div>
+      </div>
     </section>
-    <section class="eqipos-inscritos">
-        <app-equipos></app-equipos>
-    </section>
-    <section class="seccion-Fisture">
-        <app-fixture [visualizacion]="false" ></app-fixture>
-    </section>
-    </ng-container>
+
+    <!-- CONTENIDO PRINCIPAL DEL TORNEO -->
+
+    <div class="contenido-torneo">
+      <!-- FIXTURE -->
+
+      <section class="seccion-Fisture">
+        <app-fixture [visualizacion]="false" [esCreador]="esCreador"> </app-fixture>
+      </section>
+
+      <!-- PANEL LATERAL DE EQUIPOS -->
+
+      <section class="tablaEquipos">
+        <div class="header-equipos">
+          <div class="icono-equipos">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <div>
+            <h1>Equipos registrados</h1>
+            <p>{{ tablaEquipos.length }} equipos</p>
+          </div>
+        </div>
+
+        <div class="tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Equipos</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (equipo of tablaEquipos; track $index) {
+                <tr>
+                  <td>
+                    <div class="equipo-registrado">
+                      <span class="icono-equipo">
+                        <i class="fa-solid fa-shield"></i>
+                      </span>
+
+                      <span class="nombre-equipo">
+                        {{ equipo.equipo }}
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td class="sin-equipos">No hay equipos registrados.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </ng-container>
 </div>

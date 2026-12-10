@@ -1,7 +1,15 @@
 <mat-tab-group>
+  <mat-tab label="Encuentros" class="titulo">
+    <section class="tabla de encuentros"   >
+    <app-equipos [esCreador]="esCreador">
+    </app-equipos>
+    </section>
+  </mat-tab>
   <mat-tab label="Tabla de posiciones" class="titulo">
+
     <section class="tabla-puntajes">
-      <app-puntaje-component [visionPuntajes]="!visualizacion"></app-puntaje-component>
+      <app-puntaje-component [idTorneo]="1"
+      ></app-puntaje-component>
     </section>
   </mat-tab>
   <mat-tab label="Fixture" class="titulo">
