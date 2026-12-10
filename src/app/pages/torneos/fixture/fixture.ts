@@ -4,6 +4,7 @@ import { Torneo, TorneosService } from '../../../services/auth-services-torneosC
 import { ActivatedRoute } from '@angular/router';
 import { PuntajeComponent } from '../puntaje-component/puntaje-component';
 import { MatTabsModule } from '@angular/material/tabs';
+import { EquiposComponent } from '../equipos/equipos';
 
 interface Fixtureencuentros {
   id: string;
@@ -21,13 +22,14 @@ interface FixtureRondas {
 
 @Component({
   selector: 'app-fixture',
-  imports: [DecimalPipe, NgIf, PuntajeComponent, MatTabsModule],
+  imports: [DecimalPipe, NgIf, PuntajeComponent, MatTabsModule, EquiposComponent],
   templateUrl: './fixture.html',
   styleUrl: './fixture.css',
 })
 export class Fixture implements OnInit{
   torneo: Torneo  | undefined;
   @Input() torneoId: number | null = null;
+  @Input() esCreador: boolean = false;
 
   constructor(private torneosService:TorneosService,
     private route:ActivatedRoute

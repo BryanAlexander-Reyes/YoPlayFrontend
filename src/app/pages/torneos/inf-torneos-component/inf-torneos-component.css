@@ -4,9 +4,12 @@
 
 :host {
   display: block;
+
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  min-width: 0;
+
+  container-type: inline-size;
 }
 
 :host,
@@ -16,16 +19,41 @@
 
 .card-contenerdor {
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  padding: clamp(28px, 4vw, 50px)
-           clamp(16px, 7vw, 112px);
+
+  padding: clamp(24px, 3vw, 45px) clamp(16px, 3vw, 48px);
 
   background: #080b12;
   color: white;
-
-  overflow-x: hidden;
 }
 
+/* =========================================
+   ESTADOS DE CARGA Y ERROR
+   ========================================= */
+
+.mensaje-estado {
+  width: 100%;
+
+  margin: 20px 0;
+  padding: 20px;
+
+  text-align: center;
+
+  color: #aeb7c6;
+  background: #111722;
+
+  border: 1px solid #202a3b;
+  border-radius: 14px;
+}
+
+.mensaje-error {
+  color: #fca5a5;
+
+  background: rgba(239, 68, 68, 0.08);
+
+  border-color: rgba(239, 68, 68, 0.3);
+}
 
 /* =========================================
    HEADER PRINCIPAL
@@ -33,47 +61,52 @@
 
 .header {
   width: 100%;
-  margin-bottom: 35px;
+  max-width: 1600px;
+
+  margin: 0 auto 30px;
+
   text-align: center;
 }
 
 .header h1 {
   margin: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
 
   gap: 20px;
 
-  font-size: clamp(28px, 3.5vw, 38px);
+  font-size: clamp(24px, 3vw, 36px);
   font-weight: 800;
+  line-height: 1.3;
 
   color: white;
+
+  overflow-wrap: anywhere;
 }
 
-
 /* =========================================
-   LINEAS LED DEL TITULO
+   LINEAS LED
    ========================================= */
 
 .header h1::before,
 .header h1::after {
-  content: "";
+  content: '';
 
   height: 2px;
   flex: 1;
 
-  min-width: 30px;
+  min-width: 25px;
 
   background: #1683ff;
 
   box-shadow:
     0 0 5px #1683ff,
-    0 0 14px rgba(22, 131, 255, 0.9);
+    0 0 14px rgba(22, 131, 255, 0.8);
 
   animation: ledBlink 1.8s ease-in-out infinite;
 }
-
 
 /* =========================================
    CARD INFORMACION DEL TORNEO
@@ -81,31 +114,31 @@
 
 .cardInformacion {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1600px;
+  min-width: 0;
 
   margin: 0 auto;
 
-  padding: 30px;
+  padding: clamp(18px, 2.5vw, 30px);
 
   display: grid;
 
   grid-template-columns:
-    minmax(220px, 300px)
+    minmax(200px, 280px)
     minmax(0, 1fr);
 
   grid-template-areas:
-    "imagen descripcion"
-    "imagen datos";
+    'imagen descripcion'
+    'imagen datos';
 
-  gap: 25px;
+  gap: 20px 30px;
 
   background: #111722;
 
   border: 1px solid #202a3b;
   border-radius: 20px;
 
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 
   transition:
     border-color 0.3s ease,
@@ -113,13 +146,12 @@
 }
 
 .cardInformacion:hover {
-  border-color: #1683ff;
+  border-color: rgba(22, 131, 255, 0.6);
 
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.45),
-    0 0 15px rgba(22, 131, 255, 0.12);
+    0 15px 35px rgba(0, 0, 0, 0.35),
+    0 0 15px rgba(22, 131, 255, 0.08);
 }
-
 
 /* =========================================
    IMAGEN / FLYER
@@ -137,7 +169,7 @@
 
   overflow: hidden;
 
-  border-radius: 16px;
+  border-radius: 15px;
 
   background: #0d131e;
 
@@ -150,25 +182,22 @@
   width: 100%;
   height: 100%;
 
-  min-height: 280px;
-  max-height: 360px;
+  min-height: 260px;
+  max-height: 340px;
 
   object-fit: cover;
 
-  border-radius: 15px;
+  border-radius: 14px;
 
-  transition:
-    transform 0.4s ease,
-    filter 0.4s ease;
+  transition: transform 0.4s ease;
 }
 
 .flayer:hover img {
   transform: scale(1.03);
 }
 
-
 /* =========================================
-   DESCRIPCION
+   DESCRIPCION DEL TORNEO
    ========================================= */
 
 .descripcionheader {
@@ -177,7 +206,9 @@
   width: 100%;
   min-width: 0;
 
-  padding: 10px 5px;
+  padding: 8px 0;
+
+  align-self: center;
 }
 
 .descripcionheader h1 {
@@ -187,23 +218,30 @@
 
   font-size: clamp(24px, 3vw, 34px);
   font-weight: 800;
-
   line-height: 1.2;
 
   overflow-wrap: anywhere;
 }
 
 .descripcionheader p {
+  display: inline-flex;
+  align-items: center;
+
   margin: 0;
+  padding: 7px 12px;
 
-  color: #8e99aa;
+  color: #93c5fd;
 
-  font-size: 15px;
-  line-height: 1.7;
+  background: rgba(22, 131, 255, 0.08);
+
+  border: 1px solid rgba(22, 131, 255, 0.2);
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
 
   overflow-wrap: anywhere;
 }
-
 
 /* =========================================
    DATOS DEL TORNEO
@@ -213,17 +251,16 @@
   grid-area: datos;
 
   width: 100%;
+  min-width: 0;
 
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(180px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  gap: 15px;
+  gap: 14px;
 
   align-self: end;
 }
-
 
 /* =========================================
    DATO INDIVIDUAL
@@ -231,41 +268,47 @@
 
 .dato {
   min-width: 0;
+  min-height: 70px;
 
   display: flex;
   align-items: center;
 
-  gap: 14px;
+  gap: 13px;
 
-  padding: 16px;
+  padding: 15px;
 
   background: #0d131e;
 
   border: 1px solid #202a3b;
-  border-radius: 14px;
+  border-radius: 12px;
 
   transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    background 0.3s ease;
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .dato:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 
   background: #151d2c;
 
   border-color: #1683ff;
 }
 
+.dato > div {
+  min-width: 0;
+}
 
 /* =========================================
-   ICONOS
+   ICONOS DE INFORMACION
    ========================================= */
 
 .dato > span {
-  min-width: 38px;
+  width: 38px;
   height: 38px;
+
+  flex-shrink: 0;
 
   display: flex;
   align-items: center;
@@ -278,9 +321,6 @@
   color: #1683ff;
 
   font-size: 17px;
-
-  box-shadow:
-    0 0 10px rgba(22, 131, 255, 0.08);
 }
 
 .dato strong {
@@ -290,12 +330,10 @@
 
   font-size: 13px;
   font-weight: 600;
-
-  line-height: 1.4;
+  line-height: 1.5;
 
   overflow-wrap: anywhere;
 }
-
 
 /* =========================================
    PREMIO
@@ -310,23 +348,287 @@
 
   background: rgba(22, 131, 255, 0.15);
 
-  box-shadow:
-    0 0 12px rgba(22, 131, 255, 0.12);
+  box-shadow: 0 0 12px rgba(22, 131, 255, 0.12);
 }
-
 
 /* =========================================
-   EQUIPOS INSCRITOS
+   DISTRIBUCION PRINCIPAL
+
+   IZQUIERDA: FIXTURE
+   DERECHA: EQUIPOS REGISTRADOS
    ========================================= */
 
-.eqipos-inscritos {
+.contenido-torneo {
   width: 100%;
+  max-width: 1600px;
+  min-width: 0;
 
-  margin-top: 40px;
+  margin: 30px auto 0;
 
-  overflow: hidden;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(230px, 280px);
+
+  grid-template-areas: 'fixture equipos';
+
+  gap: 24px;
+
+  align-items: start;
 }
 
+/* =========================================
+   FIXTURE / CONTENIDO PRINCIPAL
+   ========================================= */
+
+.seccion-Fisture {
+  grid-area: fixture;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+.seccion-Fisture app-fixture {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+}
+
+/* =========================================
+   PANEL LATERAL DE EQUIPOS
+   ========================================= */
+
+.tablaEquipos {
+  grid-area: equipos;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 18px;
+
+  background: #111722;
+
+  border: 1px solid #202a3b;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+  position: sticky;
+  top: 24px;
+
+  align-self: start;
+}
+
+/* =========================================
+   HEADER DEL PANEL DE EQUIPOS
+   ========================================= */
+
+.header-equipos {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #202a3b;
+}
+
+.header-equipos > div:last-child {
+  min-width: 0;
+}
+
+.icono-equipos {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #1683ff;
+
+  background: rgba(22, 131, 255, 0.1);
+
+  border: 1px solid rgba(22, 131, 255, 0.15);
+  border-radius: 11px;
+
+  font-size: 17px;
+}
+
+.header-equipos h1 {
+  margin: 0 0 5px;
+
+  color: #f1f5f9;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.header-equipos p {
+  margin: 0;
+
+  color: #8e99aa;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   TABLA DE EQUIPOS
+   ========================================= */
+
+.tabla {
+  width: 100%;
+  min-width: 0;
+
+  max-height: 550px;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #26374d transparent;
+}
+
+.tabla table {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0 8px;
+
+  table-layout: fixed;
+}
+
+.tabla thead th {
+  padding: 0 8px 5px;
+
+  text-align: left;
+
+  color: #8e99aa;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+
+  text-transform: uppercase;
+}
+
+.tabla tbody td {
+  width: 100%;
+
+  padding: 0;
+
+  border: none;
+}
+
+/* =========================================
+   EQUIPO REGISTRADO
+   ========================================= */
+
+.equipo-registrado {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px;
+
+  background: #0d131e;
+
+  border: 1px solid #202a3b;
+  border-radius: 10px;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.equipo-registrado:hover {
+  background: #151d2c;
+
+  border-color: rgba(22, 131, 255, 0.5);
+}
+
+.icono-equipo {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #1683ff;
+
+  background: rgba(22, 131, 255, 0.1);
+
+  border-radius: 8px;
+
+  font-size: 14px;
+}
+
+.nombre-equipo {
+  min-width: 0;
+
+  color: #d5dbe4;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.tabla .sin-equipos {
+  padding: 20px 10px;
+
+  text-align: center;
+
+  color: #8e99aa;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   SCROLL DEL PANEL LATERAL
+   ========================================= */
+
+.tabla::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tabla::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabla::-webkit-scrollbar-thumb {
+  background: #26374d;
+
+  border-radius: 10px;
+}
+
+.tabla::-webkit-scrollbar-thumb:hover {
+  background: #1683ff;
+}
 
 /* =========================================
    ANIMACION LED
@@ -337,8 +639,7 @@
   100% {
     opacity: 0.35;
 
-    box-shadow:
-      0 0 3px #1683ff;
+    box-shadow: 0 0 3px #1683ff;
   }
 
   50% {
@@ -346,58 +647,113 @@
 
     box-shadow:
       0 0 6px #1683ff,
-      0 0 18px rgba(22, 131, 255, 0.95);
+      0 0 18px rgba(22, 131, 255, 0.9);
   }
 }
 
+/* =========================================
+   ESCRITORIOS MEDIANOS
+   ========================================= */
+
+@container (max-width: 1150px) {
+  .contenido-torneo {
+    grid-template-columns:
+      minmax(0, 1fr)
+      240px;
+
+    gap: 18px;
+  }
+
+  .cardInformacion {
+    grid-template-columns:
+      minmax(180px, 240px)
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .tablaEquipos {
+    padding: 14px;
+  }
+
+  .header-equipos {
+    gap: 9px;
+  }
+
+  .header-equipos h1 {
+    font-size: 14px;
+  }
+}
 
 /* =========================================
    TABLET
    ========================================= */
 
-@media (max-width: 900px) {
-
+@container (max-width: 960px) {
   .card-contenerdor {
-    padding-inline: 5%;
+    padding: 25px 20px;
+  }
+
+  .contenido-torneo {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      'fixture'
+      'equipos';
+
+    gap: 22px;
+  }
+
+  .tablaEquipos {
+    position: static;
+
+    padding: 20px;
+  }
+
+  .tabla {
+    max-height: 350px;
+  }
+
+  .header-equipos h1 {
+    font-size: 16px;
   }
 
   .cardInformacion {
     grid-template-columns:
-      minmax(190px, 250px)
+      minmax(170px, 230px)
       minmax(0, 1fr);
 
-    padding: 25px;
+    padding: 22px;
 
     gap: 20px;
   }
 
-  .datos-torneo {
-    grid-template-columns: 1fr 1fr;
+  .dato {
+    padding: 12px;
+
+    gap: 10px;
   }
 
-  .dato {
-    padding: 13px;
+  .flayer img {
+    min-height: 240px;
+    max-height: 320px;
   }
 }
-
 
 /* =========================================
    TABLET PEQUEÑA
    ========================================= */
 
-@media (max-width: 700px) {
-
+@container (max-width: 700px) {
   .cardInformacion {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
     grid-template-areas:
-      "imagen"
-      "descripcion"
-      "datos";
+      'imagen'
+      'descripcion'
+      'datos';
 
-    max-width: 600px;
-
-    padding: 22px;
+    gap: 20px;
   }
 
   .flayer {
@@ -407,8 +763,8 @@
   }
 
   .flayer img {
-    min-height: 300px;
-    max-height: 450px;
+    min-height: 280px;
+    max-height: 380px;
   }
 
   .descripcionheader {
@@ -420,35 +776,27 @@
   }
 
   .datos-torneo {
-    width: 100%;
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 
 /* =========================================
    CELULAR
    ========================================= */
 
-@media (max-width: 600px) {
-
+@container (max-width: 600px) {
   .card-contenerdor {
-    padding: 30px 15px;
+    padding: 25px 12px;
   }
 
-
-  /* HEADER */
-
   .header {
-    margin-bottom: 25px;
+    margin-bottom: 22px;
   }
 
   .header h1 {
     gap: 10px;
 
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .header h1::before,
@@ -456,21 +804,13 @@
     min-width: 10px;
   }
 
-
-  /* CARD */
-
   .cardInformacion {
-    width: 100%;
+    padding: 16px;
 
-    padding: 18px;
-
-    gap: 20px;
+    gap: 18px;
 
     border-radius: 16px;
   }
-
-
-  /* IMAGEN */
 
   .flayer {
     width: 100%;
@@ -478,56 +818,39 @@
   }
 
   .flayer img {
-    width: 100%;
-
-    min-height: 250px;
-    max-height: 400px;
-
-    object-fit: cover;
+    min-height: 230px;
+    max-height: 350px;
   }
-
-
-  /* DESCRIPCION */
 
   .descripcionheader {
     padding: 5px 0;
-
-    text-align: center;
   }
 
   .descripcionheader h1 {
-    margin-bottom: 10px;
-
     font-size: 23px;
   }
 
   .descripcionheader p {
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 12px;
   }
 
-
-  /* DATOS */
-
   .datos-torneo {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
 
     gap: 10px;
   }
 
   .dato {
     width: 100%;
+    min-height: 60px;
 
-    padding: 13px;
+    padding: 12px;
 
-    gap: 12px;
-
-    border-radius: 12px;
+    border-radius: 10px;
   }
 
   .dato > span {
-    min-width: 35px;
+    width: 35px;
     height: 35px;
 
     font-size: 15px;
@@ -537,53 +860,76 @@
     font-size: 12px;
   }
 
+  .contenido-torneo {
+    margin-top: 22px;
 
-  /* EQUIPOS */
-
-  .eqipos-inscritos {
-    margin-top: 30px;
-  }
-}
-
-
-/* CELULAR PEQUEÑO*/
-
-@media (max-width: 420px) {
-
-  .card-contenerdor {
-    padding: 25px 10px;
+    gap: 20px;
   }
 
-  .header h1 {
-    font-size: 22px;
-    gap: 8px;
+  .seccion-Fisture {
+    width: 100%;
+
+    padding: 0;
   }
 
-  .cardInformacion {
+  .tablaEquipos {
     padding: 15px;
 
     border-radius: 14px;
   }
 
-  .flayer img {
-    min-height: 220px;
+  .tabla {
     max-height: 320px;
+  }
+
+  .header-equipos {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .equipo-registrado {
+    min-height: 48px;
+
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+   ========================================= */
+
+@container (max-width: 420px) {
+  .card-contenerdor {
+    padding: 20px 10px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+
+    gap: 8px;
+  }
+
+  .cardInformacion {
+    padding: 12px;
+
+    border-radius: 14px;
+  }
+
+  .flayer img {
+    min-height: 210px;
+    max-height: 300px;
   }
 
   .descripcionheader h1 {
     font-size: 21px;
   }
 
-  .descripcionheader p {
-    font-size: 12px;
-  }
-
   .dato {
-    padding: 11px;
+    padding: 10px;
   }
 
   .dato > span {
-    min-width: 32px;
+    width: 32px;
     height: 32px;
 
     font-size: 14px;
@@ -591,5 +937,40 @@
 
   .dato strong {
     font-size: 11px;
+  }
+
+  .tablaEquipos {
+    padding: 12px;
+  }
+
+  .header-equipos h1 {
+    font-size: 15px;
+  }
+
+  .nombre-equipo {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD / REDUCIR ANIMACIONES
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .header h1::before,
+  .header h1::after {
+    animation: none;
+  }
+
+  .cardInformacion,
+  .flayer img,
+  .dato,
+  .equipo-registrado {
+    transition: none;
+  }
+
+  .flayer:hover img,
+  .dato:hover {
+    transform: none;
   }
 }

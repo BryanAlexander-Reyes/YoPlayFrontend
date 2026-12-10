@@ -1,55 +1,184 @@
+
 <div class="equipos">
-    <section class="tablaEquipos">
-        <h1>Equipos registrados</h1>
-        <div class="tabla">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Equipos</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (tablaEquipos of tablaEquipos; track tablaEquipos.equipo){
-                        <tr>
-                            <td>{{tablaEquipos.equipo}}</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </section>
+
     <section class="encuentros">
+
+        <!-- ENCABEZADO -->
+
         <div class="header">
             <h1>Encuentros</h1>
-            <p>aqui encontraras tus encuentros</p>
+            <p>Gestiona los resultados de tu torneo.</p>
         </div>
-        <article class="cards-encuentros" *ngFor=" let cardEncuentro of cardEncuentro">
-            <div class="tabala-encuentro">
-                <h3>{{ cardEncuentro.nombre }}</h3>
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="estadisticas">
+
+            <div class="card-estadistica">
+                <span>Encuentros</span>
+                <strong>{{ totalEncuentros }}</strong>
             </div>
-            <div class="tabla-contenedor">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Equipo 1</th>
-                            <th>Equipo 2</th>
-                            <th>Fecha</th>
-                            <th>Hora</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let grupo of cardEncuentro.GRUPO; let i = index">
-                            <td>{{ i + 1 }}</td>
-                            <td> {{grupo.equipo_1}} </td>
-                            <td> {{grupo.equipo_2}} </td>
-                            <td>{{grupo.fecha}}</td>
-                            <td>{{grupo.hora}}</td>
-                        </tr>
-                    </tbody>
-                </table>
+
+            <div class="card-estadistica">
+                <span>Pendientes</span>
+                <strong class="numero-pendiente">
+                    {{ encuentrosPendientes }}
+                </strong>
             </div>
-        </article>
-        
+
+            <div class="card-estadistica">
+                <span>Con resultado</span>
+                <strong class="numero-finalizado">
+                    {{ encuentrosFinalizados }}
+                </strong>
+            </div>
+
+        </div>
+
+        <!-- LISTADO DE ENCUENTROS -->
+
+        <div class="contenedor-encuentros">
+
+            @for (encuentro of cardEncuentro; track encuentro.Id) {
+
+                <article class="card-partido">
+
+                    <!-- ENCABEZADO DEL ENCUENTRO -->
+
+                    <div class="encabezado-partido">
+
+                        <span>
+                            Encuentro {{ $index + 1 }}
+                        </span>
+
+                        <span
+                            class="estado"
+                            [class.finalizado]="encuentro.ResultadoEquipo1 && encuentro.ResultadoEquipo2">
+
+                            {{ encuentro.ResultadoEquipo1 && encuentro.ResultadoEquipo2
+                                ? 'Seleccionado'
+                                : 'Pendiente' }}
+
+                        </span>
+
+                    </div>
+
+                    <!-- EQUIPOS -->
+
+                    <div class="enfrentamiento">
+
+                        <!-- EQUIPO 1 -->
+
+                        <div class="equipo">
+
+                            <div class="escudo">
+                                {{ encuentro.equipo_1.substring(0, 2).toUpperCase() }}
+                            </div>
+
+                            <h3>{{ encuentro.equipo_1 }}</h3>
+
+                            <span
+                                class="resultado"
+                                [class.ganador]="encuentro.ResultadoEquipo1 === 'Ganador'"
+                                [class.perdedor]="encuentro.ResultadoEquipo1 === 'Perdedor'"
+                                [class.empate]="encuentro.ResultadoEquipo1 === 'Empate'">
+
+                                {{ encuentro.ResultadoEquipo1 || 'Sin resultado' }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="versus">VS</div>
+
+                        <!-- EQUIPO 2 -->
+
+                        <div class="equipo">
+
+                            <div class="escudo">
+                                {{ encuentro.equipo_2.substring(0, 2).toUpperCase() }}
+                            </div>
+
+                            <h3>{{ encuentro.equipo_2 }}</h3>
+
+                            <span
+                                class="resultado"
+                                [class.ganador]="encuentro.ResultadoEquipo2 === 'Ganador'"
+                                [class.perdedor]="encuentro.ResultadoEquipo2 === 'Perdedor'"
+                                [class.empate]="encuentro.ResultadoEquipo2 === 'Empate'">
+
+                                {{ encuentro.ResultadoEquipo2 || 'Sin resultado' }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTONES DE RESULTADOS -->
+
+                    <div class="botones-resultado">
+
+                        <button
+                            type="button"
+                            class="btn-ganador"
+                            [attr.aria-label]="'Ganador: ' + encuentro.equipo_1"
+                            [attr.aria-pressed]="encuentro.ResultadoEquipo1 === 'Ganador'"
+                            [class.seleccionado]="encuentro.ResultadoEquipo1 === 'Ganador'"
+                            (click)="seleccionarResultado(encuentro, 'equipo1')">
+
+                            Ganador
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-empate"
+                            [attr.aria-pressed]="encuentro.ResultadoEquipo1 === 'Empate'"
+                            [class.seleccionado]="encuentro.ResultadoEquipo1 === 'Empate'"
+                            (click)="seleccionarResultado(encuentro, 'empate')">
+
+                            Empate
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-ganador"
+                            [attr.aria-label]="'Ganador: ' + encuentro.equipo_2"
+                            [attr.aria-pressed]="encuentro.ResultadoEquipo2 === 'Ganador'"
+                            [class.seleccionado]="encuentro.ResultadoEquipo2 === 'Ganador'"
+                            (click)="seleccionarResultado(encuentro, 'equipo2')">
+
+                            Ganador
+
+                        </button>
+
+                    </div>
+
+                    <!-- FECHA Y HORA -->
+
+                    <div class="informacion-partido">
+
+                        <span>{{ encuentro.fecha }}</span>
+
+                        <span>{{ encuentro.hora }}</span>
+
+                    </div>
+
+                </article>
+
+            } @empty {
+
+                <div class="sin-encuentros">
+                    <h3>No hay encuentros disponibles</h3>
+                    <p>Los encuentros aparecerán cuando sean generados.</p>
+                </div>
+
+            }
+
+        </div>
+
     </section>
+
 </div>
